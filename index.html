@@ -69,7 +69,7 @@
       <i class="fa-solid fa-rotate fa-spin mr-1"></i>Conectando...
     </span>
     <button onclick="openQuickPdfModal()" class="bg-butter text-burgundy hover:bg-butter-light px-3 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase shadow-sm transition-all cursor-pointer">
-      <i class="fa-solid fa-file-pdf mr-1"></i> Reporte PDF
+      <i class="fa-solid fa-file-pdf mr-1"></i> Flujo de Caja
     </button>
     <button onclick="openAdminModal()" class="bg-butter/15 hover:bg-butter/25 px-3 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase border border-butter/30 transition-all cursor-pointer">
       <i class="fa-solid fa-lock mr-1"></i> Panel Admin
@@ -89,10 +89,10 @@
       </div>
 
       <div class="flex items-center gap-2.5 sm:gap-3">
-        <!-- Quick PDF Report Trigger -->
+        <!-- Quick Cash Flow Report Trigger -->
         <button onclick="openQuickPdfModal()" class="hidden md:flex items-center gap-2 bg-butter-light border border-burgundy/25 text-burgundy hover:bg-burgundy hover:text-butter px-3.5 py-2 rounded-full text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer">
-          <i class="fa-solid fa-file-pdf"></i>
-          <span>Reporte PDF</span>
+          <i class="fa-solid fa-cash-register"></i>
+          <span>Flujo de Caja</span>
         </button>
 
         <!-- Shop the Look Button -->
@@ -140,7 +140,7 @@
     </div>
   </section>
 
-  <!-- Top 3 Best Sellers Section (Dynamic from real sales + inventory sold) -->
+  <!-- Top 3 Best Sellers Section -->
   <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
     <div class="bg-butter-light rounded-3xl p-5 sm:p-6 shadow-sm border border-burgundy/15">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
@@ -154,9 +154,7 @@
           Actualizado en tiempo real
         </span>
       </div>
-      <div id="top3-container" class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <!-- Populated dynamically via JS -->
-      </div>
+      <div id="top3-container" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
     </div>
   </section>
 
@@ -185,9 +183,7 @@
     </div>
 
     <!-- Product Grid -->
-    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-      <!-- Populated via JavaScript -->
-    </div>
+    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
   </main>
 
   <!-- Footer -->
@@ -222,7 +218,7 @@
         <p>&copy; 2026 BRUMA (@bruma_ccs). Todos los derechos reservados.</p>
         <div class="flex items-center gap-4">
           <button onclick="openQuickPdfModal()" class="text-butter/85 hover:text-butter underline underline-offset-4 cursor-pointer">
-            Descargar Reporte PDF
+            Reporte Flujo de Caja
           </button>
           <button onclick="openAdminModal()" class="text-butter/75 hover:text-butter underline underline-offset-4 cursor-pointer">
             Acceso Administrativo
@@ -266,22 +262,20 @@
             <i class="fa-solid fa-xmark"></i>
           </button>
         </div>
-        <div id="look-bundles-container" class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-6">
-          <!-- Populated dynamically -->
-        </div>
+        <div id="look-bundles-container" class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-6"></div>
       </div>
     </div>
   </div>
 
-  <!-- Quick PDF Report Modal (Accessible WITHOUT entering Admin Password) -->
+  <!-- Quick Cash Flow PDF Report Modal (Accessible WITHOUT entering Admin Password) -->
   <div id="quick-pdf-modal" class="fixed inset-0 z-50 hidden overflow-y-auto">
     <div class="fixed inset-0 bg-burgundy-dark/80 backdrop-blur-sm" onclick="closeQuickPdfModal()"></div>
     <div class="relative min-h-screen flex items-center justify-center p-4">
       <div class="relative bg-butter border border-burgundy/25 rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl space-y-5 animate-fade-in">
         <div class="flex items-center justify-between border-b border-burgundy/15 pb-3.5">
           <div>
-            <span class="text-[10px] uppercase tracking-[0.25em] text-burgundy/60 font-bold block">Descarga Directa</span>
-            <h3 class="font-editorial text-2xl sm:text-3xl font-bold text-burgundy">Reporte PDF de Ventas</h3>
+            <span class="text-[10px] uppercase tracking-[0.25em] text-burgundy/60 font-bold block">Descarga Directa · Sin Clave</span>
+            <h3 class="font-editorial text-2xl sm:text-3xl font-bold text-burgundy">Reporte de Flujo de Caja</h3>
           </div>
           <button onclick="closeQuickPdfModal()" class="w-9 h-9 rounded-full bg-burgundy/10 text-burgundy hover:bg-burgundy hover:text-butter flex items-center justify-center transition-colors cursor-pointer">
             <i class="fa-solid fa-xmark"></i>
@@ -289,7 +283,7 @@
         </div>
 
         <p class="text-xs text-burgundy/80 leading-relaxed">
-          Descarga directamente el reporte ejecutivo en PDF con el resumen de productos vendidos por talla, cierre por método de pago y facturas del período — sin necesidad de clave.
+          Visualiza o guarda en PDF el flujo de caja completo: total vendido, pagado completo vs. pendiente por cobrar, formas de pago, clienta, foto miniatura de cada prenda, talla, color y fecha.
         </p>
 
         <div class="bg-butter-light p-4 rounded-2xl border border-burgundy/15 space-y-3">
@@ -315,15 +309,31 @@
             </div>
           </div>
 
-          <div id="qpdf-preview-box" class="bg-butter rounded-xl p-3 border border-burgundy/15 flex items-center justify-between text-xs">
-            <span class="text-burgundy/80 font-medium">Facturas en período: <strong id="qpdf-count" class="text-burgundy">0</strong></span>
-            <span class="text-burgundy font-bold">Total: <span id="qpdf-total">$0.00</span></span>
+          <div class="grid grid-cols-3 gap-2 pt-1 text-center text-xs">
+            <div class="bg-butter rounded-xl p-2.5 border border-burgundy/15">
+              <span class="block text-[10px] uppercase text-burgundy/70 font-bold">Total Vendido</span>
+              <strong id="qpdf-total" class="text-sm text-burgundy">$0.00</strong>
+            </div>
+            <div class="bg-emerald-50 rounded-xl p-2.5 border border-emerald-200">
+              <span class="block text-[10px] uppercase text-emerald-800 font-bold">Cobrado</span>
+              <strong id="qpdf-paid" class="text-sm text-emerald-800">$0.00</strong>
+            </div>
+            <div class="bg-amber-50 rounded-xl p-2.5 border border-amber-300">
+              <span class="block text-[10px] uppercase text-amber-900 font-bold">Por Cobrar</span>
+              <strong id="qpdf-pending" class="text-sm text-amber-900">$0.00</strong>
+            </div>
           </div>
+          <p class="text-[11px] text-center text-burgundy/70">Facturas en período: <strong id="qpdf-count" class="text-burgundy">0</strong></p>
         </div>
 
-        <button onclick="downloadQuickSalesPDF()" class="w-full bg-burgundy text-butter py-3.5 rounded-full text-xs font-bold uppercase tracking-widest hover:bg-burgundy-light transition-all shadow-lg cursor-pointer flex items-center justify-center gap-2">
-          <i class="fa-solid fa-file-arrow-down text-sm"></i> Descargar Reporte PDF Ahora
-        </button>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button onclick="openQuickCashFlowPrint()" class="w-full bg-burgundy text-butter py-3 rounded-full text-xs font-bold uppercase tracking-wider hover:bg-burgundy-light transition-all shadow-lg cursor-pointer flex items-center justify-center gap-2">
+            <i class="fa-solid fa-image"></i> PDF Flujo de Caja (con Fotos)
+          </button>
+          <button onclick="downloadQuickSalesPDF()" class="w-full bg-butter-light border border-burgundy/30 text-burgundy py-3 rounded-full text-xs font-bold uppercase tracking-wider hover:bg-white transition-all cursor-pointer flex items-center justify-center gap-2">
+            <i class="fa-solid fa-file-arrow-down"></i> PDF Resumen Rápido
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -346,18 +356,16 @@
 
         <!-- Cart Body -->
         <div class="flex-1 overflow-y-auto p-6 space-y-5">
-          <div id="cart-items-list" class="space-y-3">
-            <!-- Cart items rendered here -->
-          </div>
+          <div id="cart-items-list" class="space-y-3"></div>
 
-          <!-- VIP Coupon Box -->
+          <!-- VIP Coupon Box (-$10 USD Fixed) -->
           <div id="cart-checkout-fields" class="hidden space-y-4 pt-4 border-t border-burgundy/15">
             <div class="bg-butter-light p-4 rounded-2xl border border-burgundy/15">
               <label class="block text-[11px] font-bold uppercase tracking-wider text-burgundy mb-2">
-                <i class="fa-solid fa-ticket mr-1"></i> Cupón VIP (Un solo uso)
+                <i class="fa-solid fa-ticket mr-1"></i> Cupón de Descuento (-$10 USD)
               </label>
               <div class="flex gap-2">
-                <input type="text" id="coupon-input" placeholder="Ej: BRUMAVIP10" class="flex-1 bg-white border border-burgundy/20 rounded-xl px-3.5 py-2 text-xs uppercase font-semibold text-burgundy focus:outline-none focus:ring-2 focus:ring-burgundy/40">
+                <input type="text" id="coupon-input" placeholder="Ej: BRUMA10" class="flex-1 bg-white border border-burgundy/20 rounded-xl px-3.5 py-2 text-xs uppercase font-semibold text-burgundy focus:outline-none focus:ring-2 focus:ring-burgundy/40">
                 <button onclick="applyCoupon()" class="bg-burgundy text-butter px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider hover:bg-burgundy-light transition-all cursor-pointer">
                   Aplicar
                 </button>
@@ -396,8 +404,8 @@
               <span id="summary-subtotal" class="font-semibold">$0.00</span>
             </div>
             <div id="summary-discount-row" class="hidden flex justify-between text-burgundy font-semibold">
-              <span>Descuento VIP (<span id="summary-coupon-code"></span>)</span>
-              <span id="summary-discount">-$0.00</span>
+              <span>Cupón aplicado (<span id="summary-coupon-code"></span>)</span>
+              <span id="summary-discount">-$10.00</span>
             </div>
             <div class="flex justify-between text-burgundy/80">
               <span>Delivery Caracas</span>
@@ -439,7 +447,7 @@
           </div>
           <div>
             <h3 class="font-editorial text-3xl font-bold text-burgundy">Acceso Restringido</h3>
-            <p class="text-xs text-burgundy/75 mt-1">Ingresa la clave administrativa de BRUMA para gestionar inventario, editar formas de pago o anular facturas.</p>
+            <p class="text-xs text-burgundy/75 mt-1">Ingresa la clave administrativa de BRUMA para gestionar inventario, flujo de caja, estados de pago y cupones.</p>
           </div>
           <input type="password" id="admin-password-input" onkeydown="if(event.key==='Enter') verifyAdminPassword()" placeholder="Contraseña administrativa" class="w-full bg-white border border-burgundy/25 rounded-full px-5 py-3 text-sm text-center text-burgundy focus:outline-none focus:ring-2 focus:ring-burgundy">
           <p id="admin-login-error" class="text-xs text-burgundy font-semibold hidden">Contraseña incorrecta. Intenta nuevamente.</p>
@@ -448,27 +456,27 @@
               Ingresar al Panel
             </button>
             <button type="button" onclick="closeAdminModal(); openQuickPdfModal();" class="w-full bg-butter-light border border-burgundy/25 text-burgundy py-2.5 rounded-full text-xs font-bold uppercase tracking-wider hover:bg-white transition-all cursor-pointer flex items-center justify-center gap-1.5">
-              <i class="fa-solid fa-file-pdf"></i> Descargar Reporte PDF sin clave
+              <i class="fa-solid fa-cash-register"></i> Ver / Descargar Flujo de Caja sin clave
             </button>
           </div>
         </div>
 
         <!-- Authenticated Admin Workspace -->
         <div id="admin-dashboard-view" class="hidden p-5 sm:p-7 space-y-6 max-h-[82vh] overflow-y-auto">
-          <!-- Navigation Tabs & Backup Controls -->
+          <!-- Navigation Tabs & Cloud Sync Controls -->
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-burgundy/15 pb-4">
             <div class="flex flex-wrap gap-2">
               <button onclick="switchAdminTab('inventory')" id="tab-btn-inventory" class="admin-tab-btn bg-burgundy text-butter px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider cursor-pointer">
                 <i class="fa-solid fa-boxes-stacked mr-1.5"></i> Inventario &amp; Excel
               </button>
               <button onclick="switchAdminTab('coupons')" id="tab-btn-coupons" class="admin-tab-btn bg-butter-light text-burgundy border border-burgundy/20 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider cursor-pointer">
-                <i class="fa-solid fa-ticket mr-1.5"></i> Cupones VIP
+                <i class="fa-solid fa-ticket mr-1.5"></i> Cupones (-$10)
               </button>
               <button onclick="switchAdminTab('analytics')" id="tab-btn-analytics" class="admin-tab-btn bg-butter-light text-burgundy border border-burgundy/20 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider cursor-pointer">
                 <i class="fa-solid fa-chart-pie mr-1.5"></i> Analíticas &amp; Top 3
               </button>
               <button onclick="switchAdminTab('reports')" id="tab-btn-reports" class="admin-tab-btn bg-butter-light text-burgundy border border-burgundy/20 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider cursor-pointer">
-                <i class="fa-solid fa-file-pdf mr-1.5"></i> Facturas &amp; Reportes
+                <i class="fa-solid fa-cash-register mr-1.5"></i> Flujo de Caja &amp; Facturas
               </button>
             </div>
             <div class="flex flex-wrap items-center gap-2">
@@ -479,11 +487,11 @@
                 <i class="fa-solid fa-upload mr-1"></i> Restaurar JSON
                 <input type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden">
               </label>
-              <button onclick="pushFullBackupToCloud(true)" title="Guardar todas tus ventas e inventario en la nube de Google Sheets" class="bg-butter-light border border-burgundy/25 text-burgundy hover:bg-burgundy hover:text-butter px-3 py-2 rounded-full text-xs font-bold transition-all cursor-pointer">
-                <i class="fa-solid fa-cloud-arrow-up mr-1"></i> Respaldar en Nube
+              <button onclick="pushFullBackupToCloud(true)" title="Subir todas tus ventas e inventario a la nube en tiempo real" class="bg-butter-light border border-burgundy/25 text-burgundy hover:bg-burgundy hover:text-butter px-3 py-2 rounded-full text-xs font-bold transition-all cursor-pointer">
+                <i class="fa-solid fa-cloud-arrow-up mr-1"></i> Subir a Nube
               </button>
-              <button onclick="syncFromGoogleSheet(true)" title="Traer las ventas e inventario guardados en Google Sheets" class="bg-burgundy text-butter hover:bg-burgundy-light px-3.5 py-2 rounded-full text-xs font-bold transition-all cursor-pointer">
-                <i class="fa-solid fa-cloud-arrow-down mr-1"></i> Sincronizar Nube
+              <button onclick="syncFromGoogleSheet(true)" title="Actualizar desde la nube (teléfono y PC sincronizados)" class="bg-burgundy text-butter hover:bg-burgundy-light px-3.5 py-2 rounded-full text-xs font-bold transition-all cursor-pointer">
+                <i class="fa-solid fa-arrows-rotate mr-1"></i> Sincronizar Ahora
               </button>
             </div>
           </div>
@@ -492,8 +500,8 @@
           <div id="admin-tab-inventory" class="space-y-5">
             <div class="bg-butter-light p-4 rounded-2xl border border-burgundy/15 flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
-                <h4 class="text-sm font-bold text-burgundy">Sincronización en la Nube &amp; Hoja de Cálculo (.xlsx / .csv)</h4>
-                <p class="text-xs text-burgundy/75 mt-0.5">Cada cambio en la tabla, venta o anulación de factura actualiza el stock y se respalda en la nube.</p>
+                <h4 class="text-sm font-bold text-burgundy">Sincronización en Tiempo Real (Teléfono &amp; PC)</h4>
+                <p class="text-xs text-burgundy/75 mt-0.5">Cada cambio en stock, precio o venta se guarda automáticamente en tu Google Sheet para verse desde cualquier dispositivo.</p>
               </div>
               <div class="flex flex-wrap items-center gap-2">
                 <button onclick="downloadExcelTemplate()" class="bg-butter border border-burgundy/30 text-burgundy hover:bg-burgundy hover:text-butter px-3.5 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer">
@@ -526,26 +534,21 @@
                     <th class="p-3 text-right">Precio ($)</th>
                   </tr>
                 </thead>
-                <tbody id="admin-inventory-tbody" class="divide-y divide-burgundy/10">
-                  <!-- Populated via JS -->
-                </tbody>
+                <tbody id="admin-inventory-tbody" class="divide-y divide-burgundy/10"></tbody>
               </table>
             </div>
           </div>
 
-          <!-- TAB 2: SINGLE-USE VIP COUPONS -->
+          <!-- TAB 2: FIXED -$10 USD COUPONS -->
           <div id="admin-tab-coupons" class="hidden space-y-5">
             <div class="bg-butter-light p-5 rounded-2xl border border-burgundy/15">
-              <h4 class="text-sm font-bold text-burgundy mb-3">Crear Nuevo Cupón de Un Solo Uso</h4>
-              <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
-                <input type="text" id="new-coupon-code" placeholder="Código (Ej: VIPBRUMA15)" class="bg-white border border-burgundy/20 rounded-xl px-3.5 py-2.5 text-xs uppercase font-bold text-burgundy">
-                <select id="new-coupon-type" class="bg-white border border-burgundy/20 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-burgundy">
-                  <option value="percent">Porcentaje (%)</option>
-                  <option value="fixed">Monto Fijo ($ USD)</option>
-                </select>
-                <input type="number" id="new-coupon-value" placeholder="Valor (Ej: 15)" min="1" class="bg-white border border-burgundy/20 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-burgundy">
+              <h4 class="text-sm font-bold text-burgundy mb-1">Crear Nuevo Cupón de Descuento Fijo (-$10 USD)</h4>
+              <p class="text-xs text-burgundy/75 mb-3">Todos los cupones descuentan exactamente <strong>$10.00 USD</strong> fijos a la factura donde se apliquen (un solo uso).</p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <input type="text" id="new-coupon-code" placeholder="Código (Ej: BRUMA10VIP)" class="bg-white border border-burgundy/20 rounded-xl px-3.5 py-2.5 text-xs uppercase font-bold text-burgundy">
+                <input type="text" value="Descuento Fijo: -$10.00 USD" disabled class="bg-butter border border-burgundy/15 rounded-xl px-3.5 py-2.5 text-xs font-bold text-burgundy/80 text-center">
                 <button onclick="createCoupon()" class="bg-burgundy text-butter rounded-xl px-4 py-2.5 text-xs font-bold uppercase tracking-wider hover:bg-burgundy-light transition-all cursor-pointer">
-                  + Generar Cupón
+                  + Crear Cupón (-$10)
                 </button>
               </div>
             </div>
@@ -561,39 +564,64 @@
                     <th class="p-3 text-right">Acción</th>
                   </tr>
                 </thead>
-                <tbody id="admin-coupons-tbody" class="divide-y divide-burgundy/10">
-                  <!-- Populated via JS -->
-                </tbody>
+                <tbody id="admin-coupons-tbody" class="divide-y divide-burgundy/10"></tbody>
               </table>
             </div>
           </div>
 
           <!-- TAB 3: ANALYTICS & TOP 3 -->
           <div id="admin-tab-analytics" class="hidden space-y-6">
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4" id="admin-kpi-cards">
-              <!-- KPIs rendered via JS -->
-            </div>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4" id="admin-kpi-cards"></div>
             <div class="bg-butter-light p-5 rounded-2xl border border-burgundy/15">
               <h4 class="text-sm font-bold text-burgundy mb-3">Ranking de Ventas por Referencia (Top 3 Destacados)</h4>
               <div id="admin-top3-list" class="space-y-2.5"></div>
             </div>
           </div>
 
-          <!-- TAB 4: PDF SALES REPORTS (MONTHLY + DAILY FILTER) & INVOICE EDIT/DELETION -->
+          <!-- TAB 4: CASH FLOW REPORT & INVOICES -->
           <div id="admin-tab-reports" class="hidden space-y-5">
-            <!-- Quick Period & Specific Day Filter Bar -->
+            <!-- Cash Flow Executive KPI Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4" id="cashflow-kpi-strip">
+              <div class="bg-butter-light p-4 rounded-2xl border border-burgundy/20">
+                <span class="text-[10px] uppercase tracking-wider text-burgundy/70 font-bold block">Total Vendido (Período)</span>
+                <p id="cf-total-sold" class="font-editorial text-3xl font-bold text-burgundy mt-1">$0.00</p>
+                <span id="cf-total-count" class="text-[11px] text-burgundy/70">0 facturas</span>
+              </div>
+              <div class="bg-emerald-50 p-4 rounded-2xl border border-emerald-300">
+                <span class="text-[10px] uppercase tracking-wider text-emerald-800 font-bold block"><i class="fa-solid fa-circle-check mr-1"></i>Pagado Completo (En Caja)</span>
+                <p id="cf-total-paid" class="font-editorial text-3xl font-bold text-emerald-800 mt-1">$0.00</p>
+                <span id="cf-paid-count" class="text-[11px] text-emerald-700">0 facturas pagadas</span>
+              </div>
+              <div class="bg-amber-50 p-4 rounded-2xl border border-amber-300">
+                <span class="text-[10px] uppercase tracking-wider text-amber-900 font-bold block"><i class="fa-solid fa-clock mr-1"></i>Falta por Pagar (Pendiente)</span>
+                <p id="cf-total-pending" class="font-editorial text-3xl font-bold text-amber-900 mt-1">$0.00</p>
+                <span id="cf-pending-count" class="text-[11px] text-amber-800">0 facturas pendientes</span>
+              </div>
+            </div>
+
+            <!-- Payment Method Breakdown Strip -->
+            <div id="cf-payment-breakdown" class="bg-white p-4 rounded-2xl border border-burgundy/15 flex flex-wrap items-center gap-3 text-xs"></div>
+
+            <!-- Quick Period, Status & Specific Day Filter Bar -->
             <div class="bg-butter-light p-5 rounded-2xl border border-burgundy/15 space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2 border-b border-burgundy/10 pb-3">
                 <div class="flex flex-wrap items-center gap-1.5">
-                  <span class="text-[11px] font-bold uppercase tracking-wider text-burgundy mr-1">Vista Rápida:</span>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-burgundy mr-1">Período:</span>
                   <button onclick="setReportPreset('TODAY')" id="preset-btn-TODAY" class="report-preset-btn bg-white text-burgundy border border-burgundy/20 px-3 py-1.5 rounded-full text-xs font-bold cursor-pointer">Hoy</button>
                   <button onclick="setReportPreset('YESTERDAY')" id="preset-btn-YESTERDAY" class="report-preset-btn bg-white text-burgundy border border-burgundy/20 px-3 py-1.5 rounded-full text-xs font-bold cursor-pointer">Ayer</button>
                   <button onclick="setReportPreset('MONTH')" id="preset-btn-MONTH" class="report-preset-btn bg-burgundy text-butter px-3 py-1.5 rounded-full text-xs font-bold cursor-pointer">Este Mes</button>
-                  <button onclick="setReportPreset('ALL')" id="preset-btn-ALL" class="report-preset-btn bg-white text-burgundy border border-burgundy/20 px-3 py-1.5 rounded-full text-xs font-bold cursor-pointer">Todo el Historial</button>
+                  <button onclick="setReportPreset('ALL')" id="preset-btn-ALL" class="report-preset-btn bg-white text-burgundy border border-burgundy/20 px-3 py-1.5 rounded-full text-xs font-bold cursor-pointer">Todo</button>
                 </div>
-                <span id="active-period-label" class="text-xs font-bold text-burgundy bg-butter px-3 py-1 rounded-full border border-burgundy/15">
-                  Mostrando: Ventas del Mes
-                </span>
+                <div class="flex items-center gap-2">
+                  <select id="report-status-filter" onchange="renderOrdersTable()" class="bg-white border border-burgundy/25 rounded-full px-3 py-1.5 text-xs font-bold text-burgundy cursor-pointer">
+                    <option value="ALL">Estado: Todos</option>
+                    <option value="Pagado Completo">Solo Pagado Completo</option>
+                    <option value="Pendiente">Solo Falta por Pagar</option>
+                  </select>
+                  <span id="active-period-label" class="hidden sm:inline-block text-xs font-bold text-burgundy bg-butter px-3 py-1 rounded-full border border-burgundy/15">
+                    Ventas del Mes
+                  </span>
+                </div>
               </div>
 
               <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
@@ -613,12 +641,40 @@
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
                   <button onclick="openManualOrderModal()" class="bg-butter border border-burgundy/30 text-burgundy hover:bg-burgundy hover:text-butter px-4 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center gap-1.5">
-                    <i class="fa-solid fa-plus"></i> Registrar Venta Manual
+                    <i class="fa-solid fa-plus"></i> Venta Manual
                   </button>
-                  <button onclick="exportSalesPDF()" class="bg-burgundy text-butter px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider hover:bg-burgundy-light transition-all shadow cursor-pointer flex items-center gap-2">
-                    <i class="fa-solid fa-file-arrow-down"></i> Reporte PDF (Productos y Ventas)
+                  <button onclick="openCashFlowPrintReport()" class="bg-burgundy text-butter px-4 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider hover:bg-burgundy-light transition-all shadow cursor-pointer flex items-center gap-2">
+                    <i class="fa-solid fa-image"></i> PDF Flujo de Caja (con Fotos)
+                  </button>
+                  <button onclick="exportSalesPDF()" class="bg-white border border-burgundy/30 text-burgundy px-4 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider hover:bg-butter transition-all cursor-pointer flex items-center gap-1.5">
+                    <i class="fa-solid fa-file-arrow-down"></i> PDF Rápido
                   </button>
                 </div>
+              </div>
+            </div>
+
+            <!-- Cash Flow Detailed Table (Photo Thumbnail, Model, Size, Color, Customer, Payment, Paid/Pending, Date, Total) -->
+            <div class="space-y-2">
+              <div class="flex items-center justify-between px-1">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-burgundy">
+                  <i class="fa-solid fa-receipt mr-1.5"></i> Detalle de Flujo de Caja y Facturación (Editable en vivo)
+                </h4>
+              </div>
+              <div class="overflow-x-auto bg-white rounded-2xl border border-burgundy/15">
+                <table class="w-full text-left text-xs">
+                  <thead>
+                    <tr class="bg-burgundy text-butter uppercase text-[10px]">
+                      <th class="p-3">Fecha / ID</th>
+                      <th class="p-3">Clienta</th>
+                      <th class="p-3">Modelo Vendido (Foto, Talla y Color)</th>
+                      <th class="p-3">Forma de Pago</th>
+                      <th class="p-3">Estado de Pago</th>
+                      <th class="p-3 text-right">Total ($)</th>
+                      <th class="p-3 text-center">Acción</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-orders-tbody" class="divide-y divide-burgundy/10"></tbody>
+                </table>
               </div>
             </div>
 
@@ -634,48 +690,20 @@
                 <table class="w-full text-left text-xs">
                   <thead>
                     <tr class="bg-burgundy text-butter uppercase text-[10px]">
+                      <th class="p-2.5">Foto</th>
                       <th class="p-2.5">Código</th>
-                      <th class="p-2.5">Descripción</th>
+                      <th class="p-2.5">Descripción / Color</th>
                       <th class="p-2.5 text-center">T6</th>
                       <th class="p-2.5 text-center">T8</th>
                       <th class="p-2.5 text-center">T10</th>
                       <th class="p-2.5 text-center">T12</th>
                       <th class="p-2.5 text-center">T14</th>
-                      <th class="p-2.5 text-center">Vendidos</th>
-                      <th class="p-2.5 text-center">Stock Rest.</th>
+                      <th class="p-2.5 text-center">Vend.</th>
+                      <th class="p-2.5 text-center">Stock</th>
                       <th class="p-2.5 text-right">Ingresos ($)</th>
                     </tr>
                   </thead>
-                  <tbody id="admin-sold-products-tbody" class="divide-y divide-burgundy/10">
-                    <!-- Populated via JS -->
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
-            <!-- Chronological Invoices Table with Editable Payment Method -->
-            <div class="space-y-2">
-              <div class="flex items-center justify-between px-1">
-                <h4 class="text-xs font-bold uppercase tracking-wider text-burgundy">
-                  <i class="fa-solid fa-receipt mr-1.5"></i> Facturas Registradas (Puedes cambiar el método de pago directamente en cada fila)
-                </h4>
-              </div>
-              <div class="overflow-x-auto bg-white rounded-2xl border border-burgundy/15">
-                <table class="w-full text-left text-xs">
-                  <thead>
-                    <tr class="bg-burgundy text-butter uppercase text-[11px]">
-                      <th class="p-3">ID / Fecha</th>
-                      <th class="p-3">Cliente</th>
-                      <th class="p-3">Prendas</th>
-                      <th class="p-3">Método Pago (Editable)</th>
-                      <th class="p-3">Cupón</th>
-                      <th class="p-3 text-right">Total ($)</th>
-                      <th class="p-3 text-center">Acción</th>
-                    </tr>
-                  </thead>
-                  <tbody id="admin-orders-tbody" class="divide-y divide-burgundy/10">
-                    <!-- Orders rendered via JS -->
-                  </tbody>
+                  <tbody id="admin-sold-products-tbody" class="divide-y divide-burgundy/10"></tbody>
                 </table>
               </div>
             </div>
@@ -685,13 +713,13 @@
     </div>
   </div>
 
-  <!-- Manual Sale Registration Modal (for registering yesterday's or WhatsApp sales) -->
+  <!-- Manual Sale Registration Modal -->
   <div id="manual-order-modal" class="fixed inset-0 z-50 hidden overflow-y-auto">
     <div class="fixed inset-0 bg-burgundy-dark/80 backdrop-blur-sm" onclick="closeManualOrderModal()"></div>
     <div class="relative min-h-screen flex items-center justify-center p-4">
       <div class="relative bg-butter border border-burgundy/25 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 animate-fade-in">
         <div class="flex items-center justify-between border-b border-burgundy/15 pb-3">
-          <h4 class="font-editorial text-2xl font-bold text-burgundy">Registrar Venta en Reporte</h4>
+          <h4 class="font-editorial text-2xl font-bold text-burgundy">Registrar Venta en Caja</h4>
           <button onclick="closeManualOrderModal()" class="w-8 h-8 rounded-full bg-burgundy/10 text-burgundy flex items-center justify-center cursor-pointer">
             <i class="fa-solid fa-xmark"></i>
           </button>
@@ -736,13 +764,26 @@
               </select>
             </div>
           </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block font-bold text-burgundy mb-1">Estado de Pago</label>
+              <select id="manual-status" class="w-full bg-white border border-burgundy/20 rounded-xl px-3 py-2 text-burgundy font-semibold">
+                <option value="Pagado Completo">Pagado Completo</option>
+                <option value="Pendiente">Pendiente (Falta por pagar)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-bold text-burgundy mb-1">Cupón (-$10 USD)</label>
+              <input type="text" id="manual-coupon" placeholder="Opcional (resta $10)" class="w-full bg-white border border-burgundy/20 rounded-xl px-3 py-2 text-burgundy uppercase font-semibold">
+            </div>
+          </div>
           <label class="flex items-center gap-2 text-burgundy/85 pt-1 cursor-pointer">
             <input type="checkbox" id="manual-deduct-stock" checked class="accent-burgundy">
             <span>Descontar también del inventario actual</span>
           </label>
         </div>
         <button onclick="saveManualOrder()" class="w-full bg-burgundy text-butter py-3 rounded-full text-xs font-bold uppercase tracking-wider hover:bg-burgundy-light transition-all shadow cursor-pointer">
-          Guardar Factura en Reporte
+          Guardar Factura en Flujo de Caja
         </button>
       </div>
     </div>
@@ -756,15 +797,21 @@
 
   <script>
     // =========================================================================
-    // 0. GOOGLE APPS SCRIPT CLOUD API & CARACAS DATE HELPERS
+    // 0. GOOGLE APPS SCRIPT CLOUD API (REAL-TIME SYNC ACROSS PHONE & PC)
     // =========================================================================
     const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby0VPgHK1F4Wuwc1D8_SKpSpKfFDX7sRohKPp26BSuJ0uXaIlk6w4Iwg-1b1x7kpZN_rA/exec';
+    const FIXED_COUPON_DISCOUNT = 10; // Cupón único fijo: -$10 USD por factura
 
     const PAYMENT_OPTIONS = [
       'Pago Móvil',
       'Zelle',
       'Binance Pay (USDT)',
       'Efectivo ($)'
+    ];
+
+    const STATUS_OPTIONS = [
+      'Pagado Completo',
+      'Pendiente'
     ];
 
     function normalizePaymentMethod(raw) {
@@ -775,6 +822,12 @@
       if (upper.includes('EFECTIVO') || upper.includes('CASH')) return 'Efectivo ($)';
       if (upper.includes('PAGO') || upper.includes('MOVIL') || upper.includes('MÓVIL')) return 'Pago Móvil';
       return val || 'Pago Móvil';
+    }
+
+    function normalizePaymentStatus(raw) {
+      const u = String(raw || '').trim().toUpperCase();
+      if (u.includes('PENDIENTE') || u.includes('FALTA') || u.includes('DEBE')) return 'Pendiente';
+      return 'Pagado Completo';
     }
 
     function getCaracasDateString(offsetDays = 0) {
@@ -807,9 +860,9 @@
       if (state === 'loading') {
         badge.innerHTML = `<i class="fa-solid fa-rotate fa-spin mr-1"></i>${text || 'Sincronizando...'}`;
       } else if (state === 'ok') {
-        badge.innerHTML = `<i class="fa-solid fa-cloud-check mr-1 text-butter-dark"></i>${text || 'Stock en vivo'}`;
+        badge.innerHTML = `<i class="fa-solid fa-cloud-check mr-1 text-butter-dark"></i>${text || 'Nube en vivo'}`;
       } else {
-        badge.innerHTML = `<i class="fa-solid fa-database mr-1"></i>${text || 'Catálogo activo'}`;
+        badge.innerHTML = `<i class="fa-solid fa-database mr-1"></i>${text || 'Modo local'}`;
       }
     }
 
@@ -825,42 +878,62 @@
 
     async function pushFullBackupToCloud(notify = false) {
       if (!APPS_SCRIPT_URL) return;
+      setSyncBadge('loading', 'Subiendo a nube...');
       try {
-        for (const ord of orders) {
-          await callSheetsApi({ action: 'new_order', order: ord }).catch(() => {});
-        }
-        for (const it of inventory) {
-          await callSheetsApi({ action: 'update_stock', item: it }).catch(() => {});
-        }
-        if (notify) showToast('Respaldo enviado a Google Sheets.');
+        await callSheetsApi({
+          action: 'sync_all',
+          orders,
+          inventory,
+          coupons
+        }).catch(async () => {
+          for (const ord of orders) {
+            await callSheetsApi({ action: 'new_order', order: ord }).catch(() => {});
+          }
+          for (const it of inventory) {
+            await callSheetsApi({ action: 'update_stock', item: it }).catch(() => {});
+          }
+        });
+        setSyncBadge('ok', 'Nube en vivo');
+        if (notify) showToast('Ventas e inventario sincronizados en la nube.');
       } catch (e) {
+        setSyncBadge('local', 'Modo local');
         if (notify) showToast('No se pudo conectar con la nube.');
       }
     }
 
     async function syncFromGoogleSheet(notify = false) {
       if (!APPS_SCRIPT_URL) {
-        setSyncBadge('local', 'Catálogo activo');
+        setSyncBadge('local', 'Modo local');
         return;
       }
-      setSyncBadge('loading', 'Actualizando stock...');
+      setSyncBadge('loading', 'Sincronizando...');
       try {
         const res = await fetch(`${APPS_SCRIPT_URL}?action=getData&t=${Date.now()}`);
         const data = await res.json();
         if (data && (data.ok || data.status === 'ok')) {
           if (Array.isArray(data.orders) && data.orders.length > 0) {
-            const existingMap = new Map(orders.map(o => [String(o.id), o]));
+            const cloudMap = new Map();
             data.orders.forEach(cloudOrd => {
               const idStr = String(cloudOrd.id);
-              if (!existingMap.has(idStr)) {
-                existingMap.set(idStr, {
-                  ...cloudOrd,
-                  payment: normalizePaymentMethod(cloudOrd.payment),
-                  date: String(cloudOrd.date || '').slice(0, 10)
+              cloudMap.set(idStr, {
+                ...cloudOrd,
+                payment: normalizePaymentMethod(cloudOrd.payment),
+                status: normalizePaymentStatus(cloudOrd.status || cloudOrd.paymentStatus),
+                date: String(cloudOrd.date || '').slice(0, 10)
+              });
+            });
+            // Preserve any local orders not yet pushed to cloud
+            orders.forEach(localOrd => {
+              const idStr = String(localOrd.id);
+              if (!cloudMap.has(idStr)) {
+                cloudMap.set(idStr, {
+                  ...localOrd,
+                  payment: normalizePaymentMethod(localOrd.payment),
+                  status: normalizePaymentStatus(localOrd.status || localOrd.paymentStatus)
                 });
               }
             });
-            orders = Array.from(existingMap.values()).sort((a, b) => String(b.date).localeCompare(String(a.date)));
+            orders = Array.from(cloudMap.values()).sort((a, b) => String(b.date).localeCompare(String(a.date)));
             saveOrders();
           }
 
@@ -902,7 +975,7 @@
           }
 
           if (Array.isArray(data.coupons) && data.coupons.length > 0) {
-            coupons = data.coupons;
+            coupons = data.coupons.map(c => ({ ...c, type: 'fixed', value: FIXED_COUPON_DISCOUNT }));
             saveCoupons();
           }
 
@@ -917,14 +990,14 @@
           if (!document.getElementById('quick-pdf-modal').classList.contains('hidden')) {
             updateQuickPdfSummary();
           }
-          setSyncBadge('ok', 'Stock en vivo');
-          if (notify) showToast('Inventario y ventas sincronizados con Google Sheet.');
+          setSyncBadge('ok', 'Nube en vivo');
+          if (notify) showToast('Datos actualizados en tiempo real.');
         } else {
-          setSyncBadge('local', 'Catálogo activo');
+          setSyncBadge('local', 'Modo local');
         }
       } catch (err) {
         console.warn('Sync fallback to local cache:', err);
-        setSyncBadge('local', 'Catálogo activo');
+        setSyncBadge('local', 'Modo local');
       }
     }
 
@@ -941,7 +1014,7 @@
     }
 
     // =========================================================================
-    // 1. REAL GOOGLE DRIVE PUBLIC FOLDER MAPPING ("BRUMA FOTOS" / "bruma store")
+    // 1. REAL GOOGLE DRIVE PUBLIC FOLDER MAPPING
     // =========================================================================
     const DRIVE_PHOTO_IDS = {
       'SS-ROS-01': ['1XwJFX0LvPe8XSDv1Nos1TMk5bWg_X9QJ', '1E5iGkW2q7P_k5dbfVAl5Xr25ei4Fm7xs', '1XwMRUSPe76643PuDM57eXZP3_GOtzvX0'],
@@ -964,6 +1037,12 @@
       if (!id) return '';
       if (id.startsWith('http')) return id;
       return `https://drive.google.com/thumbnail?id=${id}&sz=w1000`;
+    }
+
+    function getDriveThumbUrl(code) {
+      const pid = (photoMap[code] || [])[0] || '';
+      if (!pid) return makeBrumaPlaceholder(code || 'BRUMA');
+      return getDriveUrl(pid);
     }
 
     function handleDriveImgError(imgEl, id, codeLabel) {
@@ -1007,7 +1086,7 @@
     }
 
     // =========================================================================
-    // 2. OFFICIAL INVENTORY FROM "bruma store" SPREADSHEET (14 REFERENCES)
+    // 2. OFFICIAL INVENTORY (14 REFERENCES) & FIXED -$10 USD COUPONS
     // =========================================================================
     const DEFAULT_INVENTORY = [
       { code: 'SS-ROS-01', brand: 'STOP SHOP', description: 'BAGUI ROSA TELA LATERAL', color: 'ROSA', category: 'BAGUI', price: 70, sizes: { '6': 0, '8': 2, '10': 3, '12': 2, '14': 0 }, sold: 0 },
@@ -1027,8 +1106,8 @@
     ];
 
     const DEFAULT_COUPONS = [
-      { code: 'BRUMAVIP10', type: 'percent', value: 10, used: false, usedBy: '' },
-      { code: 'CARACAS15', type: 'fixed', value: 15, used: false, usedBy: '' }
+      { code: 'BRUMA10', type: 'fixed', value: 10, used: false, usedBy: '' },
+      { code: 'BRUMAVIP10', type: 'fixed', value: 10, used: false, usedBy: '' }
     ];
 
     // =========================================================================
@@ -1051,8 +1130,10 @@
 
     let photoMap = readFirstAvailableStorage(['bruma_photos_v4', 'bruma_photos_v3', 'bruma_backup_mirror_photos'], DRIVE_PHOTO_IDS);
     let inventory = readFirstAvailableStorage(['bruma_inventory_v4', 'bruma_inventory_v3', 'bruma_inventory_v2', 'bruma_backup_mirror_inventory'], DEFAULT_INVENTORY);
-    let coupons = readFirstAvailableStorage(['bruma_coupons_v4', 'bruma_coupons_v3', 'bruma_coupons_v2', 'bruma_backup_mirror_coupons'], DEFAULT_COUPONS);
-    let orders = readFirstAvailableStorage(['bruma_orders_v4', 'bruma_orders_v3', 'bruma_orders_v2', 'bruma_backup_mirror_orders'], []);
+    let coupons = readFirstAvailableStorage(['bruma_coupons_v4', 'bruma_coupons_v3', 'bruma_coupons_v2', 'bruma_backup_mirror_coupons'], DEFAULT_COUPONS)
+      .map(c => ({ ...c, type: 'fixed', value: FIXED_COUPON_DISCOUNT }));
+    let orders = readFirstAvailableStorage(['bruma_orders_v4', 'bruma_orders_v3', 'bruma_orders_v2', 'bruma_backup_mirror_orders'], [])
+      .map(o => ({ ...o, status: normalizePaymentStatus(o.status || o.paymentStatus) }));
     let analytics = readFirstAvailableStorage(['bruma_analytics_v4', 'bruma_analytics_v3', 'bruma_analytics_v2'], { visits: 128, whatsappClicks: 19, instagramClicks: 34 });
 
     if (!sessionStorage.getItem('bruma_visited')) {
@@ -1115,7 +1196,16 @@
       const parsed = [];
       let m;
       while ((m = regex.exec(str)) !== null) {
-        parsed.push({ qty: parseInt(m[1], 10), code: m[2].toUpperCase(), size: m[3] });
+        const code = m[2].toUpperCase();
+        const prod = inventory.find(p => p.code.toUpperCase() === code);
+        parsed.push({
+          qty: parseInt(m[1], 10),
+          code,
+          description: prod ? prod.description : code,
+          color: prod ? prod.color : '',
+          size: m[3],
+          price: prod ? prod.price : 0
+        });
       }
       return parsed;
     }
@@ -1399,16 +1489,8 @@
     // =========================================================================
     function openLookModal() {
       const bundles = [
-        {
-          title: 'Look Caracas Monocromo',
-          subtitle: 'Silueta relajada de alto impacto visual',
-          codes: ['SS-NEG-04', 'SS-BLA-14']
-        },
-        {
-          title: 'Cápsula Tierra & Textura',
-          subtitle: 'Tonos neutros cálidos para uso diario o casual chic',
-          codes: ['SS-CAF-02', 'SS-CAQ-05']
-        }
+        { title: 'Look Caracas Monocromo', subtitle: 'Silueta relajada de alto impacto visual', codes: ['SS-NEG-04', 'SS-BLA-14'] },
+        { title: 'Cápsula Tierra & Textura', subtitle: 'Tonos neutros cálidos para uso diario o casual chic', codes: ['SS-CAF-02', 'SS-CAQ-05'] }
       ];
 
       document.getElementById('look-bundles-container').innerHTML = bundles.map(b => {
@@ -1466,10 +1548,11 @@
     }
 
     // =========================================================================
-    // 6B. QUICK PDF REPORT MODAL (NO PASSWORD REQUIRED)
+    // 6B. QUICK CASH FLOW PDF MODAL (NO PASSWORD REQUIRED)
     // =========================================================================
     function openQuickPdfModal() {
       document.getElementById('quick-pdf-modal').classList.remove('hidden');
+      syncFromGoogleSheet(false);
       setQuickPdfPreset('MONTH');
     }
 
@@ -1540,8 +1623,20 @@
     function updateQuickPdfSummary() {
       const filtered = getQuickFilteredOrders();
       const total = filtered.reduce((s, o) => s + Number(o.total || 0), 0);
+      const paid = filtered.filter(o => normalizePaymentStatus(o.status) === 'Pagado Completo').reduce((s, o) => s + Number(o.total || 0), 0);
+      const pending = filtered.filter(o => normalizePaymentStatus(o.status) === 'Pendiente').reduce((s, o) => s + Number(o.total || 0), 0);
       document.getElementById('qpdf-count').textContent = filtered.length;
       document.getElementById('qpdf-total').textContent = `$${total.toFixed(2)}`;
+      document.getElementById('qpdf-paid').textContent = `$${paid.toFixed(2)}`;
+      document.getElementById('qpdf-pending').textContent = `$${pending.toFixed(2)}`;
+    }
+
+    function openQuickCashFlowPrint() {
+      const filtered = getQuickFilteredOrders();
+      const exactDay = document.getElementById('qpdf-exact-day').value;
+      const start = document.getElementById('qpdf-start-date').value || 'Inicio';
+      const end = document.getElementById('qpdf-end-date').value || 'Hoy';
+      renderCashFlowPrintWindow(filtered, exactDay, start, end);
     }
 
     function downloadQuickSalesPDF() {
@@ -1553,7 +1648,7 @@
     }
 
     // =========================================================================
-    // 7. SHOPPING BAG, VIP COUPONS & WHATSAPP CHECKOUT (GTM + META PIXEL EVENTS)
+    // 7. SHOPPING BAG, -$10 USD FIXED COUPON & WHATSAPP CHECKOUT
     // =========================================================================
     function toggleCart(forceOpen) {
       const drawer = document.getElementById('cart-drawer');
@@ -1629,10 +1724,10 @@
         return sum + (item ? item.price * entry.qty : 0);
       }, 0);
 
+      // Fixed -$10 USD discount per invoice when coupon is applied
       let discount = 0;
       if (activeCoupon && subtotal > 0) {
-        if (activeCoupon.type === 'percent') discount = subtotal * (activeCoupon.value / 100);
-        else discount = Math.min(subtotal, activeCoupon.value);
+        discount = Math.min(subtotal, FIXED_COUPON_DISCOUNT);
       }
       const total = Math.max(0, subtotal - discount);
       return { subtotal, discount, total };
@@ -1660,13 +1755,12 @@
         feedback.className = 'text-[11px] mt-1.5 font-semibold text-burgundy';
       } else if (found.used) {
         activeCoupon = null;
-        feedback.textContent = 'Este cupón VIP ya fue utilizado anteriormente.';
+        feedback.textContent = 'Este cupón ya fue utilizado anteriormente.';
         feedback.className = 'text-[11px] mt-1.5 font-semibold text-burgundy';
       } else {
         activeCoupon = found;
-        const label = found.type === 'percent' ? `${found.value}% de descuento` : `$${found.value} USD de descuento`;
-        feedback.textContent = `¡Cupón ${found.code} aplicado! (${label})`;
-        feedback.className = 'text-[11px] mt-1.5 font-bold text-burgundy';
+        feedback.textContent = `¡Cupón ${found.code} aplicado! (-$${FIXED_COUPON_DISCOUNT.toFixed(2)} USD a tu factura)`;
+        feedback.className = 'text-[11px] mt-1.5 font-bold text-emerald-800';
       }
       renderCart();
       updateCartBadge();
@@ -1767,6 +1861,7 @@
           orderItems.push({
             code: item.code,
             description: item.description,
+            color: item.color || '',
             size: entry.size,
             qty: entry.qty,
             price: item.price
@@ -1791,6 +1886,7 @@
         phone,
         address,
         payment,
+        status: 'Pendiente', // Nuevo pedido entra como Pendiente hasta confirmar pago
         coupon: appliedCode,
         subtotal,
         discount,
@@ -1824,7 +1920,7 @@
       }
 
       const lines = orderItems.map(i => `• ${i.qty}x ${i.code} (${i.description}) - Talla ${i.size}: $${(i.price * i.qty).toFixed(2)}`).join('%0A');
-      const discountLine = discount > 0 ? `%0A*Cupón VIP (${appliedCode}):* -$${discount.toFixed(2)}` : '';
+      const discountLine = discount > 0 ? `%0A*Cupón (${appliedCode}):* -$${discount.toFixed(2)}` : '';
       const msg = `*NUEVO PEDIDO BRUMA (${orderRecord.id})*%0A%0A*Clienta:* ${encodeURIComponent(name)}%0A*Teléfono:* ${encodeURIComponent(phone)}%0A*Delivery Gratis (Caracas):* ${encodeURIComponent(address)}%0A*Método de Pago:* ${encodeURIComponent(payment)}%0A%0A*Detalle del Pedido:*%0A${lines}%0A%0A*Subtotal:* $${subtotal.toFixed(2)}${discountLine}%0A*TOTAL A PAGAR:* $${total.toFixed(2)}`;
 
       cart = [];
@@ -1843,13 +1939,14 @@
     }
 
     // =========================================================================
-    // 8. ADMIN PANEL (PASSWORD: bruma2026 + EDIT PAYMENT METHOD + DELETE)
+    // 8. ADMIN PANEL (PASSWORD: bruma2026)
     // =========================================================================
     let isAdminAuthenticated = false;
     let currentReportPreset = 'MONTH';
 
     function openAdminModal() {
       document.getElementById('admin-modal').classList.remove('hidden');
+      syncFromGoogleSheet(false);
       if (isAdminAuthenticated) showAdminWorkspace();
     }
 
@@ -1918,10 +2015,7 @@
 
     async function pushInventoryRowToCloud(item) {
       try {
-        await callSheetsApi({
-          action: 'update_stock',
-          item: item
-        });
+        await callSheetsApi({ action: 'update_stock', item: item });
       } catch (err) {
         console.warn('Cloud sync error:', err);
       }
@@ -1934,7 +2028,7 @@
       renderCatalog();
       renderTop3();
       pushInventoryRowToCloud(inventory[idx]);
-      showToast('Stock actualizado.');
+      showToast('Stock actualizado en vivo.');
     }
 
     function updatePriceCell(idx, val) {
@@ -1943,7 +2037,7 @@
       renderCatalog();
       renderTop3();
       pushInventoryRowToCloud(inventory[idx]);
-      showToast('Precio actualizado.');
+      showToast('Precio actualizado en vivo.');
     }
 
     function resetDefaultInventory() {
@@ -2033,27 +2127,24 @@
       reader.readAsArrayBuffer(file);
     }
 
-    // Coupons Management
+    // Coupons Management (Always -$10 USD Fixed)
     function createCoupon() {
       const code = (document.getElementById('new-coupon-code').value || '').trim().toUpperCase();
-      const type = document.getElementById('new-coupon-type').value;
-      const value = parseFloat(document.getElementById('new-coupon-value').value);
-      if (!code || isNaN(value) || value <= 0) {
-        showToast('Completa un código y valor válido.');
+      if (!code) {
+        showToast('Ingresa un código para el cupón.');
         return;
       }
       if (coupons.some(c => c.code === code)) {
         showToast('Ese código ya existe.');
         return;
       }
-      const newC = { code, type, value, used: false, usedBy: '' };
+      const newC = { code, type: 'fixed', value: FIXED_COUPON_DISCOUNT, used: false, usedBy: '' };
       coupons.unshift(newC);
       saveCoupons();
       document.getElementById('new-coupon-code').value = '';
-      document.getElementById('new-coupon-value').value = '';
       renderCouponsTable();
       callSheetsApi({ action: 'create_coupon', coupon: newC }).catch(() => {});
-      showToast(`Cupón ${code} creado.`);
+      showToast(`Cupón ${code} (-$10 USD) creado.`);
     }
 
     function deleteCoupon(idx) {
@@ -2067,7 +2158,7 @@
       tbody.innerHTML = coupons.map((c, idx) => `
         <tr>
           <td class="p-3 font-bold text-burgundy">${c.code}</td>
-          <td class="p-3">${c.type === 'percent' ? `${c.value}%` : `$${Number(c.value).toFixed(2)}`}</td>
+          <td class="p-3 font-bold text-emerald-800">-$${FIXED_COUPON_DISCOUNT.toFixed(2)} USD</td>
           <td class="p-3">
             <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase ${c.used ? 'bg-burgundy/15 text-burgundy' : 'bg-butter text-burgundy border border-burgundy/25'}">
               ${c.used ? 'Usado' : 'Disponible'}
@@ -2116,7 +2207,7 @@
     }
 
     // =========================================================================
-    // 8B. DAILY & MONTHLY REPORT FILTERS, PAYMENT METHOD EDIT, DELETE & BACKUP
+    // 8B. CASH FLOW REPORT, PAYMENT STATUS, EDIT PAYMENT, DELETE & BACKUP
     // =========================================================================
     function updatePresetButtonsUI(activeKey) {
       currentReportPreset = activeKey;
@@ -2141,24 +2232,24 @@
         exactInput.value = d;
         startInput.value = d;
         endInput.value = d;
-        label.textContent = `Mostrando: Día de Hoy (${d})`;
+        label.textContent = `Hoy (${d})`;
       } else if (preset === 'YESTERDAY') {
         const d = getCaracasDateString(-1);
         exactInput.value = d;
         startInput.value = d;
         endInput.value = d;
-        label.textContent = `Mostrando: Día de Ayer (${d})`;
+        label.textContent = `Ayer (${d})`;
       } else if (preset === 'MONTH') {
         const bounds = getCaracasMonthBounds();
         exactInput.value = '';
         startInput.value = bounds.start;
         endInput.value = bounds.end;
-        label.textContent = `Mostrando: Ventas del Mes (${bounds.start} al ${bounds.end})`;
+        label.textContent = `Mes (${bounds.start} al ${bounds.end})`;
       } else {
         exactInput.value = '';
         startInput.value = '';
         endInput.value = '';
-        label.textContent = 'Mostrando: Todo el Historial';
+        label.textContent = 'Todo el Historial';
       }
       renderOrdersTable();
     }
@@ -2173,9 +2264,9 @@
       if (exact) {
         startInput.value = exact;
         endInput.value = exact;
-        label.textContent = `Mostrando: Día Específico (${exact})`;
+        label.textContent = `Día (${exact})`;
       } else {
-        label.textContent = 'Mostrando: Rango Personalizado';
+        label.textContent = 'Rango Personalizado';
       }
       renderOrdersTable();
     }
@@ -2186,18 +2277,20 @@
       const s = document.getElementById('report-start-date').value;
       const e = document.getElementById('report-end-date').value;
       document.getElementById('active-period-label').textContent = (s || e)
-        ? `Mostrando: ${s || 'Inicio'} al ${e || 'Hoy'}`
-        : 'Mostrando: Todo el Historial';
+        ? `${s || 'Inicio'} al ${e || 'Hoy'}`
+        : 'Todo el Historial';
       renderOrdersTable();
     }
 
     function getFilteredOrders() {
       const start = document.getElementById('report-start-date').value;
       const end = document.getElementById('report-end-date').value;
+      const statusFilter = document.getElementById('report-status-filter') ? document.getElementById('report-status-filter').value : 'ALL';
       return orders.filter(o => {
         const d = String(o.date || '').slice(0, 10);
         if (start && d < start) return false;
         if (end && d > end) return false;
+        if (statusFilter !== 'ALL' && normalizePaymentStatus(o.status) !== statusFilter) return false;
         return true;
       });
     }
@@ -2223,7 +2316,7 @@
             productStats[code] = {
               code,
               description: prod ? prod.description : code,
-              color: prod ? prod.color : '',
+              color: prod ? prod.color : (it.color || ''),
               sizes: { '6': 0, '8': 0, '10': 0, '12': 0, '14': 0 },
               qty: 0,
               revenue: 0,
@@ -2262,14 +2355,28 @@
       showToast(`Pago de ${orders[idx].id} actualizado a ${newPayment}.`);
     }
 
+    function updateOrderStatus(orderId, newStatus) {
+      const idx = orders.findIndex(o => String(o.id) === String(orderId));
+      if (idx === -1) return;
+      orders[idx].status = normalizePaymentStatus(newStatus);
+      saveOrders();
+
+      callSheetsApi({
+        action: 'update_order_status',
+        orderId: orders[idx].id,
+        status: orders[idx].status
+      }).catch(() => {});
+
+      renderOrdersTable();
+      showToast(`Factura ${orders[idx].id}: ${orders[idx].status}.`);
+    }
+
     function deleteOrder(orderId) {
       const idx = orders.findIndex(o => String(o.id) === String(orderId));
       if (idx === -1) return;
       const order = orders[idx];
 
-      if (!confirm(`¿Anular y eliminar la factura ${order.id} de ${order.customer} ($${Number(order.total || 0).toFixed(2)})?
-
-Las prendas de este pedido volverán automáticamente al inventario.`)) {
+      if (!confirm(`¿Anular y eliminar la factura ${order.id} de ${order.customer} ($${Number(order.total || 0).toFixed(2)})?\n\nLas prendas de este pedido volverán automáticamente al inventario.`)) {
         return;
       }
 
@@ -2312,62 +2419,132 @@ Las prendas de este pedido volverán automáticamente al inventario.`)) {
       const prodTbody = document.getElementById('admin-sold-products-tbody');
       const badge = document.getElementById('sold-products-summary-badge');
 
-      const { productList, totalUnitsSold } = buildSoldProductsAggregation(filtered);
+      // Update Cash Flow KPIs
+      const totalSold = filtered.reduce((s, o) => s + Number(o.total || 0), 0);
+      const paidOrders = filtered.filter(o => normalizePaymentStatus(o.status) === 'Pagado Completo');
+      const pendingOrders = filtered.filter(o => normalizePaymentStatus(o.status) === 'Pendiente');
+      const totalPaid = paidOrders.reduce((s, o) => s + Number(o.total || 0), 0);
+      const totalPending = pendingOrders.reduce((s, o) => s + Number(o.total || 0), 0);
+
+      document.getElementById('cf-total-sold').textContent = `$${totalSold.toFixed(2)}`;
+      document.getElementById('cf-total-count').textContent = `${filtered.length} factura(s)`;
+      document.getElementById('cf-total-paid').textContent = `$${totalPaid.toFixed(2)}`;
+      document.getElementById('cf-paid-count').textContent = `${paidOrders.length} pagada(s)`;
+      document.getElementById('cf-total-pending').textContent = `$${totalPending.toFixed(2)}`;
+      document.getElementById('cf-pending-count').textContent = `${pendingOrders.length} pendiente(s)`;
+
+      const { productList, paymentStats, totalUnitsSold } = buildSoldProductsAggregation(filtered);
+
+      // Payment method pills
+      const payBar = document.getElementById('cf-payment-breakdown');
+      const payEntries = Object.entries(paymentStats);
+      payBar.innerHTML = `<span class="font-bold uppercase text-burgundy mr-1">Cierre por Forma de Pago:</span>` + (
+        payEntries.length === 0
+          ? `<span class="text-burgundy/60">Sin movimientos</span>`
+          : payEntries.map(([m, amt]) => `<span class="bg-butter-light border border-burgundy/20 px-3 py-1 rounded-full font-semibold text-burgundy">${m}: <strong>$${Number(amt).toFixed(2)}</strong></span>`).join('')
+      );
+
       if (badge) {
         badge.textContent = `${totalUnitsSold} unidad(es) vendida(s)`;
       }
 
       if (prodTbody) {
         if (productList.length === 0) {
-          prodTbody.innerHTML = `<tr><td colspan="10" class="p-4 text-center text-burgundy/65">No hay productos vendidos en este período.</td></tr>`;
+          prodTbody.innerHTML = `<tr><td colspan="11" class="p-4 text-center text-burgundy/65">No hay productos vendidos en este período.</td></tr>`;
         } else {
-          prodTbody.innerHTML = productList.map(p => `
-            <tr class="hover:bg-butter-light/60">
-              <td class="p-2.5 font-bold text-burgundy">${p.code}</td>
-              <td class="p-2.5 font-medium text-burgundy-dark">${p.description}</td>
-              <td class="p-2.5 text-center">${p.sizes['6']}</td>
-              <td class="p-2.5 text-center">${p.sizes['8']}</td>
-              <td class="p-2.5 text-center">${p.sizes['10']}</td>
-              <td class="p-2.5 text-center">${p.sizes['12']}</td>
-              <td class="p-2.5 text-center">${p.sizes['14']}</td>
-              <td class="p-2.5 text-center font-bold text-burgundy">${p.qty}</td>
-              <td class="p-2.5 text-center text-burgundy/80">${p.remaining}</td>
-              <td class="p-2.5 text-right font-bold text-burgundy">$${p.revenue.toFixed(2)}</td>
-            </tr>
-          `).join('');
+          prodTbody.innerHTML = productList.map(p => {
+            const pid = (photoMap[p.code] || [])[0] || '';
+            return `
+              <tr class="hover:bg-butter-light/60">
+                <td class="p-2">
+                  <img src="${getDriveUrl(pid)}" referrerpolicy="no-referrer" onerror="handleDriveImgError(this, '${pid}', '${p.code}')" class="w-9 h-11 object-cover rounded-md border border-burgundy/15">
+                </td>
+                <td class="p-2.5 font-bold text-burgundy">${p.code}</td>
+                <td class="p-2.5">
+                  <span class="font-medium text-burgundy-dark block">${p.description}</span>
+                  <span class="text-[10px] text-burgundy/70 uppercase">${p.color}</span>
+                </td>
+                <td class="p-2.5 text-center">${p.sizes['6']}</td>
+                <td class="p-2.5 text-center">${p.sizes['8']}</td>
+                <td class="p-2.5 text-center">${p.sizes['10']}</td>
+                <td class="p-2.5 text-center">${p.sizes['12']}</td>
+                <td class="p-2.5 text-center">${p.sizes['14']}</td>
+                <td class="p-2.5 text-center font-bold text-burgundy">${p.qty}</td>
+                <td class="p-2.5 text-center text-burgundy/80">${p.remaining}</td>
+                <td class="p-2.5 text-right font-bold text-burgundy">$${p.revenue.toFixed(2)}</td>
+              </tr>
+            `;
+          }).join('');
         }
       }
 
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-burgundy/65">No hay facturas registradas en este rango de fechas.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-burgundy/65">No hay facturas registradas en este filtro.</td></tr>`;
         return;
       }
+
       tbody.innerHTML = filtered.map(o => {
-        const itemsText = Array.isArray(o.items)
-          ? o.items.map(i => `${i.qty}x ${i.code} (T${i.size})`).join(', ')
-          : (o.items || '');
+        const parsedItems = parseOrderItems(o);
+        const itemsHtml = parsedItems.map(i => {
+          const prod = inventory.find(p => p.code.toUpperCase() === String(i.code).toUpperCase());
+          const pid = (photoMap[i.code] || [])[0] || '';
+          const colorTxt = i.color || (prod ? prod.color : '');
+          const descTxt = i.description || (prod ? prod.description : i.code);
+          return `
+            <div class="flex items-center gap-2 py-1">
+              <img src="${getDriveUrl(pid)}" referrerpolicy="no-referrer" onerror="handleDriveImgError(this, '${pid}', '${i.code}')" class="w-8 h-10 object-cover rounded-md border border-burgundy/15 shrink-0">
+              <div class="leading-tight">
+                <span class="font-bold text-burgundy block">${i.qty}x ${i.code} · ${descTxt}</span>
+                <span class="text-[10px] text-burgundy/75">Talla: <strong>${i.size}</strong> · Color: <strong>${colorTxt || '—'}</strong></span>
+              </div>
+            </div>
+          `;
+        }).join('');
+
         const currentPay = normalizePaymentMethod(o.payment);
-        const optionsHtml = PAYMENT_OPTIONS.map(opt =>
+        const payOptionsHtml = PAYMENT_OPTIONS.map(opt =>
           `<option value="${opt}" ${opt === currentPay ? 'selected' : ''}>${opt}</option>`
         ).join('');
+
+        const currentStatus = normalizePaymentStatus(o.status);
+        const isPaid = currentStatus === 'Pagado Completo';
+        const statusStyle = isPaid
+          ? 'bg-emerald-50 border-emerald-300 text-emerald-800'
+          : 'bg-amber-50 border-amber-300 text-amber-900';
+
+        const couponBadge = (o.coupon && o.coupon !== 'Ninguno')
+          ? `<span class="block text-[10px] text-emerald-800 font-semibold mt-0.5">Cupón: ${o.coupon} (-$${Number(o.discount || 10).toFixed(0)})</span>`
+          : '';
+
         return `
-          <tr class="hover:bg-butter-light/60">
+          <tr class="hover:bg-butter-light/60 align-top">
             <td class="p-3">
-              <span class="font-bold text-burgundy block">${o.id || 'S/N'}</span>
-              <span class="text-[11px] text-burgundy/70">${o.date}</span>
+              <span class="font-bold text-burgundy block">${o.date}</span>
+              <span class="text-[10px] text-burgundy/70">${o.id || 'S/N'}</span>
             </td>
-            <td class="p-3 font-bold text-burgundy">${o.customer}</td>
-            <td class="p-3">${itemsText}</td>
             <td class="p-3">
-              <select onchange="updateOrderPayment('${o.id}', this.value)" class="bg-butter-light border border-burgundy/25 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-burgundy focus:outline-none focus:ring-2 focus:ring-burgundy/40 cursor-pointer">
-                ${optionsHtml}
+              <span class="font-bold text-burgundy block">${o.customer}</span>
+              <span class="text-[10px] text-burgundy/70">${o.phone || ''}</span>
+            </td>
+            <td class="p-3">${itemsHtml}</td>
+            <td class="p-3">
+              <select onchange="updateOrderPayment('${o.id}', this.value)" class="bg-butter-light border border-burgundy/25 rounded-lg px-2 py-1.5 text-xs font-semibold text-burgundy cursor-pointer">
+                ${payOptionsHtml}
               </select>
             </td>
-            <td class="p-3">${o.coupon || 'Ninguno'}</td>
-            <td class="p-3 text-right font-bold text-burgundy">$${Number(o.total || 0).toFixed(2)}</td>
+            <td class="p-3">
+              <select onchange="updateOrderStatus('${o.id}', this.value)" class="border rounded-lg px-2 py-1.5 text-xs font-bold cursor-pointer ${statusStyle}">
+                <option value="Pagado Completo" ${isPaid ? 'selected' : ''}>✓ Pagado Completo</option>
+                <option value="Pendiente" ${!isPaid ? 'selected' : ''}>⏳ Pendiente</option>
+              </select>
+            </td>
+            <td class="p-3 text-right">
+              <span class="font-bold text-burgundy text-sm">$${Number(o.total || 0).toFixed(2)}</span>
+              ${couponBadge}
+            </td>
             <td class="p-3 text-center">
               <button onclick="deleteOrder('${o.id}')" title="Anular y eliminar factura" class="bg-burgundy/10 hover:bg-burgundy text-burgundy hover:text-butter px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition-all cursor-pointer inline-flex items-center gap-1">
-                <i class="fa-solid fa-trash-can"></i> Eliminar
+                <i class="fa-solid fa-trash-can"></i>
               </button>
             </td>
           </tr>
@@ -2375,11 +2552,158 @@ Las prendas de este pedido volverán automáticamente al inventario.`)) {
       }).join('');
     }
 
-    // Manual Order Modal (defaults to yesterday's date so she can quickly recover yesterday's sales if needed)
+    // =========================================================================
+    // 8C. VISUAL CASH FLOW PRINT / SAVE-AS-PDF REPORT (WITH THUMBNAIL PHOTOS!)
+    // =========================================================================
+    function openCashFlowPrintReport() {
+      const filtered = getFilteredOrders();
+      const exactDay = document.getElementById('report-exact-day').value;
+      const start = document.getElementById('report-start-date').value || 'Inicio';
+      const end = document.getElementById('report-end-date').value || 'Hoy';
+      renderCashFlowPrintWindow(filtered, exactDay, start, end);
+    }
+
+    function renderCashFlowPrintWindow(filtered, exactDay, start, end) {
+      const periodText = exactDay ? `Día específico: ${exactDay}` : `Período: ${start} al ${end}`;
+      const totalSold = filtered.reduce((s, o) => s + Number(o.total || 0), 0);
+      const paidOrders = filtered.filter(o => normalizePaymentStatus(o.status) === 'Pagado Completo');
+      const pendingOrders = filtered.filter(o => normalizePaymentStatus(o.status) === 'Pendiente');
+      const totalPaid = paidOrders.reduce((s, o) => s + Number(o.total || 0), 0);
+      const totalPending = pendingOrders.reduce((s, o) => s + Number(o.total || 0), 0);
+      const { paymentStats } = buildSoldProductsAggregation(filtered);
+
+      const rowsHtml = filtered.map(o => {
+        const items = parseOrderItems(o);
+        const status = normalizePaymentStatus(o.status);
+        const isPaid = status === 'Pagado Completo';
+        const itemsCell = items.map(it => {
+          const prod = inventory.find(p => p.code.toUpperCase() === String(it.code).toUpperCase());
+          const thumb = getDriveThumbUrl(it.code);
+          const color = it.color || (prod ? prod.color : '—');
+          const desc = it.description || (prod ? prod.description : it.code);
+          return `
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;">
+              <img src="${thumb}" referrerpolicy="no-referrer" style="width:36px;height:46px;object-fit:cover;border-radius:6px;border:1px solid #ddd;">
+              <div>
+                <div style="font-weight:700;color:#7A1E3A;font-size:11px;">${it.qty}x ${it.code} · ${desc}</div>
+                <div style="font-size:10px;color:#555;">Talla: <strong>${it.size}</strong> | Color: <strong>${color}</strong></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <tr>
+            <td style="padding:8px;border-bottom:1px solid #eee;font-size:11px;">
+              <strong>${o.date}</strong><br><span style="color:#777;font-size:10px;">${o.id}</span>
+            </td>
+            <td style="padding:8px;border-bottom:1px solid #eee;font-size:11px;">
+              <strong>${o.customer}</strong><br><span style="color:#777;font-size:10px;">${o.phone || ''}</span>
+            </td>
+            <td style="padding:8px;border-bottom:1px solid #eee;">${itemsCell}</td>
+            <td style="padding:8px;border-bottom:1px solid #eee;font-size:11px;">${normalizePaymentMethod(o.payment)}</td>
+            <td style="padding:8px;border-bottom:1px solid #eee;font-size:11px;">
+              <span style="display:inline-block;padding:3px 8px;border-radius:99px;font-weight:700;font-size:10px;background:${isPaid ? '#dcfce7' : '#fef3c7'};color:${isPaid ? '#166534' : '#92400e'};">
+                ${isPaid ? '✓ Pagado Completo' : '⏳ Falta por Pagar'}
+              </span>
+            </td>
+            <td style="padding:8px;border-bottom:1px solid #eee;text-align:right;font-weight:700;color:#7A1E3A;font-size:12px;">
+              $${Number(o.total || 0).toFixed(2)}
+              ${o.coupon && o.coupon !== 'Ninguno' ? `<div style="font-size:9px;color:#166534;">Cupón ${o.coupon} (-$10)</div>` : ''}
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      const payPills = Object.entries(paymentStats).map(([m, amt]) =>
+        `<span style="background:#F9F3D6;border:1px solid #7A1E3A33;padding:4px 10px;border-radius:99px;font-size:11px;margin-right:6px;">${m}: <strong>$${Number(amt).toFixed(2)}</strong></span>`
+      ).join('');
+
+      const win = window.open('', '_blank');
+      win.document.write(`
+        <!DOCTYPE html>
+        <html lang="es">
+        <head>
+          <meta charset="UTF-8">
+          <meta name="referrer" content="no-referrer">
+          <title>Flujo de Caja BRUMA - ${periodText}</title>
+          <style>
+            body { font-family: system-ui, -apple-system, sans-serif; color: #3b0d1b; margin: 0; padding: 24px; background: #fff; }
+            .header { background: #7A1E3A; color: #F2E8B7; padding: 20px 24px; border-radius: 14px; display: flex; justify-content: space-between; align-items: center; }
+            .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0; }
+            .kpi { padding: 14px; border-radius: 12px; border: 1px solid #e5d8b0; background: #F9F3D6; }
+            .kpi.paid { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+            .kpi.pending { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+            table { width: 100%; border-collapse: collapse; margin-top: 14px; }
+            th { background: #7A1E3A; color: #F2E8B7; text-align: left; padding: 9px 8px; font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; }
+            .no-print { margin-bottom: 16px; display: flex; gap: 10px; }
+            .btn { background: #7A1E3A; color: #F2E8B7; border: none; padding: 10px 18px; border-radius: 99px; font-weight: 700; cursor: pointer; font-size: 12px; }
+            @media print { .no-print { display: none; } body { padding: 0; } }
+          </style>
+        </head>
+        <body>
+          <div class="no-print">
+            <button class="btn" onclick="window.print()">Guardar como PDF / Imprimir</button>
+          </div>
+          <div class="header">
+            <div>
+              <h1 style="margin:0;font-size:22px;letter-spacing:3px;">BRUMA · REPORTE DE FLUJO DE CAJA</h1>
+              <p style="margin:4px 0 0;font-size:12px;opacity:0.9;">@bruma_ccs · ${periodText}</p>
+            </div>
+            <div style="text-align:right;font-size:11px;">Emitido: ${getCaracasDateString(0)}</div>
+          </div>
+
+          <div class="kpis">
+            <div class="kpi">
+              <div style="font-size:10px;text-transform:uppercase;font-weight:700;">Total Vendido</div>
+              <div style="font-size:24px;font-weight:800;margin-top:4px;">$${totalSold.toFixed(2)}</div>
+              <div style="font-size:11px;">${filtered.length} factura(s)</div>
+            </div>
+            <div class="kpi paid">
+              <div style="font-size:10px;text-transform:uppercase;font-weight:700;">Pagado Completo (En Caja)</div>
+              <div style="font-size:24px;font-weight:800;margin-top:4px;">$${totalPaid.toFixed(2)}</div>
+              <div style="font-size:11px;">${paidOrders.length} pagada(s)</div>
+            </div>
+            <div class="kpi pending">
+              <div style="font-size:10px;text-transform:uppercase;font-weight:700;">Falta por Pagar</div>
+              <div style="font-size:24px;font-weight:800;margin-top:4px;">$${totalPending.toFixed(2)}</div>
+              <div style="font-size:11px;">${pendingOrders.length} pendiente(s)</div>
+            </div>
+          </div>
+
+          <div style="margin:12px 0;">
+            <strong style="font-size:11px;text-transform:uppercase;margin-right:8px;">Formas de Pago:</strong>
+            ${payPills || '<span style="font-size:11px;color:#777;">Sin movimientos</span>'}
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Fecha / ID</th>
+                <th>Clienta</th>
+                <th>Modelo Vendido (Foto, Talla, Color)</th>
+                <th>Forma de Pago</th>
+                <th>Estado</th>
+                <th style="text-align:right;">Total ($)</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rowsHtml || '<tr><td colspan="6" style="padding:20px;text-align:center;color:#777;">Sin facturas en este período.</td></tr>'}
+            </tbody>
+          </table>
+        </body>
+        </html>
+      `);
+      win.document.close();
+    }
+
+    // Manual Order Modal
     function openManualOrderModal() {
-      document.getElementById('manual-date').value = getCaracasDateString(-1);
+      document.getElementById('manual-date').value = getCaracasDateString(0);
       document.getElementById('manual-customer').value = '';
       document.getElementById('manual-qty').value = 1;
+      document.getElementById('manual-coupon').value = '';
+      document.getElementById('manual-status').value = 'Pagado Completo';
       const sel = document.getElementById('manual-code');
       sel.innerHTML = inventory.map(i => `<option value="${i.code}">${i.code} · ${i.description} ($${i.price})</option>`).join('');
       document.getElementById('manual-order-modal').classList.remove('hidden');
@@ -2396,6 +2720,8 @@ Las prendas de este pedido volverán automáticamente al inventario.`)) {
       const size = document.getElementById('manual-size').value;
       const qty = Math.max(1, parseInt(document.getElementById('manual-qty').value, 10) || 1);
       const payment = document.getElementById('manual-payment').value;
+      const status = document.getElementById('manual-status').value;
+      const couponCode = (document.getElementById('manual-coupon').value || '').trim().toUpperCase();
       const deduct = document.getElementById('manual-deduct-stock').checked;
 
       if (!customer) {
@@ -2407,6 +2733,9 @@ Las prendas de este pedido volverán automáticamente al inventario.`)) {
       if (!item) return;
 
       const subtotal = item.price * qty;
+      const discount = couponCode ? Math.min(subtotal, FIXED_COUPON_DISCOUNT) : 0;
+      const total = Math.max(0, subtotal - discount);
+
       if (deduct) {
         item.sizes[size] = Math.max(0, (Number(item.sizes[size]) || 0) - qty);
         pushInventoryRowToCloud(item);
@@ -2419,11 +2748,12 @@ Las prendas de este pedido volverán automáticamente al inventario.`)) {
         phone: 'WhatsApp',
         address: 'Caracas',
         payment,
-        coupon: 'Ninguno',
+        status,
+        coupon: couponCode || 'Ninguno',
         subtotal,
-        discount: 0,
-        total: subtotal,
-        items: [{ code: item.code, description: item.description, size, qty, price: item.price }]
+        discount,
+        total,
+        items: [{ code: item.code, description: item.description, color: item.color || '', size, qty, price: item.price }]
       };
 
       orders.unshift(orderRecord);
@@ -2437,18 +2767,12 @@ Las prendas de este pedido volverán automáticamente al inventario.`)) {
       renderAnalyticsTab();
       renderCatalog();
       renderTop3();
-      showToast(`Venta ${orderRecord.id} guardada y Top 3 actualizado.`);
+      showToast(`Factura ${orderRecord.id} guardada en flujo de caja.`);
     }
 
     // Export & Import JSON Backup across devices
     function exportBackupJSON() {
-      const backup = {
-        exportedAt: new Date().toISOString(),
-        inventory,
-        orders,
-        coupons,
-        analytics
-      };
+      const backup = { exportedAt: new Date().toISOString(), inventory, orders, coupons, analytics };
       const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -2467,8 +2791,14 @@ Las prendas de este pedido volverán automáticamente al inventario.`)) {
         try {
           const data = JSON.parse(e.target.result);
           if (Array.isArray(data.inventory)) { inventory = data.inventory; saveInventory(); }
-          if (Array.isArray(data.orders)) { orders = data.orders; saveOrders(); }
-          if (Array.isArray(data.coupons)) { coupons = data.coupons; saveCoupons(); }
+          if (Array.isArray(data.orders)) {
+            orders = data.orders.map(o => ({ ...o, status: normalizePaymentStatus(o.status || o.paymentStatus) }));
+            saveOrders();
+          }
+          if (Array.isArray(data.coupons)) {
+            coupons = data.coupons.map(c => ({ ...c, type: 'fixed', value: FIXED_COUPON_DISCOUNT }));
+            saveCoupons();
+          }
           if (data.analytics) { analytics = data.analytics; saveAnalytics(); }
           syncSoldCountersWithOrders();
           renderAdminInventory();
@@ -2499,160 +2829,94 @@ Las prendas de este pedido volverán automáticamente al inventario.`)) {
       const doc = new jsPDF();
       const periodText = exactDay ? `Día específico: ${exactDay}` : `Período: ${start} al ${end}`;
       const totalSum = filtered.reduce((s, o) => s + Number(o.total || 0), 0);
+      const totalPaid = filtered.filter(o => normalizePaymentStatus(o.status) === 'Pagado Completo').reduce((s, o) => s + Number(o.total || 0), 0);
+      const totalPending = filtered.filter(o => normalizePaymentStatus(o.status) === 'Pendiente').reduce((s, o) => s + Number(o.total || 0), 0);
       const { productList, paymentStats, totalUnitsSold } = buildSoldProductsAggregation(filtered);
 
-      // Header Banner
       doc.setFillColor(122, 30, 58);
       doc.rect(0, 0, 210, 34, 'F');
       doc.setTextColor(242, 232, 183);
       doc.setFontSize(18);
       doc.setFont(undefined, 'bold');
-      doc.text('BRUMA (@bruma_ccs) · Reporte de Ventas y Productos', 14, 16);
+      doc.text('BRUMA (@bruma_ccs) · Flujo de Caja y Ventas', 14, 16);
       doc.setFontSize(9.5);
       doc.setFont(undefined, 'normal');
       doc.text(`${periodText}   |   Emitido: ${getCaracasDateString(0)}`, 14, 25);
 
-      // Executive Summary Strip
       doc.setFillColor(249, 243, 214);
-      doc.roundedRect(14, 40, 182, 16, 2, 2, 'F');
+      doc.roundedRect(14, 40, 182, 18, 2, 2, 'F');
       doc.setTextColor(86, 18, 39);
-      doc.setFontSize(10);
+      doc.setFontSize(9.5);
       doc.setFont(undefined, 'bold');
-      doc.text(`Facturas Activas: ${filtered.length}`, 20, 50);
-      doc.text(`Prendas Vendidas: ${totalUnitsSold} unid.`, 78, 50);
-      doc.text(`Ingresos Netos: $${totalSum.toFixed(2)}`, 142, 50);
+      doc.text(`Total Vendido: $${totalSum.toFixed(2)} (${filtered.length} fact.)`, 18, 48);
+      doc.text(`Pagado Completo: $${totalPaid.toFixed(2)}`, 18, 54);
+      doc.text(`Falta por Pagar: $${totalPending.toFixed(2)}`, 115, 54);
+      doc.text(`Prendas: ${totalUnitsSold} unid.`, 115, 48);
 
-      // SECTION 1: PRODUCTOS VENDIDOS POR REFERENCIA Y TALLA
-      let y = 66;
-      doc.setFontSize(11.5);
+      let y = 68;
+      doc.setFontSize(11);
       doc.setTextColor(122, 30, 58);
-      doc.text('1. Resumen de Productos Vendidos (por Referencia y Talla)', 14, y);
-      y += 5;
-
-      doc.setFillColor(122, 30, 58);
-      doc.rect(14, y, 182, 7, 'F');
-      doc.setTextColor(242, 232, 183);
-      doc.setFontSize(7.8);
-      doc.text('CÓDIGO', 16, y + 5);
-      doc.text('DESCRIPCIÓN', 39, y + 5);
-      doc.text('T6', 102, y + 5);
-      doc.text('T8', 111, y + 5);
-      doc.text('T10', 120, y + 5);
-      doc.text('T12', 130, y + 5);
-      doc.text('T14', 140, y + 5);
-      doc.text('VEND.', 151, y + 5);
-      doc.text('STOCK', 164, y + 5);
-      doc.text('TOTAL ($)', 179, y + 5);
-      y += 11;
-
-      doc.setTextColor(86, 18, 39);
-      doc.setFont(undefined, 'normal');
-
-      if (productList.length === 0) {
-        doc.text('Sin productos vendidos en el rango seleccionado.', 16, y);
-        y += 8;
-      } else {
-        productList.forEach((p, idx) => {
-          if (y > 272) { doc.addPage(); y = 20; }
-          if (idx % 2 === 1) {
-            doc.setFillColor(249, 243, 214);
-            doc.rect(14, y - 4, 182, 6.5, 'F');
-          }
-          doc.setFont(undefined, 'bold');
-          doc.text(p.code, 16, y);
-          doc.setFont(undefined, 'normal');
-          doc.text(String(p.description || '').slice(0, 32), 39, y);
-          doc.text(String(p.sizes['6']), 103, y);
-          doc.text(String(p.sizes['8']), 112, y);
-          doc.text(String(p.sizes['10']), 121, y);
-          doc.text(String(p.sizes['12']), 131, y);
-          doc.text(String(p.sizes['14']), 141, y);
-          doc.setFont(undefined, 'bold');
-          doc.text(String(p.qty), 153, y);
-          doc.setFont(undefined, 'normal');
-          doc.text(String(p.remaining), 166, y);
-          doc.setFont(undefined, 'bold');
-          doc.text(`$${p.revenue.toFixed(2)}`, 179, y);
-          doc.setFont(undefined, 'normal');
-          y += 6.8;
-        });
-      }
-
-      // SECTION 2: CIERRE POR MÉTODO DE PAGO
-      y += 6;
-      if (y > 250) { doc.addPage(); y = 20; }
-      doc.setFontSize(11.5);
-      doc.setFont(undefined, 'bold');
-      doc.setTextColor(122, 30, 58);
-      doc.text('2. Cierre por Método de Pago', 14, y);
+      doc.text('1. Cierre por Forma de Pago', 14, y);
       y += 6;
       doc.setFontSize(9);
       doc.setTextColor(86, 18, 39);
-      const payEntries = Object.entries(paymentStats);
-      if (payEntries.length === 0) {
+      Object.entries(paymentStats).forEach(([method, amount]) => {
         doc.setFont(undefined, 'normal');
-        doc.text('Sin movimientos registrados.', 16, y);
-        y += 7;
-      } else {
-        payEntries.forEach(([method, amount]) => {
-          doc.setFont(undefined, 'normal');
-          doc.text(`• ${method}:`, 16, y);
-          doc.setFont(undefined, 'bold');
-          doc.text(`$${Number(amount).toFixed(2)}`, 75, y);
-          y += 6;
-        });
-      }
+        doc.text(`• ${method}:`, 16, y);
+        doc.setFont(undefined, 'bold');
+        doc.text(`$${Number(amount).toFixed(2)}`, 75, y);
+        y += 5.5;
+      });
 
-      // SECTION 3: DETALLE DE FACTURAS
-      y += 6;
-      if (y > 245) { doc.addPage(); y = 20; }
-      doc.setFontSize(11.5);
+      y += 4;
+      doc.setFontSize(11);
       doc.setFont(undefined, 'bold');
       doc.setTextColor(122, 30, 58);
-      doc.text('3. Detalle Cronológico de Facturas', 14, y);
+      doc.text('2. Detalle de Facturas y Estado de Pago', 14, y);
       y += 5;
 
       doc.setFillColor(122, 30, 58);
       doc.rect(14, y, 182, 7, 'F');
       doc.setTextColor(242, 232, 183);
-      doc.setFontSize(7.8);
-      doc.text('FACTURA / FECHA', 16, y + 5);
-      doc.text('CLIENTA', 52, y + 5);
-      doc.text('PRENDAS', 92, y + 5);
-      doc.text('MÉTODO PAGO', 148, y + 5);
+      doc.setFontSize(7.5);
+      doc.text('FECHA', 16, y + 5);
+      doc.text('CLIENTA', 37, y + 5);
+      doc.text('PRENDAS (TALLA)', 74, y + 5);
+      doc.text('PAGO', 124, y + 5);
+      doc.text('ESTADO', 152, y + 5);
       doc.text('TOTAL', 180, y + 5);
       y += 11;
 
       doc.setTextColor(86, 18, 39);
       doc.setFont(undefined, 'normal');
-
       filtered.forEach(o => {
         if (y > 275) { doc.addPage(); y = 20; }
-        const itemsText = Array.isArray(o.items)
-          ? o.items.map(i => `${i.qty}x ${i.code}(T${i.size})`).join(', ')
-          : String(o.items || '');
-        doc.text(`${o.id || ''} (${o.date || ''})`, 16, y);
-        doc.text(String(o.customer || '').slice(0, 20), 52, y);
-        doc.text(itemsText.slice(0, 30), 92, y);
-        doc.text(normalizePaymentMethod(o.payment).slice(0, 17), 148, y);
+        const itemsText = parseOrderItems(o).map(i => `${i.qty}x ${i.code}(T${i.size})`).join(', ');
+        doc.text(String(o.date || ''), 16, y);
+        doc.text(String(o.customer || '').slice(0, 18), 37, y);
+        doc.text(itemsText.slice(0, 25), 74, y);
+        doc.text(normalizePaymentMethod(o.payment).slice(0, 14), 124, y);
+        doc.text(normalizePaymentStatus(o.status) === 'Pagado Completo' ? 'Pagado' : 'Pendiente', 152, y);
         doc.setFont(undefined, 'bold');
         doc.text(`$${Number(o.total || 0).toFixed(2)}`, 180, y);
         doc.setFont(undefined, 'normal');
-        y += 6.8;
+        y += 6.5;
       });
 
       const fileTag = exactDay ? exactDay : `${start}_a_${end}`;
-      doc.save(`Reporte_BRUMA_${fileTag}.pdf`);
+      doc.save(`Flujo_Caja_BRUMA_${fileTag}.pdf`);
       showToast('Reporte PDF descargado.');
     }
 
     // =========================================================================
-    // 9. INITIALIZE APP & SYNC LIVE INVENTORY FROM GOOGLE SHEET
+    // 9. INITIALIZE APP & AUTO-SYNC LIVE DATA FROM GOOGLE SHEET
     // =========================================================================
     renderTop3();
     renderCatalog();
     updateCartBadge();
     syncFromGoogleSheet(false);
+    // Auto-refresh every 60s so phone and PC stay synchronized in real time
+    setInterval(() => syncFromGoogleSheet(false), 60000);
   </script>
 </body>
 </html>
