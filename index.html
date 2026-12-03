@@ -546,7 +546,7 @@
             <div class="space-y-2">
               <div class="flex items-center justify-between px-1 flex-wrap gap-2">
                 <h4 class="text-xs font-bold uppercase tracking-wider text-burgundy">
-                  <i class="fa-solid fa-receipt mr-1.5"></i> Facturas · Edita forma de pago, abono pendiente o aplica cupón (-$10)
+                  <i class="fa-solid fa-receipt mr-1.5"></i> Facturas · Edita forma de pago, abono pendiente o aplica cupón (-$10) por producto (con clave)
                 </h4>
               </div>
               <div class="overflow-x-auto bg-white rounded-2xl border border-burgundy/15">
@@ -680,6 +680,49 @@
         <button onclick="saveManualOrder()" class="w-full bg-burgundy text-butter py-3 rounded-full text-xs font-bold uppercase tracking-wider hover:bg-burgundy-light transition-all shadow cursor-pointer">
           Guardar Factura en Flujo de Caja
         </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Coupon Authorization Modal (Password-Protected Per-Product Coupon) -->
+  <div id="coupon-auth-modal" class="fixed inset-0 z-50 hidden overflow-y-auto">
+    <div class="fixed inset-0 bg-burgundy-dark/80 backdrop-blur-sm" onclick="closeCouponAuthModal()"></div>
+    <div class="relative min-h-screen flex items-center justify-center p-4">
+      <div class="relative bg-butter border border-burgundy/25 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 animate-fade-in">
+        <div class="flex items-center justify-between border-b border-burgundy/15 pb-3">
+          <div>
+            <span class="text-[10px] uppercase tracking-[0.2em] text-burgundy/65 font-bold block">Autorización Requerida</span>
+            <h4 class="font-editorial text-2xl font-bold text-burgundy">Aplicar Cupón por Producto</h4>
+          </div>
+          <button onclick="closeCouponAuthModal()" class="w-8 h-8 rounded-full bg-burgundy/10 text-burgundy hover:bg-burgundy hover:text-butter flex items-center justify-center cursor-pointer transition-colors">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div id="coupon-auth-product-info" class="bg-butter-light p-3.5 rounded-2xl border border-burgundy/15 text-xs space-y-1">
+          <!-- Populated via JS -->
+        </div>
+
+        <div class="space-y-3 text-xs">
+          <div>
+            <label class="block font-bold text-burgundy mb-1">Código del Cupón (-$10.00 USD a este producto)</label>
+            <input type="text" id="coupon-auth-code" value="BRUMA10" placeholder="Ej: BRUMA10" class="w-full bg-white border border-burgundy/20 rounded-xl px-3.5 py-2.5 text-burgundy uppercase font-bold focus:outline-none focus:ring-2 focus:ring-burgundy/40">
+          </div>
+          <div>
+            <label class="block font-bold text-burgundy mb-1"><i class="fa-solid fa-key mr-1"></i>Confirma tu Clave Administrativa *</label>
+            <input type="password" id="coupon-auth-password" onkeydown="if(event.key==='Enter') confirmApplyItemCoupon()" placeholder="Ingresa la clave para autorizar" class="w-full bg-white border border-burgundy/25 rounded-xl px-3.5 py-2.5 text-burgundy text-center font-semibold focus:outline-none focus:ring-2 focus:ring-burgundy">
+            <p id="coupon-auth-error" class="text-[11px] text-burgundy font-bold mt-1.5 hidden">Clave incorrecta. No se aplicó el cupón.</p>
+          </div>
+        </div>
+
+        <div class="flex gap-2 pt-1">
+          <button onclick="closeCouponAuthModal()" class="flex-1 bg-butter-light border border-burgundy/25 text-burgundy py-2.5 rounded-full text-xs font-bold uppercase tracking-wider hover:bg-white transition-all cursor-pointer">
+            Cancelar
+          </button>
+          <button onclick="confirmApplyItemCoupon()" class="flex-1 bg-burgundy text-butter py-2.5 rounded-full text-xs font-bold uppercase tracking-wider hover:bg-burgundy-light transition-all shadow cursor-pointer">
+            Autorizar (-$10)
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -2221,7 +2264,7 @@
             productStats[code].sizes[size] += qty;
           }
           productStats[code].qty += qty;
-          productStats[code].revenue += unitPrice * qty;
+          productStats[code].revenue += Math.max(0, (unitPrice * qty) - Number(it.couponDiscount || 0));
           totalUnitsSold += qty;
         });
       });
@@ -2292,25 +2335,41 @@
       showToast(pending > 0 ? `Abono guardado ($${ord.paidAmount.toFixed(2)}). Pendiente por pagar: $${pending.toFixed(2)}` : `Factura ${ord.id} marcada como Pagada Completa.`);
     }
 
-    // Aplicar cupón (-$10 USD) directamente a una factura ya registrada
-    function applyCouponToOrder(orderId) {
-      const idx = orders.findIndex(o => String(o.id) === String(orderId));
-      if (idx === -1) return;
-      const ord = orders[idx];
+    // =========================================================================
+    // CUPÓN POR PRODUCTO EN FACTURA (CON CONFIRMACIÓN DE CLAVE ADMINISTRATIVA)
+    // =========================================================================
+    let pendingCouponTarget = null; // { orderId, itemIdx }
 
-      const codePrompt = prompt(`Ingresa el código del cupón (-$${FIXED_COUPON_DISCOUNT} USD) para aplicar a la factura ${ord.id} de ${ord.customer}:`, 'BRUMA10');
-      if (codePrompt === null) return;
-      const code = codePrompt.trim().toUpperCase() || 'BRUMA10';
+    function recalculateOrderTotalsFromItems(ord) {
+      const items = parseOrderItems(ord);
+      ord.items = items;
 
-      const baseSubtotal = Number(ord.subtotal || ord.total || 0);
-      const newDiscount = Math.min(baseSubtotal, FIXED_COUPON_DISCOUNT);
-      const newTotal = Math.max(0, Number((baseSubtotal - newDiscount).toFixed(2)));
+      const computedSubtotal = items.reduce((sum, it) => {
+        const prod = inventory.find(p => p.code.toUpperCase() === String(it.code).toUpperCase());
+        const unitPrice = Number(it.price || (prod ? prod.price : 0));
+        it.price = unitPrice;
+        return sum + unitPrice * Number(it.qty || 1);
+      }, 0);
+
+      const baseSubtotal = computedSubtotal > 0 ? computedSubtotal : Number(ord.subtotal || ord.total || 0);
+      const itemDiscounts = items.reduce((sum, it) => sum + Number(it.couponDiscount || 0), 0);
+      const appliedCodes = items.filter(it => it.coupon && Number(it.couponDiscount || 0) > 0).map(it => it.coupon);
+
       const wasFullPaid = normalizePaymentStatus(ord.status) === 'Pagado Completo';
+      const newTotal = Math.max(0, Number((baseSubtotal - itemDiscounts).toFixed(2)));
 
-      ord.subtotal = baseSubtotal;
-      ord.coupon = code;
-      ord.discount = newDiscount;
+      ord.subtotal = Number(baseSubtotal.toFixed(2));
+      ord.discount = Number(itemDiscounts.toFixed(2));
       ord.total = newTotal;
+
+      if (appliedCodes.length === 0) {
+        ord.coupon = 'Ninguno';
+      } else if (appliedCodes.length === 1) {
+        ord.coupon = appliedCodes[0];
+      } else {
+        const unique = [...new Set(appliedCodes)];
+        ord.coupon = unique.length === 1 ? `${unique[0]} (x${appliedCodes.length})` : appliedCodes.join(', ');
+      }
 
       if (wasFullPaid) {
         ord.paidAmount = newTotal;
@@ -2318,44 +2377,111 @@
         ord.paidAmount = Math.min(newTotal, getOrderPaidAmount(ord));
         if (ord.paidAmount >= newTotal) ord.status = 'Pagado Completo';
       }
+    }
 
-      // Si el cupón existe en la lista de cupones, lo marca como usado
+    function openItemCouponModal(orderId, itemIdx) {
+      const ord = orders.find(o => String(o.id) === String(orderId));
+      if (!ord) return;
+      const items = parseOrderItems(ord);
+      const it = items[itemIdx];
+      if (!it) return;
+
+      const prod = inventory.find(p => p.code.toUpperCase() === String(it.code).toUpperCase());
+      const desc = it.description || (prod ? prod.description : it.code);
+      const unitPrice = Number(it.price || (prod ? prod.price : 0));
+      const lineTotal = unitPrice * Number(it.qty || 1);
+
+      pendingCouponTarget = { orderId: ord.id, itemIdx };
+      document.getElementById('coupon-auth-product-info').innerHTML = `
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-burgundy">${ord.id} · ${ord.customer}</span>
+          <span class="font-bold text-burgundy">$${lineTotal.toFixed(2)}</span>
+        </div>
+        <div class="text-burgundy/85 font-semibold">${it.qty}x ${it.code} · ${desc} (Talla ${it.size})</div>
+        <div class="text-[11px] text-emerald-800 font-bold">Descuento a aplicar a este producto: -$${Math.min(lineTotal, FIXED_COUPON_DISCOUNT).toFixed(2)} USD</div>
+      `;
+      document.getElementById('coupon-auth-code').value = 'BRUMA10';
+      document.getElementById('coupon-auth-password').value = '';
+      document.getElementById('coupon-auth-error').classList.add('hidden');
+      document.getElementById('coupon-auth-modal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('coupon-auth-password').focus(), 80);
+    }
+
+    function closeCouponAuthModal() {
+      pendingCouponTarget = null;
+      document.getElementById('coupon-auth-modal').classList.add('hidden');
+    }
+
+    function confirmApplyItemCoupon() {
+      if (!pendingCouponTarget) return;
+      const pwd = document.getElementById('coupon-auth-password').value;
+      const errEl = document.getElementById('coupon-auth-error');
+      if (pwd !== 'bruma2026') {
+        errEl.classList.remove('hidden');
+        return;
+      }
+      errEl.classList.add('hidden');
+
+      const code = (document.getElementById('coupon-auth-code').value || '').trim().toUpperCase() || 'BRUMA10';
+      const idx = orders.findIndex(o => String(o.id) === String(pendingCouponTarget.orderId));
+      if (idx === -1) { closeCouponAuthModal(); return; }
+
+      const ord = orders[idx];
+      const items = parseOrderItems(ord);
+      const it = items[pendingCouponTarget.itemIdx];
+      if (!it) { closeCouponAuthModal(); return; }
+
+      const prod = inventory.find(p => p.code.toUpperCase() === String(it.code).toUpperCase());
+      const unitPrice = Number(it.price || (prod ? prod.price : 0));
+      const lineTotal = unitPrice * Number(it.qty || 1);
+
+      it.coupon = code;
+      it.couponDiscount = Math.min(lineTotal, FIXED_COUPON_DISCOUNT);
+      ord.items = items;
+
+      recalculateOrderTotalsFromItems(ord);
+
       const cObj = coupons.find(c => c.code.toUpperCase() === code);
       if (cObj && !cObj.used) {
         cObj.used = true;
-        cObj.usedBy = `${ord.customer} (${ord.date})`;
+        cObj.usedBy = `${ord.customer} · ${it.code} (${ord.date})`;
         saveCoupons();
       }
 
       saveOrders();
       syncSingleOrderToCloud(ord);
+      closeCouponAuthModal();
       renderOrdersTable();
       renderCouponsTable();
       renderAnalyticsTab();
-      showToast(`Cupón ${code} (-$${newDiscount.toFixed(2)}) aplicado a ${ord.id}. Nuevo total: $${newTotal.toFixed(2)}`);
+      showToast(`Cupón ${code} (-$${it.couponDiscount.toFixed(2)}) aplicado a ${it.code}. Nuevo total: $${ord.total.toFixed(2)}`);
     }
 
-    // Quitar cupón de una factura si se aplicó por error
-    function removeCouponFromOrder(orderId) {
+    function removeItemCoupon(orderId, itemIdx) {
       const idx = orders.findIndex(o => String(o.id) === String(orderId));
       if (idx === -1) return;
       const ord = orders[idx];
-      if (!confirm(`¿Quitar el cupón ${ord.coupon} (-$${Number(ord.discount || 10).toFixed(2)}) de la factura ${ord.id}?`)) return;
+      const items = parseOrderItems(ord);
+      const it = items[itemIdx];
+      if (!it || !it.coupon) return;
 
-      const oldCode = String(ord.coupon || '').toUpperCase();
-      const wasFullPaid = normalizePaymentStatus(ord.status) === 'Pagado Completo';
-      const restoredTotal = Number(ord.subtotal || (Number(ord.total || 0) + Number(ord.discount || FIXED_COUPON_DISCOUNT)));
+      if (!confirm(`¿Quitar el cupón ${it.coupon} (-$${Number(it.couponDiscount || 10).toFixed(2)}) del producto ${it.code} en la factura ${ord.id}?`)) return;
 
-      ord.coupon = 'Ninguno';
-      ord.discount = 0;
-      ord.total = restoredTotal;
-      if (wasFullPaid) ord.paidAmount = restoredTotal;
+      const oldCode = String(it.coupon).toUpperCase();
+      delete it.coupon;
+      delete it.couponDiscount;
+      ord.items = items;
 
-      const cObj = coupons.find(c => c.code.toUpperCase() === oldCode);
-      if (cObj) {
-        cObj.used = false;
-        cObj.usedBy = '';
-        saveCoupons();
+      recalculateOrderTotalsFromItems(ord);
+
+      const stillUsedInOrders = orders.some(o => parseOrderItems(o).some(x => String(x.coupon || '').toUpperCase() === oldCode));
+      if (!stillUsedInOrders) {
+        const cObj = coupons.find(c => c.code.toUpperCase() === oldCode);
+        if (cObj) {
+          cObj.used = false;
+          cObj.usedBy = '';
+          saveCoupons();
+        }
       }
 
       saveOrders();
@@ -2363,7 +2489,7 @@
       renderOrdersTable();
       renderCouponsTable();
       renderAnalyticsTab();
-      showToast(`Cupón eliminado de ${ord.id}. Total restaurado a $${restoredTotal.toFixed(2)}.`);
+      showToast(`Cupón quitado de ${it.code}. Total actualizado: $${ord.total.toFixed(2)}.`);
     }
 
     function deleteOrder(orderId) {
@@ -2480,17 +2606,27 @@ Las prendas de este pedido volverán automáticamente al inventario.`)) {
 
       tbody.innerHTML = filtered.map(o => {
         const parsedItems = parseOrderItems(o);
-        const itemsHtml = parsedItems.map(i => {
+        const itemsHtml = parsedItems.map((i, itemIdx) => {
           const prod = inventory.find(p => p.code.toUpperCase() === String(i.code).toUpperCase());
           const pid = (photoMap[i.code] || [])[0] || '';
           const colorTxt = i.color || (prod ? prod.color : '');
           const descTxt = i.description || (prod ? prod.description : i.code);
+          const hasItemCoupon = i.coupon && Number(i.couponDiscount || 0) > 0;
+          const itemCouponAction = hasItemCoupon
+            ? `<span class="inline-flex items-center gap-1 bg-emerald-50 border border-emerald-300 text-emerald-800 px-1.5 py-0.5 rounded-md text-[10px] font-bold mt-1">
+                 <i class="fa-solid fa-ticket"></i> ${i.coupon} (-$${Number(i.couponDiscount).toFixed(0)})
+                 <button onclick="removeItemCoupon('${o.id}', ${itemIdx})" title="Quitar cupón de este producto" class="ml-0.5 text-emerald-900 hover:text-burgundy cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+               </span>`
+            : `<button onclick="openItemCouponModal('${o.id}', ${itemIdx})" class="mt-1 inline-flex items-center gap-1 bg-butter-light hover:bg-burgundy hover:text-butter border border-burgundy/25 text-burgundy px-2 py-0.5 rounded-md text-[10px] font-bold transition-all cursor-pointer">
+                 <i class="fa-solid fa-key text-[9px]"></i> + Cupón (-$10)
+               </button>`;
           return `
-            <div class="flex items-center gap-2 py-1">
-              <img src="${getDriveUrl(pid)}" referrerpolicy="no-referrer" onerror="handleDriveImgError(this, '${pid}', '${i.code}')" class="w-8 h-10 object-cover rounded-md border border-burgundy/15 shrink-0">
-              <div class="leading-tight">
+            <div class="flex items-start gap-2 py-1.5 border-b border-burgundy/5 last:border-b-0">
+              <img src="${getDriveUrl(pid)}" referrerpolicy="no-referrer" onerror="handleDriveImgError(this, '${pid}', '${i.code}')" class="w-8 h-10 object-cover rounded-md border border-burgundy/15 shrink-0 mt-0.5">
+              <div class="leading-tight flex-1 min-w-0">
                 <span class="font-bold text-burgundy block">${i.qty}x ${i.code} · ${descTxt}</span>
-                <span class="text-[10px] text-burgundy/75">Talla: <strong>${i.size}</strong> · Color: <strong>${colorTxt || '—'}</strong></span>
+                <span class="text-[10px] text-burgundy/75 block">Talla: <strong>${i.size}</strong> · Color: <strong>${colorTxt || '—'}</strong></span>
+                ${itemCouponAction}
               </div>
             </div>
           `;
@@ -2508,15 +2644,14 @@ Las prendas de este pedido volverán automáticamente al inventario.`)) {
           ? 'bg-emerald-50 border-emerald-300 text-emerald-800'
           : 'bg-amber-50 border-amber-300 text-amber-900';
 
-        const hasCoupon = o.coupon && o.coupon !== 'Ninguno' && Number(o.discount || 0) > 0;
-        const couponCellHtml = hasCoupon
-          ? `<div class="inline-flex items-center gap-1 bg-emerald-50 border border-emerald-300 text-emerald-800 px-2 py-1 rounded-lg text-[10px] font-bold">
-               <span><i class="fa-solid fa-ticket mr-1"></i>${o.coupon} (-$${Number(o.discount).toFixed(0)})</span>
-               <button onclick="removeCouponFromOrder('${o.id}')" title="Quitar cupón" class="ml-1 text-emerald-900 hover:text-burgundy cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+        const totalOrderDiscount = Number(o.discount || 0);
+        const itemCouponCount = parsedItems.filter(i => i.coupon && Number(i.couponDiscount || 0) > 0).length;
+        const couponCellHtml = totalOrderDiscount > 0
+          ? `<div class="bg-emerald-50 border border-emerald-300 text-emerald-800 px-2 py-1 rounded-lg text-[10px] font-bold inline-block">
+               <i class="fa-solid fa-ticket mr-1"></i>${o.coupon || 'Cupón'}
+               <span class="block text-emerald-900">-$${totalOrderDiscount.toFixed(2)} ${itemCouponCount > 0 ? `(${itemCouponCount} prod.)` : ''}</span>
              </div>`
-          : `<button onclick="applyCouponToOrder('${o.id}')" class="bg-butter-light hover:bg-burgundy hover:text-butter border border-burgundy/25 text-burgundy px-2.5 py-1.5 rounded-lg text-[10px] font-bold transition-all cursor-pointer whitespace-nowrap">
-               <i class="fa-solid fa-ticket mr-1"></i>+ Cupón (-$10)
-             </button>`;
+          : `<span class="text-[10px] text-burgundy/50">Sin cupón</span>`;
 
         const partialInputHtml = !isPaid
           ? `<div class="mt-1.5 flex items-center gap-1.5">
@@ -2603,7 +2738,7 @@ Las prendas de este pedido volverán automáticamente al inventario.`)) {
               <img src="${thumb}" referrerpolicy="no-referrer" style="width:36px;height:46px;object-fit:cover;border-radius:6px;border:1px solid #ddd;">
               <div>
                 <div style="font-weight:700;color:#7A1E3A;font-size:11px;">${it.qty}x ${it.code} · ${desc}</div>
-                <div style="font-size:10px;color:#555;">Talla: <strong>${it.size}</strong> | Color: <strong>${color}</strong></div>
+                <div style="font-size:10px;color:#555;">Talla: <strong>${it.size}</strong> | Color: <strong>${color}</strong>${it.coupon && Number(it.couponDiscount || 0) > 0 ? ` · <span style="color:#166534;font-weight:700;">Cupón ${it.coupon} (-$${Number(it.couponDiscount).toFixed(0)})</span>` : ''}</div>
               </div>
             </div>
           `;
@@ -2786,7 +2921,15 @@ Las prendas de este pedido volverán automáticamente al inventario.`)) {
         subtotal,
         discount,
         total,
-        items: [{ code: item.code, description: item.description, color: item.color || '', size, qty, price: item.price }]
+        items: [{
+          code: item.code,
+          description: item.description,
+          color: item.color || '',
+          size,
+          qty,
+          price: item.price,
+          ...(couponCode ? { coupon: couponCode, couponDiscount: discount } : {})
+        }]
       };
 
       orders.unshift(orderRecord);
