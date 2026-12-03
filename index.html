@@ -64,13 +64,10 @@
 
   <!-- Top Announcement Bar -->
   <div class="bg-burgundy text-butter text-[11px] sm:text-xs tracking-widest text-center py-2.5 px-4 font-medium uppercase border-b border-burgundy-light flex items-center justify-center gap-3 flex-wrap">
-    <span><i class="fa-solid fa-truck-fast mr-1.5"></i>Delivery Gratis en Caracas · 14 Referencias Oficiales · Pago Móvil, Zelle, Binance &amp; Efectivo</span>
+    <span><i class="fa-solid fa-truck-fast mr-1.5"></i>Delivery Gratis en Caracas · 27 Referencias Oficiales · Pago Móvil, Zelle, Binance &amp; Efectivo</span>
     <span id="sync-status-badge" class="bg-butter/10 px-2.5 py-0.5 rounded-full text-[10px] font-semibold tracking-normal normal-case border border-butter/20">
       <i class="fa-solid fa-rotate fa-spin mr-1"></i>Conectando...
     </span>
-    <button onclick="openQuickPdfModal()" class="bg-butter text-burgundy hover:bg-butter-light px-3 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase shadow-sm transition-all cursor-pointer">
-      <i class="fa-solid fa-file-pdf mr-1"></i> Flujo de Caja
-    </button>
     <button onclick="openAdminModal()" class="bg-butter/15 hover:bg-butter/25 px-3 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase border border-butter/30 transition-all cursor-pointer">
       <i class="fa-solid fa-lock mr-1"></i> Panel Admin
     </button>
@@ -89,12 +86,6 @@
       </div>
 
       <div class="flex items-center gap-2.5 sm:gap-3">
-        <!-- Quick Cash Flow Report Trigger -->
-        <button onclick="openQuickPdfModal()" class="hidden md:flex items-center gap-2 bg-butter-light border border-burgundy/25 text-burgundy hover:bg-burgundy hover:text-butter px-3.5 py-2 rounded-full text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer">
-          <i class="fa-solid fa-cash-register"></i>
-          <span>Flujo de Caja</span>
-        </button>
-
         <!-- Shop the Look Button -->
         <button onclick="openLookModal()" class="hidden sm:flex items-center gap-2 bg-butter-light border border-burgundy/25 text-burgundy hover:bg-burgundy hover:text-butter px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer">
           <i class="fa-solid fa-wand-magic-sparkles"></i>
@@ -117,17 +108,17 @@
       <div class="absolute -right-16 -bottom-16 w-80 h-80 rounded-full bg-burgundy-light opacity-35 blur-3xl pointer-events-none"></div>
       <div class="max-w-2xl relative z-10">
         <span class="inline-block text-[11px] uppercase tracking-[0.28em] bg-butter/15 text-butter px-3.5 py-1.5 rounded-full mb-4 font-semibold border border-butter/25">
-          Colección Oficial · Catálogo Fotográfico Real
+          Nueva Colección GMLS + Stop Shop · Catálogo Real
         </span>
         <h1 class="font-editorial text-4xl sm:text-6xl font-semibold tracking-wide mb-4 leading-[1.08]">
           Esencia Urbana &amp; <span class="italic font-normal text-butter-dark">Siluetas con Carácter</span>
         </h1>
         <p class="text-butter/90 text-sm sm:text-base font-light mb-7 leading-relaxed max-w-xl">
-          Piezas seleccionadas de <strong class="font-semibold">@bruma_ccs</strong>. Cortes bagui, sets estructurados y palazos con acabado superior. <strong class="font-semibold underline decoration-butter/50 underline-offset-4">Delivery gratis en toda Caracas.</strong>
+          Piezas seleccionadas de <strong class="font-semibold">@bruma_ccs</strong>. Cortes bagui, carpenter estampados, sets estructurados y palazos con acabado superior. <strong class="font-semibold underline decoration-butter/50 underline-offset-4">Delivery gratis en toda Caracas.</strong>
         </p>
         <div class="flex flex-wrap gap-3 text-xs font-semibold uppercase tracking-wider">
           <a href="#catalogo" class="bg-butter text-burgundy px-6 py-3.5 rounded-full hover:bg-butter-light transition-all shadow-md flex items-center gap-2">
-            <i class="fa-solid fa-table-cells-large"></i> Explorar Colección (14)
+            <i class="fa-solid fa-table-cells-large"></i> Explorar Colección (27)
           </a>
           <button onclick="openLookModal()" class="sm:hidden border border-butter/40 text-butter px-5 py-3.5 rounded-full hover:bg-butter/10 transition-all flex items-center gap-2">
             <i class="fa-solid fa-wand-magic-sparkles"></i> Shop The Look
@@ -171,13 +162,14 @@
       <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
         <div class="relative sm:w-72">
           <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-burgundy/40 text-xs"></i>
-          <input type="text" id="search-input" oninput="renderCatalog()" placeholder="Código, modelo o color..." class="w-full bg-butter-light border border-burgundy/20 rounded-full pl-10 pr-4 py-2.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-burgundy/40 text-burgundy-dark placeholder-burgundy/40">
+          <input type="text" id="search-input" oninput="renderCatalog()" placeholder="Código, modelo, marca o color..." class="w-full bg-butter-light border border-burgundy/20 rounded-full pl-10 pr-4 py-2.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-burgundy/40 text-burgundy-dark placeholder-burgundy/40">
         </div>
         <div class="flex gap-1.5 overflow-x-auto hide-scrollbar pb-1 sm:pb-0">
-          <button onclick="setCategoryFilter('ALL')" data-cat="ALL" class="cat-btn bg-burgundy text-butter text-xs px-4 py-2.5 rounded-full font-semibold transition-all shadow-sm cursor-pointer">Todos (14)</button>
-          <button onclick="setCategoryFilter('BAGUI')" data-cat="BAGUI" class="cat-btn bg-butter-light text-burgundy border border-burgundy/20 text-xs px-4 py-2.5 rounded-full font-semibold hover:bg-white transition-all cursor-pointer">Baguis</button>
-          <button onclick="setCategoryFilter('SET')" data-cat="SET" class="cat-btn bg-butter-light text-burgundy border border-burgundy/20 text-xs px-4 py-2.5 rounded-full font-semibold hover:bg-white transition-all cursor-pointer">Sets</button>
-          <button onclick="setCategoryFilter('PALAZO')" data-cat="PALAZO" class="cat-btn bg-butter-light text-burgundy border border-burgundy/20 text-xs px-4 py-2.5 rounded-full font-semibold hover:bg-white transition-all cursor-pointer">Palazos</button>
+          <button onclick="setCategoryFilter('ALL')" data-cat="ALL" class="cat-btn bg-burgundy text-butter text-xs px-4 py-2.5 rounded-full font-semibold transition-all shadow-sm cursor-pointer whitespace-nowrap">Todos (27)</button>
+          <button onclick="setCategoryFilter('GMLS')" data-cat="GMLS" class="cat-btn bg-butter-light text-burgundy border border-burgundy/20 text-xs px-4 py-2.5 rounded-full font-semibold hover:bg-white transition-all cursor-pointer whitespace-nowrap">Nuevo GMLS</button>
+          <button onclick="setCategoryFilter('BAGUI')" data-cat="BAGUI" class="cat-btn bg-butter-light text-burgundy border border-burgundy/20 text-xs px-4 py-2.5 rounded-full font-semibold hover:bg-white transition-all cursor-pointer whitespace-nowrap">Baguis</button>
+          <button onclick="setCategoryFilter('SET')" data-cat="SET" class="cat-btn bg-butter-light text-burgundy border border-burgundy/20 text-xs px-4 py-2.5 rounded-full font-semibold hover:bg-white transition-all cursor-pointer whitespace-nowrap">Sets</button>
+          <button onclick="setCategoryFilter('PALAZO')" data-cat="PALAZO" class="cat-btn bg-butter-light text-burgundy border border-burgundy/20 text-xs px-4 py-2.5 rounded-full font-semibold hover:bg-white transition-all cursor-pointer whitespace-nowrap">Palazos</button>
         </div>
       </div>
     </div>
@@ -217,9 +209,6 @@
       <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-butter/75">
         <p>&copy; 2026 BRUMA (@bruma_ccs). Todos los derechos reservados.</p>
         <div class="flex items-center gap-4">
-          <button onclick="openQuickPdfModal()" class="text-butter/85 hover:text-butter underline underline-offset-4 cursor-pointer">
-            Reporte Flujo de Caja
-          </button>
           <button onclick="openAdminModal()" class="text-butter/75 hover:text-butter underline underline-offset-4 cursor-pointer">
             Acceso Administrativo
           </button>
@@ -263,77 +252,6 @@
           </button>
         </div>
         <div id="look-bundles-container" class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-6"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Quick Cash Flow PDF Report Modal (Accessible WITHOUT entering Admin Password) -->
-  <div id="quick-pdf-modal" class="fixed inset-0 z-50 hidden overflow-y-auto">
-    <div class="fixed inset-0 bg-burgundy-dark/80 backdrop-blur-sm" onclick="closeQuickPdfModal()"></div>
-    <div class="relative min-h-screen flex items-center justify-center p-4">
-      <div class="relative bg-butter border border-burgundy/25 rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl space-y-5 animate-fade-in">
-        <div class="flex items-center justify-between border-b border-burgundy/15 pb-3.5">
-          <div>
-            <span class="text-[10px] uppercase tracking-[0.25em] text-burgundy/60 font-bold block">Descarga Directa · Sin Clave</span>
-            <h3 class="font-editorial text-2xl sm:text-3xl font-bold text-burgundy">Reporte de Flujo de Caja</h3>
-          </div>
-          <button onclick="closeQuickPdfModal()" class="w-9 h-9 rounded-full bg-burgundy/10 text-burgundy hover:bg-burgundy hover:text-butter flex items-center justify-center transition-colors cursor-pointer">
-            <i class="fa-solid fa-xmark"></i>
-          </button>
-        </div>
-
-        <p class="text-xs text-burgundy/80 leading-relaxed">
-          Visualiza o guarda en PDF el flujo de caja completo: total vendido, pagado completo vs. pendiente por cobrar, formas de pago, clienta, foto miniatura de cada prenda, talla, color y fecha.
-        </p>
-
-        <div class="bg-butter-light p-4 rounded-2xl border border-burgundy/15 space-y-3">
-          <div class="flex flex-wrap gap-1.5">
-            <button onclick="setQuickPdfPreset('TODAY')" id="qpdf-btn-TODAY" class="qpdf-preset-btn bg-white text-burgundy border border-burgundy/20 px-3 py-1.5 rounded-full text-xs font-bold cursor-pointer">Hoy</button>
-            <button onclick="setQuickPdfPreset('YESTERDAY')" id="qpdf-btn-YESTERDAY" class="qpdf-preset-btn bg-white text-burgundy border border-burgundy/20 px-3 py-1.5 rounded-full text-xs font-bold cursor-pointer">Ayer</button>
-            <button onclick="setQuickPdfPreset('MONTH')" id="qpdf-btn-MONTH" class="qpdf-preset-btn bg-burgundy text-butter px-3 py-1.5 rounded-full text-xs font-bold cursor-pointer">Este Mes</button>
-            <button onclick="setQuickPdfPreset('ALL')" id="qpdf-btn-ALL" class="qpdf-preset-btn bg-white text-burgundy border border-burgundy/20 px-3 py-1.5 rounded-full text-xs font-bold cursor-pointer">Todo el Historial</button>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1 text-xs">
-            <div>
-              <label class="block text-[10px] font-bold uppercase text-burgundy mb-1">Día Específico</label>
-              <input type="date" id="qpdf-exact-day" onchange="applyQuickPdfExactDay()" class="w-full bg-white border border-burgundy/25 rounded-xl px-2.5 py-2 text-xs font-semibold text-burgundy">
-            </div>
-            <div>
-              <label class="block text-[10px] font-bold uppercase text-burgundy mb-1">Desde</label>
-              <input type="date" id="qpdf-start-date" onchange="updateQuickPdfSummary()" class="w-full bg-white border border-burgundy/20 rounded-xl px-2.5 py-2 text-xs text-burgundy">
-            </div>
-            <div>
-              <label class="block text-[10px] font-bold uppercase text-burgundy mb-1">Hasta</label>
-              <input type="date" id="qpdf-end-date" onchange="updateQuickPdfSummary()" class="w-full bg-white border border-burgundy/20 rounded-xl px-2.5 py-2 text-xs text-burgundy">
-            </div>
-          </div>
-
-          <div class="grid grid-cols-3 gap-2 pt-1 text-center text-xs">
-            <div class="bg-butter rounded-xl p-2.5 border border-burgundy/15">
-              <span class="block text-[10px] uppercase text-burgundy/70 font-bold">Total Vendido</span>
-              <strong id="qpdf-total" class="text-sm text-burgundy">$0.00</strong>
-            </div>
-            <div class="bg-emerald-50 rounded-xl p-2.5 border border-emerald-200">
-              <span class="block text-[10px] uppercase text-emerald-800 font-bold">Cobrado</span>
-              <strong id="qpdf-paid" class="text-sm text-emerald-800">$0.00</strong>
-            </div>
-            <div class="bg-amber-50 rounded-xl p-2.5 border border-amber-300">
-              <span class="block text-[10px] uppercase text-amber-900 font-bold">Por Cobrar</span>
-              <strong id="qpdf-pending" class="text-sm text-amber-900">$0.00</strong>
-            </div>
-          </div>
-          <p class="text-[11px] text-center text-burgundy/70">Facturas en período: <strong id="qpdf-count" class="text-burgundy">0</strong></p>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <button onclick="openQuickCashFlowPrint()" class="w-full bg-burgundy text-butter py-3 rounded-full text-xs font-bold uppercase tracking-wider hover:bg-burgundy-light transition-all shadow-lg cursor-pointer flex items-center justify-center gap-2">
-            <i class="fa-solid fa-image"></i> PDF Flujo de Caja (con Fotos)
-          </button>
-          <button onclick="downloadQuickSalesPDF()" class="w-full bg-butter-light border border-burgundy/30 text-burgundy py-3 rounded-full text-xs font-bold uppercase tracking-wider hover:bg-white transition-all cursor-pointer flex items-center justify-center gap-2">
-            <i class="fa-solid fa-file-arrow-down"></i> PDF Resumen Rápido
-          </button>
-        </div>
       </div>
     </div>
   </div>
@@ -424,7 +342,7 @@
     </div>
   </div>
 
-  <!-- Password-Protected Admin Dashboard Modal -->
+  <!-- Password-Protected Admin Dashboard Modal (Cash Flow strictly inside Admin) -->
   <div id="admin-modal" class="fixed inset-0 z-50 hidden overflow-y-auto">
     <div class="fixed inset-0 bg-burgundy-dark/80 backdrop-blur-sm" onclick="closeAdminModal()"></div>
     <div class="relative min-h-screen flex items-center justify-center p-3 sm:p-6">
@@ -440,25 +358,20 @@
           </button>
         </div>
 
-        <!-- Login Screen -->
+        <!-- Login Screen (No public report bypass) -->
         <div id="admin-login-view" class="p-8 sm:p-12 max-w-md mx-auto text-center space-y-5">
           <div class="w-14 h-14 rounded-full bg-burgundy text-butter flex items-center justify-center mx-auto text-xl shadow-md">
             <i class="fa-solid fa-shield-halved"></i>
           </div>
           <div>
             <h3 class="font-editorial text-3xl font-bold text-burgundy">Acceso Restringido</h3>
-            <p class="text-xs text-burgundy/75 mt-1">Ingresa la clave administrativa de BRUMA para gestionar inventario, flujo de caja, estados de pago y cupones.</p>
+            <p class="text-xs text-burgundy/75 mt-1">Ingresa la clave administrativa de BRUMA para acceder a inventario, flujo de caja, reportes PDF, estados de pago y cupones.</p>
           </div>
           <input type="password" id="admin-password-input" onkeydown="if(event.key==='Enter') verifyAdminPassword()" placeholder="Contraseña administrativa" class="w-full bg-white border border-burgundy/25 rounded-full px-5 py-3 text-sm text-center text-burgundy focus:outline-none focus:ring-2 focus:ring-burgundy">
           <p id="admin-login-error" class="text-xs text-burgundy font-semibold hidden">Contraseña incorrecta. Intenta nuevamente.</p>
-          <div class="flex flex-col gap-2.5">
-            <button onclick="verifyAdminPassword()" class="w-full bg-burgundy text-butter py-3 rounded-full text-xs font-bold uppercase tracking-widest hover:bg-burgundy-light transition-all shadow cursor-pointer">
-              Ingresar al Panel
-            </button>
-            <button type="button" onclick="closeAdminModal(); openQuickPdfModal();" class="w-full bg-butter-light border border-burgundy/25 text-burgundy py-2.5 rounded-full text-xs font-bold uppercase tracking-wider hover:bg-white transition-all cursor-pointer flex items-center justify-center gap-1.5">
-              <i class="fa-solid fa-cash-register"></i> Ver / Descargar Flujo de Caja sin clave
-            </button>
-          </div>
+          <button onclick="verifyAdminPassword()" class="w-full bg-burgundy text-butter py-3 rounded-full text-xs font-bold uppercase tracking-widest hover:bg-burgundy-light transition-all shadow cursor-pointer">
+            Ingresar al Panel
+          </button>
         </div>
 
         <!-- Authenticated Admin Workspace -->
@@ -500,8 +413,8 @@
           <div id="admin-tab-inventory" class="space-y-5">
             <div class="bg-butter-light p-4 rounded-2xl border border-burgundy/15 flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
-                <h4 class="text-sm font-bold text-burgundy">Sincronización en Tiempo Real (Teléfono &amp; PC)</h4>
-                <p class="text-xs text-burgundy/75 mt-0.5">Cada cambio en stock, precio o venta se guarda automáticamente en tu Google Sheet para verse desde cualquier dispositivo.</p>
+                <h4 class="text-sm font-bold text-burgundy">Sincronización en Tiempo Real (27 Referencias · Teléfono &amp; PC)</h4>
+                <p class="text-xs text-burgundy/75 mt-0.5">Incluye las 14 referencias de Stop Shop y las 13 nuevas de GMLS. Cada cambio se guarda en la nube.</p>
               </div>
               <div class="flex flex-wrap items-center gap-2">
                 <button onclick="downloadExcelTemplate()" class="bg-butter border border-burgundy/30 text-burgundy hover:bg-burgundy hover:text-butter px-3.5 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer">
@@ -578,7 +491,7 @@
             </div>
           </div>
 
-          <!-- TAB 4: CASH FLOW REPORT & INVOICES -->
+          <!-- TAB 4: CASH FLOW REPORT & INVOICES (PASSWORD PROTECTED) -->
           <div id="admin-tab-reports" class="hidden space-y-5">
             <!-- Cash Flow Executive KPI Cards -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4" id="cashflow-kpi-strip">
@@ -809,11 +722,6 @@
       'Efectivo ($)'
     ];
 
-    const STATUS_OPTIONS = [
-      'Pagado Completo',
-      'Pendiente'
-    ];
-
     function normalizePaymentMethod(raw) {
       const val = String(raw || '').trim();
       const upper = val.toUpperCase();
@@ -922,7 +830,6 @@
                 date: String(cloudOrd.date || '').slice(0, 10)
               });
             });
-            // Preserve any local orders not yet pushed to cloud
             orders.forEach(localOrd => {
               const idStr = String(localOrd.id);
               if (!cloudMap.has(idStr)) {
@@ -939,7 +846,7 @@
 
           if (Array.isArray(data.inventory) && data.inventory.length > 0) {
             const soldFromOrders = computeSoldCountsFromOrders(orders);
-            inventory = data.inventory.map(item => {
+            const cloudInv = data.inventory.map(item => {
               const code = String(item.code || '').trim().toUpperCase();
               const desc = String(item.description || '').toUpperCase();
               const cat = item.category || (desc.includes('SET') ? 'SET' : desc.includes('PALAZO') ? 'PALAZO' : 'BAGUI');
@@ -954,7 +861,7 @@
               const orderSold = soldFromOrders[code] || 0;
               return {
                 code,
-                brand: item.brand || 'STOP SHOP',
+                brand: item.brand || (code.startsWith('GM-') || code.startsWith('SET-') ? 'GMLS' : 'STOP SHOP'),
                 description: item.description || '',
                 color: item.color || '',
                 category: cat,
@@ -969,6 +876,15 @@
                 sold: Math.max(sheetSold, orderSold)
               };
             });
+            // Keep any new DEFAULT_INVENTORY items (like GMLS) not yet added to the remote sheet
+            const cloudCodes = new Set(cloudInv.map(i => i.code));
+            DEFAULT_INVENTORY.forEach(defItem => {
+              if (!cloudCodes.has(defItem.code)) {
+                const localMatch = inventory.find(x => x.code === defItem.code);
+                cloudInv.push(localMatch ? localMatch : JSON.parse(JSON.stringify(defItem)));
+              }
+            });
+            inventory = cloudInv;
             saveInventory();
           } else {
             syncSoldCountersWithOrders();
@@ -986,9 +902,6 @@
             renderCouponsTable();
             renderAnalyticsTab();
             renderOrdersTable();
-          }
-          if (!document.getElementById('quick-pdf-modal').classList.contains('hidden')) {
-            updateQuickPdfSummary();
           }
           setSyncBadge('ok', 'Nube en vivo');
           if (notify) showToast('Datos actualizados en tiempo real.');
@@ -1014,9 +927,10 @@
     }
 
     // =========================================================================
-    // 1. REAL GOOGLE DRIVE PUBLIC FOLDER MAPPING
+    // 1. REAL GOOGLE DRIVE PUBLIC PHOTO MAPPING (14 STOP SHOP + 13 GMLS)
     // =========================================================================
     const DRIVE_PHOTO_IDS = {
+      // STOP SHOP (14 referencias)
       'SS-ROS-01': ['1XwJFX0LvPe8XSDv1Nos1TMk5bWg_X9QJ', '1E5iGkW2q7P_k5dbfVAl5Xr25ei4Fm7xs', '1XwMRUSPe76643PuDM57eXZP3_GOtzvX0'],
       'SS-CAF-02': ['1EUDrUijPkPkxj6Hl4z2Dlfijl7rSnGa2', '1EqVjghXdwAsqnsEltPD3NpLUycUxs4WR', '1Zu9nLaD8hm9ev9tlIZL9joFMqJzqAMGm'],
       'SS-BLA-03': ['1wf_bJhE9Th-kHhw8G0vlKFK8laekuM_Z'],
@@ -1030,7 +944,21 @@
       'SS-CAF-11': ['18oaJ3sY_6MOOuXnpUjISCZY93ZysD_hf', '10ikPToZLK4Nn9AVuLulc_4MlI0aWdz1A', '16-oqgBgzYNTIpc2l2XYrrhMKXifNjw-k'],
       'SS-GRI-12': ['1D8I9npQGUucgoQM891YyKNUSXxRh2CTR', '1e_oqtaT4aPiDaZcS9AQE2_-YfXrA2LqL', '1iRrZ6PprJPtmFk0Mp0i-Zu-XOe01tN6h'],
       'SS-CAF-13': ['151_ridgoigZ0GU4GIFljWRpn_M8J5S3a', '1S0-y8SXe3zQNGxsRpKHP7f-yWtZtSzqF', '1vrz6O8vJSB9ZzuKKDU8vCAhexpHXrmP_'],
-      'SS-BLA-14': ['16RM4nNFog1-Ngwmom6SVeYcHYf6KgvEZ', '1u9CY4oBDZtu-Kk9dZW7umqUTbino9hqp', '1Kc0VkhlKENQ3ZFoPaxNzy-916N8Bcw5A']
+      'SS-BLA-14': ['16RM4nNFog1-Ngwmom6SVeYcHYf6KgvEZ', '1u9CY4oBDZtu-Kk9dZW7umqUTbino9hqp', '1Kc0VkhlKENQ3ZFoPaxNzy-916N8Bcw5A'],
+      // NUEVA COLECCIÓN GMLS (13 referencias)
+      'GM-BEI-01': ['1xdrgmeIzHoSGH8UANDLRxcUMg9xL8XVg'],
+      'GM-AZU-02': ['1CMPeH_SiT8wUc2rtNskb5F42a2taeQ4f'],
+      'GM-AZU-03': ['170ypi1kTYLlInjdIX4K8oTUbqAQ_CHkh'],
+      'GM-CRE-04': ['1Szrvj7bwFN0ZGrzCtut0LoourEAcFlKG'],
+      'GM-NEG-05': ['1UYE1s_6P7FTUdWr4pt2WY-YbsuOzUz3Y'],
+      'GM-GRI-06': ['1ppG1MlOuZ1TnG47aN3NsaJZyhjdNXa3x'],
+      'GM-MAR-07': ['1so9o9ECvIWIPD7EOOZAirRzV27Mt3wY1'],
+      'GM-GRI-08': ['13xiq8tXNGJ1G8Fgkg7s5GHsl7Vn1gnWP'],
+      'GM-NEG-09': ['1CuxjkPcYReQ1E8tE5Vwf3ibYdq_y3G6N'],
+      'SET-BLA-01': ['1pZWgN8asdf18-VJL9frNyYl5vOmDAZwP'],
+      'SET-ROS-02': ['1Q-LajfozZlyKMO1I5MmTEF88xqnrfVXi'],
+      'SET-MAR-03': ['18P0yZobJh-aT4BF71tlW-29nZgTbLOp5'],
+      'SET-GRI-04': ['1CAmQQE6v1kusMJ1Of2KQ1Z0Evn6wfdh7']
     };
 
     function getDriveUrl(id) {
@@ -1086,9 +1014,10 @@
     }
 
     // =========================================================================
-    // 2. OFFICIAL INVENTORY (14 REFERENCES) & FIXED -$10 USD COUPONS
+    // 2. OFFICIAL INVENTORY (27 REFERENCES: 14 STOP SHOP + 13 NEW GMLS)
     // =========================================================================
     const DEFAULT_INVENTORY = [
+      // STOP SHOP (14 referencias)
       { code: 'SS-ROS-01', brand: 'STOP SHOP', description: 'BAGUI ROSA TELA LATERAL', color: 'ROSA', category: 'BAGUI', price: 70, sizes: { '6': 0, '8': 2, '10': 3, '12': 2, '14': 0 }, sold: 0 },
       { code: 'SS-CAF-02', brand: 'STOP SHOP', description: 'BAGUI DOBLE CARA CAFE SAMBLAZ', color: 'CAFE', category: 'BAGUI', price: 70, sizes: { '6': 0, '8': 2, '10': 3, '12': 2, '14': 0 }, sold: 0 },
       { code: 'SS-BLA-03', brand: 'STOP SHOP', description: 'SET BAGUI CHAMPO CAFE ROSAS', color: 'BLANCO', category: 'SET', price: 100, sizes: { '6': 0, '8': 2, '10': 3, '12': 2, '14': 0 }, sold: 0 },
@@ -1102,7 +1031,21 @@
       { code: 'SS-CAF-11', brand: 'STOP SHOP', description: 'SET BAGUI CHAMPO MARRON', color: 'CAFE', category: 'SET', price: 100, sizes: { '6': 0, '8': 2, '10': 2, '12': 2, '14': 1 }, sold: 0 },
       { code: 'SS-GRI-12', brand: 'STOP SHOP', description: 'BAGUI CHICAGO GRIS', color: 'GRIS', category: 'BAGUI', price: 70, sizes: { '6': 0, '8': 2, '10': 2, '12': 2, '14': 1 }, sold: 0 },
       { code: 'SS-CAF-13', brand: 'STOP SHOP', description: 'BAGUI EXITO VERDOSO', color: 'CAFE', category: 'BAGUI', price: 70, sizes: { '6': 0, '8': 2, '10': 2, '12': 2, '14': 1 }, sold: 0 },
-      { code: 'SS-BLA-14', brand: 'STOP SHOP', description: 'PALAZO LAZER BLANCO', color: 'BLANCO', category: 'PALAZO', price: 60, sizes: { '6': 0, '8': 2, '10': 2, '12': 2, '14': 0 }, sold: 0 }
+      { code: 'SS-BLA-14', brand: 'STOP SHOP', description: 'PALAZO LAZER BLANCO', color: 'BLANCO', category: 'PALAZO', price: 60, sizes: { '6': 0, '8': 2, '10': 2, '12': 2, '14': 0 }, sold: 0 },
+      // NUEVOS MODELOS GMLS (13 referencias)
+      { code: 'GM-BEI-01', brand: 'GMLS', description: 'Baggy Feline Ink', color: 'Beige', category: 'BAGUI', price: 70, sizes: { '6': 0, '8': 2, '10': 2, '12': 1, '14': 1 }, sold: 0 },
+      { code: 'GM-AZU-02', brand: 'GMLS', description: 'Carpenter Vintaged Dark', color: 'Azul Oscuro con Overdye', category: 'BAGUI', price: 70, sizes: { '6': 0, '8': 2, '10': 2, '12': 1, '14': 1 }, sold: 0 },
+      { code: 'GM-AZU-03', brand: 'GMLS', description: 'Baggy Ice Wash', color: 'Azul claro lavado', category: 'BAGUI', price: 70, sizes: { '6': 0, '8': 2, '10': 2, '12': 1, '14': 1 }, sold: 0 },
+      { code: 'GM-CRE-04', brand: 'GMLS', description: 'Carpenter Abstract Cloud', color: 'Crema/Natural con estampado negro/carbón', category: 'BAGUI', price: 70, sizes: { '6': 0, '8': 2, '10': 2, '12': 1, '14': 1 }, sold: 0 },
+      { code: 'GM-NEG-05', brand: 'GMLS', description: 'Baggy Acid Charcoal', color: 'Negro/Carbón con lavado marmoleado gris y crema', category: 'BAGUI', price: 70, sizes: { '6': 0, '8': 2, '10': 2, '12': 2, '14': 0 }, sold: 0 },
+      { code: 'GM-GRI-06', brand: 'GMLS', description: 'Baggy Brush Stroke', color: 'Gris topo / piedra con trazos negros', category: 'BAGUI', price: 70, sizes: { '6': 0, '8': 2, '10': 2, '12': 1, '14': 1 }, sold: 0 },
+      { code: 'GM-MAR-07', brand: 'GMLS', description: 'Baggy Forest Camo', color: 'Marrón / Tierra con camuflaje de bosque', category: 'BAGUI', price: 70, sizes: { '6': 0, '8': 2, '10': 2, '12': 1, '14': 1 }, sold: 0 },
+      { code: 'GM-GRI-08', brand: 'GMLS', description: 'Baggy Editorial Collage', color: 'Gris carbón / ceniza con estampado en grises y negro', category: 'BAGUI', price: 70, sizes: { '6': 0, '8': 2, '10': 2, '12': 1, '14': 1 }, sold: 0 },
+      { code: 'GM-NEG-09', brand: 'GMLS', description: 'Baggy Static Noise', color: 'Negro y blanco roto', category: 'BAGUI', price: 70, sizes: { '6': 0, '8': 2, '10': 2, '12': 2, '14': 0 }, sold: 0 },
+      { code: 'SET-BLA-01', brand: 'GMLS', description: 'Set blanco manga corta', color: 'Estampado chispas negras', category: 'SET', price: 100, sizes: { '6': 0, '8': 2, '10': 2, '12': 1, '14': 1 }, sold: 0 },
+      { code: 'SET-ROS-02', brand: 'GMLS', description: 'Set rosa blanco con manga', color: 'Estampado rosa y blanco', category: 'SET', price: 100, sizes: { '6': 0, '8': 2, '10': 2, '12': 1, '14': 1 }, sold: 0 },
+      { code: 'SET-MAR-03', brand: 'GMLS', description: 'Set marrón con manga', color: 'Estampado marrón', category: 'SET', price: 100, sizes: { '6': 0, '8': 2, '10': 2, '12': 1, '14': 1 }, sold: 0 },
+      { code: 'SET-GRI-04', brand: 'GMLS', description: 'Set gris manga corta', color: 'Estampado gris y blanco', category: 'SET', price: 100, sizes: { '6': 0, '8': 2, '10': 2, '12': 1, '14': 1 }, sold: 0 }
     ];
 
     const DEFAULT_COUPONS = [
@@ -1111,7 +1054,7 @@
     ];
 
     // =========================================================================
-    // 3. STATE, AUTOMATIC MIRROR BACKUP & REAL-TIME TOP 3 SYNC
+    // 3. STATE, AUTO-MERGE NEW GMLS MODELS, MIRROR BACKUP & TOP 3 SYNC
     // =========================================================================
     function readFirstAvailableStorage(keys, fallback) {
       for (const k of keys) {
@@ -1129,7 +1072,22 @@
     }
 
     let photoMap = readFirstAvailableStorage(['bruma_photos_v4', 'bruma_photos_v3', 'bruma_backup_mirror_photos'], DRIVE_PHOTO_IDS);
+    // Ensure new GMLS photos are merged into existing saved photoMap
+    Object.keys(DRIVE_PHOTO_IDS).forEach(code => {
+      if (!photoMap[code] || photoMap[code].length === 0) {
+        photoMap[code] = DRIVE_PHOTO_IDS[code];
+      }
+    });
+
     let inventory = readFirstAvailableStorage(['bruma_inventory_v4', 'bruma_inventory_v3', 'bruma_inventory_v2', 'bruma_backup_mirror_inventory'], DEFAULT_INVENTORY);
+    // Ensure all 13 new GMLS models are automatically added without overwriting existing stock
+    const existingCodes = new Set(inventory.map(i => String(i.code).toUpperCase()));
+    DEFAULT_INVENTORY.forEach(defItem => {
+      if (!existingCodes.has(defItem.code.toUpperCase())) {
+        inventory.push(JSON.parse(JSON.stringify(defItem)));
+      }
+    });
+
     let coupons = readFirstAvailableStorage(['bruma_coupons_v4', 'bruma_coupons_v3', 'bruma_coupons_v2', 'bruma_backup_mirror_coupons'], DEFAULT_COUPONS)
       .map(c => ({ ...c, type: 'fixed', value: FIXED_COUPON_DISCOUNT }));
     let orders = readFirstAvailableStorage(['bruma_orders_v4', 'bruma_orders_v3', 'bruma_orders_v2', 'bruma_backup_mirror_orders'], [])
@@ -1168,6 +1126,9 @@
     function saveAnalytics() {
       localStorage.setItem('bruma_analytics_v4', JSON.stringify(analytics));
     }
+
+    savePhotos();
+    saveInventory();
 
     function trackEvent(key) {
       analytics[key] = (analytics[key] || 0) + 1;
@@ -1250,7 +1211,7 @@
     }
 
     // =========================================================================
-    // 4. RENDER TOP 3 & CATALOG WITH INTERACTIVE 3-PHOTO CAROUSEL
+    // 4. RENDER TOP 3 & CATALOG WITH INTERACTIVE CAROUSEL
     // =========================================================================
     function renderTop3() {
       const container = document.getElementById('top3-container');
@@ -1274,7 +1235,7 @@
                 ${soldBadge}
               </div>
               <h3 class="text-xs sm:text-sm font-bold text-burgundy truncate mt-0.5">${item.description}</h3>
-              <p class="text-[11px] text-burgundy/75 mt-0.5">${item.color} · <strong>$${Number(item.price).toFixed(2)}</strong></p>
+              <p class="text-[11px] text-burgundy/75 mt-0.5 truncate">${item.color} · <strong>$${Number(item.price).toFixed(2)}</strong></p>
               <a href="#card-${item.code}" class="inline-block mt-2 text-[11px] font-bold text-burgundy underline underline-offset-4 hover:opacity-75">
                 Seleccionar talla <i class="fa-solid fa-arrow-right text-[9px] ml-0.5"></i>
               </a>
@@ -1289,8 +1250,8 @@
       document.querySelectorAll('.cat-btn').forEach(btn => {
         const isSelected = btn.getAttribute('data-cat') === cat;
         btn.className = isSelected
-          ? 'cat-btn bg-burgundy text-butter text-xs px-4 py-2.5 rounded-full font-semibold transition-all shadow-sm cursor-pointer'
-          : 'cat-btn bg-butter-light text-burgundy border border-burgundy/20 text-xs px-4 py-2.5 rounded-full font-semibold hover:bg-white transition-all cursor-pointer';
+          ? 'cat-btn bg-burgundy text-butter text-xs px-4 py-2.5 rounded-full font-semibold transition-all shadow-sm cursor-pointer whitespace-nowrap'
+          : 'cat-btn bg-butter-light text-burgundy border border-burgundy/20 text-xs px-4 py-2.5 rounded-full font-semibold hover:bg-white transition-all cursor-pointer whitespace-nowrap';
       });
       renderCatalog();
     }
@@ -1301,11 +1262,13 @@
       const grid = document.getElementById('product-grid');
 
       const filtered = inventory.filter(item => {
-        const matchesCat = activeCategory === 'ALL' || item.category === activeCategory;
+        const matchesCat = activeCategory === 'ALL'
+          || (activeCategory === 'GMLS' ? String(item.brand || '').toUpperCase() === 'GMLS' : item.category === activeCategory);
         const matchesQuery = !query ||
           item.code.toUpperCase().includes(query) ||
           item.description.toUpperCase().includes(query) ||
-          item.color.toUpperCase().includes(query);
+          item.color.toUpperCase().includes(query) ||
+          String(item.brand || '').toUpperCase().includes(query);
         return matchesCat && matchesQuery;
       });
 
@@ -1320,6 +1283,7 @@
         const activePhotoId = photoIds[currentSlide] || photoIds[0] || '';
         const totalStock = getTotalStock(item);
         const isTop3 = top3Codes.includes(item.code);
+        const isNewGmls = String(item.brand || '').toUpperCase() === 'GMLS';
 
         const availableSizes = Object.entries(item.sizes).filter(([, qty]) => qty > 0).map(([sz]) => sz);
         if (!selectedSizeMap[item.code] || !availableSizes.includes(selectedSizeMap[item.code])) {
@@ -1344,6 +1308,7 @@
                 <span class="bg-burgundy/90 backdrop-blur-sm text-butter text-[10px] font-bold tracking-widest px-2.5 py-1 rounded-full uppercase">
                   ${item.code}
                 </span>
+                ${isNewGmls ? `<span class="bg-butter text-burgundy text-[10px] font-bold px-2.5 py-1 rounded-full shadow border border-burgundy/20"><i class="fa-solid fa-sparkles mr-1"></i>Nuevo · GMLS</span>` : ''}
                 ${isTop3 ? `<span class="bg-butter text-burgundy text-[10px] font-bold px-2.5 py-1 rounded-full shadow border border-burgundy/20"><i class="fa-solid fa-fire mr-1"></i>Top Ventas</span>` : ''}
               </div>
 
@@ -1369,10 +1334,11 @@
             <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-4">
               <div>
                 <div class="flex items-center justify-between gap-2 text-[11px] text-burgundy/70 font-semibold uppercase tracking-wider">
-                  <span>${item.brand} · ${item.color}</span>
-                  <span>${totalStock > 0 ? `${totalStock} disp.` : 'Agotado'}</span>
+                  <span class="truncate">${item.brand}</span>
+                  <span class="shrink-0">${totalStock > 0 ? `${totalStock} disp.` : 'Agotado'}</span>
                 </div>
                 <h3 class="text-sm font-bold text-burgundy mt-1 leading-snug">${item.description}</h3>
+                <p class="text-[11px] text-burgundy/70 mt-0.5 line-clamp-1">${item.color}</p>
                 <p class="font-editorial text-2xl font-bold text-burgundy mt-1">$${Number(item.price).toFixed(2)}</p>
               </div>
 
@@ -1489,8 +1455,8 @@
     // =========================================================================
     function openLookModal() {
       const bundles = [
-        { title: 'Look Caracas Monocromo', subtitle: 'Silueta relajada de alto impacto visual', codes: ['SS-NEG-04', 'SS-BLA-14'] },
-        { title: 'Cápsula Tierra & Textura', subtitle: 'Tonos neutros cálidos para uso diario o casual chic', codes: ['SS-CAF-02', 'SS-CAQ-05'] }
+        { title: 'Cápsula GMLS Editorial', subtitle: 'Estampados urbanos de nueva temporada', codes: ['GM-BEI-01', 'SET-BLA-01'] },
+        { title: 'Look Caracas Monocromo', subtitle: 'Silueta relajada de alto impacto visual', codes: ['SS-NEG-04', 'SS-BLA-14'] }
       ];
 
       document.getElementById('look-bundles-container').innerHTML = bundles.map(b => {
@@ -1545,106 +1511,6 @@
         showToast(`Se agregaron ${addedCount} piezas del look a tu bolsa.`);
         toggleCart(true);
       }
-    }
-
-    // =========================================================================
-    // 6B. QUICK CASH FLOW PDF MODAL (NO PASSWORD REQUIRED)
-    // =========================================================================
-    function openQuickPdfModal() {
-      document.getElementById('quick-pdf-modal').classList.remove('hidden');
-      syncFromGoogleSheet(false);
-      setQuickPdfPreset('MONTH');
-    }
-
-    function closeQuickPdfModal() {
-      document.getElementById('quick-pdf-modal').classList.add('hidden');
-    }
-
-    function updateQuickPdfButtons(activeKey) {
-      ['TODAY', 'YESTERDAY', 'MONTH', 'ALL'].forEach(k => {
-        const btn = document.getElementById(`qpdf-btn-${k}`);
-        if (!btn) return;
-        btn.className = k === activeKey
-          ? 'qpdf-preset-btn bg-burgundy text-butter px-3 py-1.5 rounded-full text-xs font-bold cursor-pointer'
-          : 'qpdf-preset-btn bg-white text-burgundy border border-burgundy/20 px-3 py-1.5 rounded-full text-xs font-bold cursor-pointer';
-      });
-    }
-
-    function setQuickPdfPreset(preset) {
-      updateQuickPdfButtons(preset);
-      const exactInput = document.getElementById('qpdf-exact-day');
-      const startInput = document.getElementById('qpdf-start-date');
-      const endInput = document.getElementById('qpdf-end-date');
-
-      if (preset === 'TODAY') {
-        const d = getCaracasDateString(0);
-        exactInput.value = d;
-        startInput.value = d;
-        endInput.value = d;
-      } else if (preset === 'YESTERDAY') {
-        const d = getCaracasDateString(-1);
-        exactInput.value = d;
-        startInput.value = d;
-        endInput.value = d;
-      } else if (preset === 'MONTH') {
-        const bounds = getCaracasMonthBounds();
-        exactInput.value = '';
-        startInput.value = bounds.start;
-        endInput.value = bounds.end;
-      } else {
-        exactInput.value = '';
-        startInput.value = '';
-        endInput.value = '';
-      }
-      updateQuickPdfSummary();
-    }
-
-    function applyQuickPdfExactDay() {
-      const exact = document.getElementById('qpdf-exact-day').value;
-      updateQuickPdfButtons('');
-      if (exact) {
-        document.getElementById('qpdf-start-date').value = exact;
-        document.getElementById('qpdf-end-date').value = exact;
-      }
-      updateQuickPdfSummary();
-    }
-
-    function getQuickFilteredOrders() {
-      const start = document.getElementById('qpdf-start-date').value;
-      const end = document.getElementById('qpdf-end-date').value;
-      return orders.filter(o => {
-        const d = String(o.date || '').slice(0, 10);
-        if (start && d < start) return false;
-        if (end && d > end) return false;
-        return true;
-      });
-    }
-
-    function updateQuickPdfSummary() {
-      const filtered = getQuickFilteredOrders();
-      const total = filtered.reduce((s, o) => s + Number(o.total || 0), 0);
-      const paid = filtered.filter(o => normalizePaymentStatus(o.status) === 'Pagado Completo').reduce((s, o) => s + Number(o.total || 0), 0);
-      const pending = filtered.filter(o => normalizePaymentStatus(o.status) === 'Pendiente').reduce((s, o) => s + Number(o.total || 0), 0);
-      document.getElementById('qpdf-count').textContent = filtered.length;
-      document.getElementById('qpdf-total').textContent = `$${total.toFixed(2)}`;
-      document.getElementById('qpdf-paid').textContent = `$${paid.toFixed(2)}`;
-      document.getElementById('qpdf-pending').textContent = `$${pending.toFixed(2)}`;
-    }
-
-    function openQuickCashFlowPrint() {
-      const filtered = getQuickFilteredOrders();
-      const exactDay = document.getElementById('qpdf-exact-day').value;
-      const start = document.getElementById('qpdf-start-date').value || 'Inicio';
-      const end = document.getElementById('qpdf-end-date').value || 'Hoy';
-      renderCashFlowPrintWindow(filtered, exactDay, start, end);
-    }
-
-    function downloadQuickSalesPDF() {
-      const filtered = getQuickFilteredOrders();
-      const exactDay = document.getElementById('qpdf-exact-day').value;
-      const start = document.getElementById('qpdf-start-date').value || 'Inicio';
-      const end = document.getElementById('qpdf-end-date').value || 'Hoy';
-      generatePdfDocument(filtered, exactDay, start, end);
     }
 
     // =========================================================================
@@ -1724,7 +1590,6 @@
         return sum + (item ? item.price * entry.qty : 0);
       }, 0);
 
-      // Fixed -$10 USD discount per invoice when coupon is applied
       let discount = 0;
       if (activeCoupon && subtotal > 0) {
         discount = Math.min(subtotal, FIXED_COUPON_DISCOUNT);
@@ -1787,7 +1652,7 @@
           <div class="text-center py-12 space-y-3">
             <i class="fa-solid fa-bag-shopping text-4xl text-burgundy/25"></i>
             <p class="text-sm font-semibold text-burgundy">Tu bolsa está vacía</p>
-            <p class="text-xs text-burgundy/70">Explora nuestras 14 referencias y elige tu talla ideal.</p>
+            <p class="text-xs text-burgundy/70">Explora nuestras 27 referencias y elige tu talla ideal.</p>
           </div>
         `;
         fields.classList.add('hidden');
@@ -1886,7 +1751,7 @@
         phone,
         address,
         payment,
-        status: 'Pendiente', // Nuevo pedido entra como Pendiente hasta confirmar pago
+        status: 'Pendiente',
         coupon: appliedCode,
         subtotal,
         discount,
@@ -1911,10 +1776,7 @@
       });
 
       try {
-        await callSheetsApi({
-          action: 'new_order',
-          order: orderRecord
-        });
+        await callSheetsApi({ action: 'new_order', order: orderRecord });
       } catch (err) {
         console.warn('Order queued locally:', err);
       }
@@ -1997,7 +1859,10 @@
               <img src="${getDriveUrl(pid)}" referrerpolicy="no-referrer" onerror="handleDriveImgError(this, '${pid}', '${item.code}')" class="w-10 h-12 object-cover rounded-lg">
             </td>
             <td class="p-2.5 font-bold text-burgundy">${item.code}</td>
-            <td class="p-2.5 font-medium text-burgundy-dark">${item.description}</td>
+            <td class="p-2.5">
+              <span class="font-medium text-burgundy-dark block">${item.description}</span>
+              <span class="text-[10px] text-burgundy/60 uppercase font-bold">${item.brand}</span>
+            </td>
             <td class="p-2.5 text-burgundy/80">${item.color}</td>
             ${['6', '8', '10', '12', '14'].map(sz => `
               <td class="p-2 text-center">
@@ -2041,7 +1906,7 @@
     }
 
     function resetDefaultInventory() {
-      if (!confirm('¿Restaurar todo el inventario a las cantidades originales de fábrica?')) return;
+      if (!confirm('¿Restaurar todo el inventario (27 referencias) a las cantidades originales?')) return;
       inventory = JSON.parse(JSON.stringify(DEFAULT_INVENTORY));
       photoMap = JSON.parse(JSON.stringify(DRIVE_PHOTO_IDS));
       syncSoldCountersWithOrders();
@@ -2050,7 +1915,7 @@
       renderCatalog();
       renderTop3();
       inventory.forEach(it => pushInventoryRowToCloud(it));
-      showToast('Inventario y fotos restaurados.');
+      showToast('Inventario (27 modelos) y fotos restaurados.');
     }
 
     function downloadExcelTemplate() {
@@ -2087,20 +1952,20 @@
         let updated = 0;
 
         rows.forEach(row => {
-          const code = String(row['CODIGO'] || '').trim().toUpperCase();
+          const code = String(row['CODIGO'] || row['Código'] || '').trim().toUpperCase();
           if (!code) return;
           const existing = inventory.find(i => i.code === code);
-          const rawPrice = String(row['PRECIO VENTA'] || '0').replace(',', '.').replace(/[^0-9.]/g, '');
+          const rawPrice = String(row['PRECIO VENTA'] || row['Precio venta'] || '0').replace(',', '.').replace(/[^0-9.]/g, '');
           const price = parseFloat(rawPrice) || 70;
           const sizes = {
-            '6': parseInt(row['TALLA 6'], 10) || 0,
-            '8': parseInt(row['TALLA 8'], 10) || 0,
-            '10': parseInt(row['TALLA 10'], 10) || 0,
-            '12': parseInt(row['TALLA 12'], 10) || 0,
-            '14': parseInt(row['TALLA 14'], 10) || 0
+            '6': parseInt(row['TALLA 6'] ?? row['Talla 6'], 10) || 0,
+            '8': parseInt(row['TALLA 8'] ?? row['Talla 8'], 10) || 0,
+            '10': parseInt(row['TALLA 10'] ?? row['Talla 10'], 10) || 0,
+            '12': parseInt(row['TALLA 12'] ?? row['Talla 12'], 10) || 0,
+            '14': parseInt(row['TALLA 14'] ?? row['Talla 14'], 10) || 0
           };
 
-          const extractedPhotos = [row['FOTO 1'], row['FOTO 2'], row['FOTO 3'], row['FOTO'], row['FOTO.1'], row['FOTO.2']]
+          const extractedPhotos = [row['FOTO 1'], row['Foto 1'], row['FOTO 2'], row['Foto 2'], row['FOTO 3'], row['Foto 3']]
             .map(extractDriveId)
             .filter(Boolean);
           if (extractedPhotos.length > 0) {
@@ -2108,11 +1973,27 @@
           }
 
           if (existing) {
-            existing.description = row['DESCRIPCION'] || existing.description;
-            existing.color = row['COLOR'] || existing.color;
+            existing.description = row['DESCRIPCION'] || row['Descripción'] || existing.description;
+            existing.color = row['COLOR'] || row['Color'] || existing.color;
             existing.price = price;
             existing.sizes = sizes;
             pushInventoryRowToCloud(existing);
+            updated++;
+          } else {
+            const desc = row['DESCRIPCION'] || row['Descripción'] || code;
+            const cat = String(desc).toUpperCase().includes('SET') ? 'SET' : String(desc).toUpperCase().includes('PALAZO') ? 'PALAZO' : 'BAGUI';
+            const newItem = {
+              code,
+              brand: row['MARCA'] || row['Marca'] || 'GMLS',
+              description: desc,
+              color: row['COLOR'] || row['Color'] || '',
+              category: cat,
+              price,
+              sizes,
+              sold: 0
+            };
+            inventory.push(newItem);
+            pushInventoryRowToCloud(newItem);
             updated++;
           }
         });
@@ -2419,7 +2300,6 @@
       const prodTbody = document.getElementById('admin-sold-products-tbody');
       const badge = document.getElementById('sold-products-summary-badge');
 
-      // Update Cash Flow KPIs
       const totalSold = filtered.reduce((s, o) => s + Number(o.total || 0), 0);
       const paidOrders = filtered.filter(o => normalizePaymentStatus(o.status) === 'Pagado Completo');
       const pendingOrders = filtered.filter(o => normalizePaymentStatus(o.status) === 'Pendiente');
@@ -2435,7 +2315,6 @@
 
       const { productList, paymentStats, totalUnitsSold } = buildSoldProductsAggregation(filtered);
 
-      // Payment method pills
       const payBar = document.getElementById('cf-payment-breakdown');
       const payEntries = Object.entries(paymentStats);
       payBar.innerHTML = `<span class="font-bold uppercase text-burgundy mr-1">Cierre por Forma de Pago:</span>` + (
@@ -2553,7 +2432,7 @@
     }
 
     // =========================================================================
-    // 8C. VISUAL CASH FLOW PRINT / SAVE-AS-PDF REPORT (WITH THUMBNAIL PHOTOS!)
+    // 8C. VISUAL CASH FLOW PRINT / SAVE-AS-PDF REPORT (WITH THUMBNAIL PHOTOS)
     // =========================================================================
     function openCashFlowPrintReport() {
       const filtered = getFilteredOrders();
@@ -2790,7 +2669,16 @@
       reader.onload = function(e) {
         try {
           const data = JSON.parse(e.target.result);
-          if (Array.isArray(data.inventory)) { inventory = data.inventory; saveInventory(); }
+          if (Array.isArray(data.inventory)) {
+            const loadedCodes = new Set(data.inventory.map(i => String(i.code).toUpperCase()));
+            DEFAULT_INVENTORY.forEach(defItem => {
+              if (!loadedCodes.has(defItem.code.toUpperCase())) {
+                data.inventory.push(JSON.parse(JSON.stringify(defItem)));
+              }
+            });
+            inventory = data.inventory;
+            saveInventory();
+          }
           if (Array.isArray(data.orders)) {
             orders = data.orders.map(o => ({ ...o, status: normalizePaymentStatus(o.status || o.paymentStatus) }));
             saveOrders();
@@ -2831,7 +2719,7 @@
       const totalSum = filtered.reduce((s, o) => s + Number(o.total || 0), 0);
       const totalPaid = filtered.filter(o => normalizePaymentStatus(o.status) === 'Pagado Completo').reduce((s, o) => s + Number(o.total || 0), 0);
       const totalPending = filtered.filter(o => normalizePaymentStatus(o.status) === 'Pendiente').reduce((s, o) => s + Number(o.total || 0), 0);
-      const { productList, paymentStats, totalUnitsSold } = buildSoldProductsAggregation(filtered);
+      const { paymentStats, totalUnitsSold } = buildSoldProductsAggregation(filtered);
 
       doc.setFillColor(122, 30, 58);
       doc.rect(0, 0, 210, 34, 'F');
@@ -2915,7 +2803,6 @@
     renderCatalog();
     updateCartBadge();
     syncFromGoogleSheet(false);
-    // Auto-refresh every 60s so phone and PC stay synchronized in real time
     setInterval(() => syncFromGoogleSheet(false), 60000);
   </script>
 </body>
