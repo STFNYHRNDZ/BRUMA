@@ -469,31 +469,39 @@
 
           <!-- TAB 4: CASH FLOW REPORT & INVOICES (WITH PARTIAL PAYMENTS + INVOICE COUPON) -->
           <div id="admin-tab-reports" class="hidden space-y-5">
-            <!-- Cash Flow Executive KPI Cards (Clickable Buttons for Breakdown) -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4" id="cashflow-kpi-strip">
+            <!-- Cash Flow Executive KPI Cards (4 Clickable Buttons: Vendido, Cobrado Neto, Pendiente, Gastos) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5" id="cashflow-kpi-strip">
               <button type="button" onclick="openKpiBreakdownModal('SOLD')" class="text-left bg-butter-light hover:bg-white p-4 rounded-2xl border-2 border-burgundy/20 hover:border-burgundy transition-all shadow-sm hover:shadow-md cursor-pointer group">
-                <div class="flex items-center justify-between">
-                  <span class="text-[10px] uppercase tracking-wider text-burgundy/70 font-bold">Total Vendido (Período)</span>
-                  <span class="text-[10px] font-bold text-burgundy/60 group-hover:text-burgundy"><i class="fa-solid fa-list-ul mr-1"></i>Ver desglose</span>
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-[10px] uppercase tracking-wider text-burgundy/70 font-bold">Total Vendido</span>
+                  <span class="text-[10px] font-bold text-burgundy/60 group-hover:text-burgundy"><i class="fa-solid fa-list-ul mr-0.5"></i>Ver</span>
                 </div>
                 <p id="cf-total-sold" class="font-editorial text-3xl font-bold text-burgundy mt-1">$0.00</p>
                 <span id="cf-total-count" class="text-[11px] text-burgundy/70">0 facturas</span>
               </button>
               <button type="button" onclick="openKpiBreakdownModal('PAID')" class="text-left bg-emerald-50 hover:bg-emerald-100/70 p-4 rounded-2xl border-2 border-emerald-300 hover:border-emerald-500 transition-all shadow-sm hover:shadow-md cursor-pointer group">
-                <div class="flex items-center justify-between">
-                  <span class="text-[10px] uppercase tracking-wider text-emerald-800 font-bold"><i class="fa-solid fa-circle-check mr-1"></i>Total Cobrado (En Caja)</span>
-                  <span class="text-[10px] font-bold text-emerald-700/75 group-hover:text-emerald-900"><i class="fa-solid fa-list-ul mr-1"></i>Ver desglose</span>
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-[10px] uppercase tracking-wider text-emerald-800 font-bold"><i class="fa-solid fa-circle-check mr-1"></i>Cobrado (Neto)</span>
+                  <span class="text-[10px] font-bold text-emerald-700/75 group-hover:text-emerald-900"><i class="fa-solid fa-list-ul mr-0.5"></i>Ver</span>
                 </div>
                 <p id="cf-total-paid" class="font-editorial text-3xl font-bold text-emerald-800 mt-1">$0.00</p>
-                <span id="cf-paid-count" class="text-[11px] text-emerald-700">0 pagadas completas</span>
+                <span id="cf-paid-count" class="text-[11px] text-emerald-700 block leading-tight">Bruto: $0 − Gastos: $0</span>
               </button>
               <button type="button" onclick="openKpiBreakdownModal('PENDING')" class="text-left bg-amber-50 hover:bg-amber-100/80 p-4 rounded-2xl border-2 border-amber-300 hover:border-amber-500 transition-all shadow-sm hover:shadow-md cursor-pointer group">
-                <div class="flex items-center justify-between">
-                  <span class="text-[10px] uppercase tracking-wider text-amber-900 font-bold"><i class="fa-solid fa-clock mr-1"></i>Pendiente por Cobrar</span>
-                  <span class="text-[10px] font-bold text-amber-800/80 group-hover:text-amber-950"><i class="fa-solid fa-user-clock mr-1"></i>Ver quién debe</span>
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-[10px] uppercase tracking-wider text-amber-900 font-bold"><i class="fa-solid fa-clock mr-1"></i>Por Cobrar</span>
+                  <span class="text-[10px] font-bold text-amber-800/80 group-hover:text-amber-950"><i class="fa-solid fa-user-clock mr-0.5"></i>Quién debe</span>
                 </div>
                 <p id="cf-total-pending" class="font-editorial text-3xl font-bold text-amber-900 mt-1">$0.00</p>
                 <span id="cf-pending-count" class="text-[11px] text-amber-800">0 con saldo pendiente</span>
+              </button>
+              <button type="button" onclick="openKpiBreakdownModal('EXPENSES')" class="text-left bg-rose-50 hover:bg-rose-100/80 p-4 rounded-2xl border-2 border-rose-300 hover:border-rose-500 transition-all shadow-sm hover:shadow-md cursor-pointer group">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-[10px] uppercase tracking-wider text-rose-900 font-bold"><i class="fa-solid fa-receipt mr-1"></i>Gastos Admin.</span>
+                  <span class="text-[10px] font-bold text-rose-800/80 group-hover:text-rose-950"><i class="fa-solid fa-plus mr-0.5"></i>Ver / Agregar</span>
+                </div>
+                <p id="cf-total-expenses" class="font-editorial text-3xl font-bold text-rose-900 mt-1">-$0.00</p>
+                <span id="cf-expenses-count" class="text-[11px] text-rose-800">0 gastos registrados</span>
               </button>
             </div>
 
@@ -540,6 +548,9 @@
                 <div class="flex flex-wrap items-center gap-2">
                   <button onclick="openManualOrderModal()" class="bg-butter border border-burgundy/30 text-burgundy hover:bg-burgundy hover:text-butter px-4 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center gap-1.5">
                     <i class="fa-solid fa-plus"></i> Venta Manual
+                  </button>
+                  <button onclick="openExpenseModal()" class="bg-rose-100 border border-rose-300 text-rose-900 hover:bg-rose-700 hover:text-white px-4 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center gap-1.5">
+                    <i class="fa-solid fa-minus"></i> Registrar Gasto
                   </button>
                   <button onclick="openCashFlowPrintReport()" class="bg-burgundy text-butter px-4 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider hover:bg-burgundy-light transition-all shadow cursor-pointer flex items-center gap-2">
                     <i class="fa-solid fa-image"></i> PDF Flujo de Caja (con Fotos)
@@ -696,6 +707,58 @@
     </div>
   </div>
 
+  <!-- Manual Administrative Expense Registration Modal -->
+  <div id="expense-modal" class="fixed inset-0 z-50 hidden overflow-y-auto">
+    <div class="fixed inset-0 bg-burgundy-dark/80 backdrop-blur-sm" onclick="closeExpenseModal()"></div>
+    <div class="relative min-h-screen flex items-center justify-center p-4">
+      <div class="relative bg-butter border border-burgundy/25 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 animate-fade-in">
+        <div class="flex items-center justify-between border-b border-burgundy/15 pb-3">
+          <div>
+            <span class="text-[10px] uppercase tracking-[0.2em] text-rose-800 font-bold block">Salida de Caja</span>
+            <h4 class="font-editorial text-2xl font-bold text-burgundy">Registrar Gasto Administrativo</h4>
+          </div>
+          <button onclick="closeExpenseModal()" class="w-8 h-8 rounded-full bg-burgundy/10 text-burgundy hover:bg-burgundy hover:text-butter flex items-center justify-center cursor-pointer transition-colors">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div class="space-y-3 text-xs">
+          <div>
+            <label class="block font-bold text-burgundy mb-1">Fecha del Gasto *</label>
+            <input type="date" id="exp-date" class="w-full bg-white border border-burgundy/20 rounded-xl px-3.5 py-2 text-burgundy font-semibold">
+          </div>
+          <div>
+            <label class="block font-bold text-burgundy mb-1">Descripción del Gasto *</label>
+            <input type="text" id="exp-desc" placeholder="Ej: Bolsas BRUMA, Publicidad, Delivery..." class="w-full bg-white border border-burgundy/20 rounded-xl px-3.5 py-2.5 text-burgundy">
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block font-bold text-burgundy mb-1">Forma de Pago *</label>
+              <select id="exp-payment" class="w-full bg-white border border-burgundy/20 rounded-xl px-3 py-2 text-burgundy font-semibold">
+                <option value="Efectivo ($)">Efectivo ($)</option>
+                <option value="Euro (€)">Euro (€)</option>
+                <option value="Zelle">Zelle</option>
+                <option value="Binance Pay (USDT)">Binance Pay (USDT)</option>
+                <option value="BCV / Pago Móvil">BCV / Pago Móvil</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-bold text-burgundy mb-1">Monto ($ USD) *</label>
+              <input type="number" id="exp-amount" min="0.01" step="0.5" placeholder="Ej: 40" class="w-full bg-white border border-rose-300 rounded-xl px-3.5 py-2 text-rose-900 font-bold">
+            </div>
+          </div>
+          <p class="text-[11px] text-burgundy/75 bg-butter-light p-2.5 rounded-xl border border-burgundy/10">
+            Este monto se restará automáticamente del <strong>Total Cobrado (Neto en Caja)</strong> y se enviará a la pestaña <code>gastos</code> de tu Google Sheet.
+          </p>
+        </div>
+
+        <button onclick="saveManualExpense()" class="w-full bg-rose-700 hover:bg-rose-800 text-white py-3 rounded-full text-xs font-bold uppercase tracking-wider transition-all shadow cursor-pointer">
+          Guardar Gasto (-$)
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- KPI Breakdown Modal (Total Vendido / Total Cobrado / Pendiente por Cobrar) -->
   <div id="kpi-breakdown-modal" class="fixed inset-0 z-50 hidden overflow-y-auto">
     <div class="fixed inset-0 bg-burgundy-dark/80 backdrop-blur-sm" onclick="closeKpiBreakdownModal()"></div>
@@ -799,9 +862,27 @@
       const upper = val.toUpperCase();
       if (upper.includes('ZELLE')) return 'Zelle';
       if (upper.includes('BINANCE') || upper.includes('USDT')) return 'Binance Pay (USDT)';
+      if (upper.includes('EURO')) return 'Euro (€)';
       if (upper.includes('EFECTIVO') || upper.includes('CASH')) return 'Efectivo ($)';
-      if (upper.includes('PAGO') || upper.includes('MOVIL') || upper.includes('MÓVIL')) return 'Pago Móvil';
+      if (upper.includes('BCV') || upper.includes('PAGO') || upper.includes('MOVIL') || upper.includes('MÓVIL')) return 'BCV / Pago Móvil';
       return val || 'Pago Móvil';
+    }
+
+    // Normaliza fechas DD-MM-YYYY o ISO a YYYY-MM-DD para filtros exactos
+    function normalizeDateISO(raw) {
+      const s = String(raw || '').trim();
+      if (!s) return getCaracasDateString(0);
+      const isoMatch = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (isoMatch) return `${isoMatch[1]}-${isoMatch[2]}-${isoMatch[3]}`;
+      const dmyMatch = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
+      if (dmyMatch) {
+        return `${dmyMatch[3]}-${dmyMatch[2].padStart(2, '0')}-${dmyMatch[1].padStart(2, '0')}`;
+      }
+      const d = new Date(s);
+      if (!isNaN(d.getTime())) {
+        return d.toISOString().slice(0, 10);
+      }
+      return s.slice(0, 10);
     }
 
     function normalizePaymentStatus(raw) {
@@ -908,7 +989,8 @@
           action: 'sync_all',
           orders,
           inventory,
-          coupons
+          coupons,
+          expenses
         }).catch(async () => {
           for (const ord of orders) {
             await callSheetsApi({ action: 'new_order', order: ord }).catch(() => {});
@@ -994,6 +1076,28 @@
             saveInventory();
           } else {
             syncSoldCountersWithOrders();
+          }
+
+          if (Array.isArray(data.expenses) && data.expenses.length > 0) {
+            const expMap = new Map();
+            data.expenses.forEach(g => {
+              const idStr = String(g.id || '').trim();
+              if (!idStr && !g.description) return;
+              expMap.set(idStr || g.description, {
+                id: idStr || ('GAS-' + Date.now().toString().slice(-4)),
+                date: normalizeDateISO(g.date),
+                description: String(g.description || '').trim(),
+                payment: normalizePaymentMethod(g.payment),
+                amount: Math.max(0, Number(g.amount) || 0)
+              });
+            });
+            expenses.forEach(localExp => {
+              if (!expMap.has(String(localExp.id))) {
+                expMap.set(String(localExp.id), localExp);
+              }
+            });
+            expenses = Array.from(expMap.values()).sort((a, b) => String(b.date).localeCompare(String(a.date)));
+            saveExpenses();
           }
 
           if (Array.isArray(data.coupons) && data.coupons.length > 0) {
@@ -1155,6 +1259,15 @@
       { code: 'BRUMAVIP10', type: 'fixed', value: 10, used: false, usedBy: '' }
     ];
 
+    // Gastos administrativos precargados desde tu hoja "gastos" en bruma store
+    const DEFAULT_EXPENSES = [
+      { id: 'GAS-001', date: '2026-11-17', description: 'SECCION DE FOTO MARACAY', payment: 'Euro (€)', amount: 100 },
+      { id: 'GAS-002', date: '2026-11-25', description: 'CAMPAÑA FACEBOOK FELIX', payment: 'Zelle', amount: 200 },
+      { id: 'GAS-003', date: '2026-11-26', description: 'PUBLICIDAD', payment: 'Binance Pay (USDT)', amount: 300 },
+      { id: 'GAS-004', date: '2026-12-01', description: 'BOLSAS BRUMA', payment: 'BCV / Pago Móvil', amount: 150 },
+      { id: 'GAS-005', date: '2026-12-02', description: 'PRESTAMO', payment: 'Efectivo ($)', amount: 40 }
+    ];
+
     // =========================================================================
     // 3. STATE, AUTO-MERGE NEW GMLS MODELS, MIRROR BACKUP & TOP 3 SYNC
     // =========================================================================
@@ -1192,6 +1305,14 @@
       .map(c => ({ ...c, type: 'fixed', value: FIXED_COUPON_DISCOUNT }));
     let orders = readFirstAvailableStorage(['bruma_orders_v4', 'bruma_orders_v3', 'bruma_orders_v2', 'bruma_backup_mirror_orders'], [])
       .map(normalizeOrderRecord);
+    let expenses = readFirstAvailableStorage(['bruma_expenses_v4', 'bruma_backup_mirror_expenses'], DEFAULT_EXPENSES)
+      .map(g => ({
+        id: String(g.id || ('GAS-' + Date.now().toString().slice(-4))),
+        date: normalizeDateISO(g.date),
+        description: String(g.description || '').trim(),
+        payment: normalizePaymentMethod(g.payment),
+        amount: Math.max(0, Number(g.amount) || 0)
+      }));
     let analytics = readFirstAvailableStorage(['bruma_analytics_v4', 'bruma_analytics_v3', 'bruma_analytics_v2'], { visits: 128, whatsappClicks: 19, instagramClicks: 34 });
 
     if (!sessionStorage.getItem('bruma_visited')) {
@@ -1222,6 +1343,10 @@
     function saveOrders() {
       localStorage.setItem('bruma_orders_v4', JSON.stringify(orders));
       localStorage.setItem('bruma_backup_mirror_orders', JSON.stringify(orders));
+    }
+    function saveExpenses() {
+      localStorage.setItem('bruma_expenses_v4', JSON.stringify(expenses));
+      localStorage.setItem('bruma_backup_mirror_expenses', JSON.stringify(expenses));
     }
     function saveAnalytics() {
       localStorage.setItem('bruma_analytics_v4', JSON.stringify(analytics));
@@ -2278,6 +2403,17 @@
       });
     }
 
+    function getFilteredExpenses() {
+      const start = document.getElementById('report-start-date').value;
+      const end = document.getElementById('report-end-date').value;
+      return expenses.filter(g => {
+        const d = normalizeDateISO(g.date);
+        if (start && d < start) return false;
+        if (end && d > end) return false;
+        return true;
+      });
+    }
+
     function buildSoldProductsAggregation(orderList) {
       const productStats = {};
       const paymentStats = {};
@@ -2349,7 +2485,6 @@
       if (norm === 'Pagado Completo') {
         ord.paidAmount = Number(ord.total || 0);
       } else {
-        // Si estaba pagada completa y la pasas a Pendiente, la ponemos en 0 para que ingreses lo que abonó
         if (Number(ord.paidAmount || 0) >= Number(ord.total || 0)) {
           ord.paidAmount = 0;
         }
@@ -2589,18 +2724,22 @@ Las prendas de este pedido volverán automáticamente al inventario.`)) {
       const prodTbody = document.getElementById('admin-sold-products-tbody');
       const badge = document.getElementById('sold-products-summary-badge');
 
+      const filteredExpenses = getFilteredExpenses();
       const totalSold = filtered.reduce((s, o) => s + Number(o.total || 0), 0);
-      const totalPaid = filtered.reduce((s, o) => s + getOrderPaidAmount(o), 0);
+      const grossPaid = filtered.reduce((s, o) => s + getOrderPaidAmount(o), 0);
+      const totalExpenses = filteredExpenses.reduce((s, g) => s + Number(g.amount || 0), 0);
+      const netPaid = grossPaid - totalExpenses;
       const totalPending = filtered.reduce((s, o) => s + getOrderPendingAmount(o), 0);
-      const paidFullCount = filtered.filter(o => getOrderPendingAmount(o) <= 0).length;
       const pendingCount = filtered.filter(o => getOrderPendingAmount(o) > 0).length;
 
       document.getElementById('cf-total-sold').textContent = `$${totalSold.toFixed(2)}`;
       document.getElementById('cf-total-count').textContent = `${filtered.length} factura(s)`;
-      document.getElementById('cf-total-paid').textContent = `$${totalPaid.toFixed(2)}`;
-      document.getElementById('cf-paid-count').textContent = `${paidFullCount} pagada(s) completa(s)`;
+      document.getElementById('cf-total-paid').textContent = `${netPaid < 0 ? '-' : ''}$${Math.abs(netPaid).toFixed(2)}`;
+      document.getElementById('cf-paid-count').textContent = `Bruto: $${grossPaid.toFixed(2)} − Gastos: $${totalExpenses.toFixed(2)}`;
       document.getElementById('cf-total-pending').textContent = `$${totalPending.toFixed(2)}`;
       document.getElementById('cf-pending-count').textContent = `${pendingCount} con saldo pendiente`;
+      document.getElementById('cf-total-expenses').textContent = `-$${totalExpenses.toFixed(2)}`;
+      document.getElementById('cf-expenses-count').textContent = `${filteredExpenses.length} gasto(s) registrado(s)`;
 
       const { productList, paymentStats, totalUnitsSold } = buildSoldProductsAggregation(filtered);
 
@@ -2995,7 +3134,7 @@ Las prendas de este pedido volverán automáticamente al inventario.`)) {
 
     // Export & Import JSON Backup across devices
     function exportBackupJSON() {
-      const backup = { exportedAt: new Date().toISOString(), inventory, orders, coupons, analytics };
+      const backup = { exportedAt: new Date().toISOString(), inventory, orders, expenses, coupons, analytics };
       const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -3027,6 +3166,16 @@ Las prendas de este pedido volverán automáticamente al inventario.`)) {
             orders = data.orders.map(normalizeOrderRecord);
             saveOrders();
           }
+          if (Array.isArray(data.expenses)) {
+            expenses = data.expenses.map(g => ({
+              id: String(g.id || ('GAS-' + Date.now().toString().slice(-4))),
+              date: normalizeDateISO(g.date),
+              description: String(g.description || '').trim(),
+              payment: normalizePaymentMethod(g.payment),
+              amount: Math.max(0, Number(g.amount) || 0)
+            }));
+            saveExpenses();
+          }
           if (Array.isArray(data.coupons)) {
             coupons = data.coupons.map(c => ({ ...c, type: 'fixed', value: FIXED_COUPON_DISCOUNT }));
             saveCoupons();
@@ -3049,8 +3198,71 @@ Las prendas de este pedido volverán automáticamente al inventario.`)) {
     }
 
     // =========================================================================
-    // 8D. DESGLOSE INTERACTIVO DE TOTALES (VENDIDO / COBRADO / PENDIENTE) + PDF SOLO TOTALES
+    // 8D. GASTOS ADMINISTRATIVOS MANUALES + DESGLOSE DE TOTALES + PDF SOLO TOTALES
     // =========================================================================
+    function openExpenseModal() {
+      document.getElementById('exp-date').value = getCaracasDateString(0);
+      document.getElementById('exp-desc').value = '';
+      document.getElementById('exp-payment').value = 'Efectivo ($)';
+      document.getElementById('exp-amount').value = '';
+      document.getElementById('expense-modal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('exp-desc').focus(), 80);
+    }
+
+    function closeExpenseModal() {
+      document.getElementById('expense-modal').classList.add('hidden');
+    }
+
+    function saveManualExpense() {
+      const date = document.getElementById('exp-date').value || getCaracasDateString(0);
+      const description = (document.getElementById('exp-desc').value || '').trim().toUpperCase();
+      const payment = document.getElementById('exp-payment').value;
+      const amount = parseFloat(document.getElementById('exp-amount').value);
+
+      if (!description) {
+        showToast('Ingresa la descripción del gasto.');
+        return;
+      }
+      if (isNaN(amount) || amount <= 0) {
+        showToast('Ingresa un monto válido mayor a 0.');
+        return;
+      }
+
+      const nextNum = String(expenses.length + 1).padStart(3, '0');
+      const expObj = {
+        id: `GAS-${nextNum}`,
+        date,
+        description,
+        payment,
+        amount: Number(amount.toFixed(2))
+      };
+
+      expenses.unshift(expObj);
+      saveExpenses();
+      callSheetsApi({ action: 'new_expense', expense: expObj }).catch(() => {});
+
+      closeExpenseModal();
+      renderOrdersTable();
+      if (!document.getElementById('kpi-breakdown-modal').classList.contains('hidden')) {
+        openKpiBreakdownModal('EXPENSES');
+      }
+      showToast(`Gasto ${expObj.id} (-$${expObj.amount.toFixed(2)}) descontado de caja.`);
+    }
+
+    function deleteExpense(expenseId) {
+      const idx = expenses.findIndex(g => String(g.id) === String(expenseId));
+      if (idx === -1) return;
+      const g = expenses[idx];
+      if (!confirm(`¿Eliminar el gasto ${g.id} (${g.description} · $${Number(g.amount).toFixed(2)})?`)) return;
+
+      expenses.splice(idx, 1);
+      saveExpenses();
+      callSheetsApi({ action: 'delete_expense', expenseId: g.id }).catch(() => {});
+      renderOrdersTable();
+      openKpiBreakdownModal('EXPENSES');
+      showToast(`Gasto ${g.id} eliminado.`);
+    }
+
     function openKpiBreakdownModal(mode) {
       const filtered = getFilteredOrders();
       const titleEl = document.getElementById('kpi-modal-title');
@@ -3096,12 +3308,56 @@ Las prendas de este pedido volverán automáticamente al inventario.`)) {
             `;
           }).join('');
         }
+      } else if (mode === 'EXPENSES') {
+        const expList = getFilteredExpenses();
+        const totalExp = expList.reduce((s, g) => s + Number(g.amount || 0), 0);
+        titleEl.textContent = 'Gastos Administrativos';
+        bannerEl.className = 'p-3.5 rounded-2xl border bg-rose-50 border-rose-300 text-rose-950 flex flex-wrap items-center justify-between gap-2 text-xs font-bold';
+        bannerEl.innerHTML = `
+          <div>
+            <span><i class="fa-solid fa-receipt mr-1.5"></i>${expList.length} gasto(s) en el período</span>
+            <span class="block text-base text-rose-900 mt-0.5">Total descontado de caja: -$${totalExp.toFixed(2)}</span>
+          </div>
+          <button onclick="openExpenseModal()" class="bg-rose-700 hover:bg-rose-800 text-white px-3.5 py-2 rounded-full text-[11px] font-bold uppercase tracking-wider cursor-pointer shadow-sm">
+            <i class="fa-solid fa-plus mr-1"></i> Agregar Gasto
+          </button>
+        `;
+
+        if (expList.length === 0) {
+          listEl.innerHTML = `<div class="text-center py-8 text-xs text-burgundy/65 bg-white rounded-2xl border border-burgundy/15">No hay gastos administrativos registrados en este período.</div>`;
+        } else {
+          listEl.innerHTML = expList.map(g => `
+            <div class="bg-white p-3.5 rounded-2xl border border-rose-200 flex items-center justify-between gap-3 text-xs">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="font-bold text-burgundy text-sm">${g.description}</span>
+                  <span class="text-[10px] text-burgundy/65 bg-butter px-2 py-0.5 rounded-full">${g.id} · ${g.date}</span>
+                </div>
+                <p class="text-[11px] text-burgundy/75 mt-0.5">Forma de pago: <strong>${g.payment}</strong></p>
+              </div>
+              <div class="flex items-center gap-2.5 shrink-0">
+                <span class="text-sm font-extrabold text-rose-900 bg-rose-50 border border-rose-200 px-2.5 py-0.5 rounded-lg">-$${Number(g.amount || 0).toFixed(2)}</span>
+                <button onclick="deleteExpense('${g.id}')" title="Eliminar gasto" class="w-7 h-7 rounded-lg bg-burgundy/10 hover:bg-burgundy text-burgundy hover:text-butter flex items-center justify-center cursor-pointer transition-colors">
+                  <i class="fa-solid fa-trash-can text-[10px]"></i>
+                </button>
+              </div>
+            </div>
+          `).join('');
+        }
       } else if (mode === 'PAID') {
         const paidList = filtered.filter(o => getOrderPaidAmount(o) > 0);
-        const totalPaid = paidList.reduce((s, o) => s + getOrderPaidAmount(o), 0);
-        titleEl.textContent = 'Total Cobrado (Dinero en Caja)';
-        bannerEl.className = 'p-3.5 rounded-2xl border bg-emerald-50 border-emerald-300 text-emerald-900 flex items-center justify-between text-xs font-bold';
-        bannerEl.innerHTML = `<span><i class="fa-solid fa-circle-check mr-1.5"></i>${paidList.length} pago(s) recibidos</span><span class="text-base">Total en caja: $${totalPaid.toFixed(2)}</span>`;
+        const grossPaid = paidList.reduce((s, o) => s + getOrderPaidAmount(o), 0);
+        const totalExp = getFilteredExpenses().reduce((s, g) => s + Number(g.amount || 0), 0);
+        const netCash = grossPaid - totalExp;
+        titleEl.textContent = 'Total Cobrado (Neto en Caja)';
+        bannerEl.className = 'p-3.5 rounded-2xl border bg-emerald-50 border-emerald-300 text-emerald-900 flex flex-wrap items-center justify-between gap-2 text-xs font-bold';
+        bannerEl.innerHTML = `
+          <div>
+            <span><i class="fa-solid fa-circle-check mr-1.5"></i>Cobrado en ventas: $${grossPaid.toFixed(2)}</span>
+            <span class="block text-rose-800">Menos gastos administrativos: -$${totalExp.toFixed(2)}</span>
+          </div>
+          <span class="text-base bg-white px-3 py-1 rounded-xl border border-emerald-300">Neto en caja: ${netCash < 0 ? '-' : ''}$${Math.abs(netCash).toFixed(2)}</span>
+        `;
 
         if (paidList.length === 0) {
           listEl.innerHTML = `<div class="text-center py-8 text-xs text-burgundy/65 bg-white rounded-2xl border border-burgundy/15">No hay pagos cobrados en este período.</div>`;
@@ -3165,8 +3421,11 @@ Las prendas de este pedido volverán automáticamente al inventario.`)) {
       const end = document.getElementById('report-end-date').value || 'Hoy';
       const periodText = exactDay ? `Día específico: ${exactDay}` : `Período: ${start} al ${end}`;
 
+      const filteredExpenses = getFilteredExpenses();
       const totalSold = filtered.reduce((s, o) => s + Number(o.total || 0), 0);
-      const totalPaid = filtered.reduce((s, o) => s + getOrderPaidAmount(o), 0);
+      const grossPaid = filtered.reduce((s, o) => s + getOrderPaidAmount(o), 0);
+      const totalExp = filteredExpenses.reduce((s, g) => s + Number(g.amount || 0), 0);
+      const netPaid = grossPaid - totalExp;
       const totalPending = filtered.reduce((s, o) => s + getOrderPendingAmount(o), 0);
       const pendingList = filtered.filter(o => getOrderPendingAmount(o) > 0);
 
@@ -3178,39 +3437,47 @@ Las prendas de este pedido volverán automáticamente al inventario.`)) {
       doc.setTextColor(242, 232, 183);
       doc.setFontSize(18);
       doc.setFont(undefined, 'bold');
-      doc.text('BRUMA (@bruma_ccs) · Resumen de Totales', 14, 16);
+      doc.text('BRUMA (@bruma_ccs) · Resumen de Totales y Caja', 14, 16);
       doc.setFontSize(9.5);
       doc.setFont(undefined, 'normal');
       doc.text(`${periodText}   |   Emitido: ${getCaracasDateString(0)}`, 14, 25);
 
-      // 3 Big Total Cards
+      // 4 Total Cards (2x2 Grid)
       doc.setFillColor(249, 243, 214);
-      doc.roundedRect(14, 44, 58, 28, 3, 3, 'F');
+      doc.roundedRect(14, 42, 88, 24, 3, 3, 'F');
       doc.setTextColor(122, 30, 58);
       doc.setFontSize(8.5);
       doc.setFont(undefined, 'bold');
-      doc.text('TOTAL VENDIDO', 20, 54);
-      doc.setFontSize(16);
-      doc.text(`$${totalSold.toFixed(2)}`, 20, 65);
+      doc.text('TOTAL VENDIDO', 20, 51);
+      doc.setFontSize(15);
+      doc.text(`$${totalSold.toFixed(2)}`, 20, 61);
 
       doc.setFillColor(236, 253, 245);
-      doc.roundedRect(76, 44, 58, 28, 3, 3, 'F');
+      doc.roundedRect(108, 42, 88, 24, 3, 3, 'F');
       doc.setTextColor(6, 95, 70);
       doc.setFontSize(8.5);
-      doc.text('TOTAL COBRADO', 82, 54);
-      doc.setFontSize(16);
-      doc.text(`$${totalPaid.toFixed(2)}`, 82, 65);
+      doc.text(`COBRADO NETO (Bruto $${grossPaid.toFixed(2)})`, 114, 51);
+      doc.setFontSize(15);
+      doc.text(`${netPaid < 0 ? '-' : ''}$${Math.abs(netPaid).toFixed(2)}`, 114, 61);
 
       doc.setFillColor(255, 251, 235);
-      doc.roundedRect(138, 44, 58, 28, 3, 3, 'F');
+      doc.roundedRect(14, 70, 88, 24, 3, 3, 'F');
       doc.setTextColor(146, 64, 14);
       doc.setFontSize(8.5);
-      doc.text('PENDIENTE POR COBRAR', 142, 54);
-      doc.setFontSize(16);
-      doc.text(`$${totalPending.toFixed(2)}`, 142, 65);
+      doc.text('PENDIENTE POR COBRAR', 20, 79);
+      doc.setFontSize(15);
+      doc.text(`$${totalPending.toFixed(2)}`, 20, 89);
+
+      doc.setFillColor(255, 241, 242);
+      doc.roundedRect(108, 70, 88, 24, 3, 3, 'F');
+      doc.setTextColor(159, 18, 57);
+      doc.setFontSize(8.5);
+      doc.text(`GASTOS ADMINISTRATIVOS (${filteredExpenses.length})`, 114, 79);
+      doc.setFontSize(15);
+      doc.text(`-$${totalExp.toFixed(2)}`, 114, 89);
 
       // Pending clients breakdown
-      let y = 86;
+      let y = 106;
       doc.setTextColor(122, 30, 58);
       doc.setFontSize(11);
       doc.text(`Desglose de Pendientes por Cobrar (${pendingList.length} clienta/s)`, 14, y);
@@ -3245,6 +3512,47 @@ Las prendas de este pedido volverán automáticamente al inventario.`)) {
           doc.setFont(undefined, 'bold');
           doc.setTextColor(146, 64, 14);
           doc.text(`$${getOrderPendingAmount(o).toFixed(2)}`, 174, y);
+          doc.setTextColor(86, 18, 39);
+          y += 7;
+        });
+      }
+
+      y += 8;
+      if (y > 245) { doc.addPage(); y = 20; }
+      doc.setTextColor(159, 18, 57);
+      doc.setFontSize(11);
+      doc.setFont(undefined, 'bold');
+      doc.text(`Desglose de Gastos Administrativos (${filteredExpenses.length} registro/s)`, 14, y);
+      y += 6;
+
+      if (filteredExpenses.length === 0) {
+        doc.setFontSize(9.5);
+        doc.setFont(undefined, 'normal');
+        doc.setTextColor(86, 18, 39);
+        doc.text('Sin gastos registrados en este período.', 14, y + 4);
+      } else {
+        doc.setFillColor(159, 18, 57);
+        doc.rect(14, y, 182, 7, 'F');
+        doc.setTextColor(255, 255, 255);
+        doc.setFontSize(8);
+        doc.text('FECHA / ID', 16, y + 5);
+        doc.text('DESCRIPCIÓN', 56, y + 5);
+        doc.text('FORMA PAGO', 132, y + 5);
+        doc.text('MONTO', 174, y + 5);
+        y += 11;
+
+        doc.setTextColor(86, 18, 39);
+        filteredExpenses.forEach(g => {
+          if (y > 275) { doc.addPage(); y = 20; }
+          doc.setFont(undefined, 'normal');
+          doc.text(`${g.date} (${g.id})`, 16, y);
+          doc.setFont(undefined, 'bold');
+          doc.text(String(g.description || '').slice(0, 35), 56, y);
+          doc.setFont(undefined, 'normal');
+          doc.text(String(g.payment || '').slice(0, 18), 132, y);
+          doc.setFont(undefined, 'bold');
+          doc.setTextColor(159, 18, 57);
+          doc.text(`-$${Number(g.amount || 0).toFixed(2)}`, 174, y);
           doc.setTextColor(86, 18, 39);
           y += 7;
         });
