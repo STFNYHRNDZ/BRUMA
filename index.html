@@ -17,7 +17,7 @@
     gtag('js', new Date());
   </script>
   <!-- End Google Tag Manager -->
-  <title>BRUMA · Catálogo Disponible (@bruma_ccs)</title>
+  <title>BRUMA · Colección Exclusiva (@bruma_ccs)</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -63,8 +63,8 @@
   <!-- End Google Tag Manager (noscript) -->
 
   <!-- Top Announcement Bar -->
-  <div class="bg-burgundy text-butter text-[11px] sm:text-xs tracking-widest text-center py-2 px-4 font-medium uppercase border-b border-burgundy-light flex items-center justify-center gap-3 flex-wrap">
-    <span><i class="fa-solid fa-truck-fast mr-1.5"></i>Delivery Gratis en Caracas · Pago Móvil, Zelle, Binance &amp; Efectivo</span>
+  <div class="bg-burgundy text-butter text-[11px] sm:text-xs tracking-widest text-center py-2.5 px-4 font-medium uppercase border-b border-burgundy-light flex items-center justify-center gap-3 flex-wrap">
+    <span><i class="fa-solid fa-truck-fast mr-1.5"></i>Delivery Gratis en Caracas · 27 Referencias Oficiales · Pago Móvil, Zelle, Binance &amp; Efectivo</span>
     <span id="sync-status-badge" class="bg-butter/10 px-2.5 py-0.5 rounded-full text-[10px] font-semibold tracking-normal normal-case border border-butter/20">
       <i class="fa-solid fa-rotate fa-spin mr-1"></i>Conectando...
     </span>
@@ -75,23 +75,17 @@
 
   <!-- Main Sticky Header -->
   <header class="sticky top-0 z-40 bg-butter/95 backdrop-blur-md border-b border-butter-dark shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
       <div class="flex items-center gap-4">
         <a href="#" class="font-editorial text-3xl sm:text-4xl font-bold tracking-[0.25em] text-burgundy hover:opacity-80 transition-opacity">
           BRUMA
         </a>
         <span class="hidden md:inline-block text-[11px] uppercase tracking-[0.2em] text-burgundy/70 border-l border-burgundy/25 pl-4">
-          Caracas · Moda para Dama
+          Caracas · Tienda Online
         </span>
       </div>
 
-      <div class="flex items-center gap-2 sm:gap-3">
-        <!-- WhatsApp Direct Icon -->
-        <a href="https://wa.me/584241325811" target="_blank" onclick="trackEvent('whatsappClicks')" title="Atención Directa por WhatsApp" class="flex items-center gap-1.5 bg-butter-light border border-burgundy/25 text-burgundy hover:bg-burgundy hover:text-butter px-3 sm:px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider transition-all">
-          <i class="fa-brands fa-whatsapp text-sm"></i>
-          <span class="hidden md:inline">WhatsApp</span>
-        </a>
-
+      <div class="flex items-center gap-2.5 sm:gap-3">
         <!-- Shop the Look Button -->
         <button onclick="openLookModal()" class="hidden sm:flex items-center gap-2 bg-butter-light border border-burgundy/25 text-burgundy hover:bg-burgundy hover:text-butter px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer">
           <i class="fa-solid fa-wand-magic-sparkles"></i>
@@ -99,7 +93,7 @@
         </button>
 
         <!-- Cart Trigger Button -->
-        <button onclick="toggleCart()" class="relative flex items-center gap-2.5 bg-burgundy text-butter px-4 sm:px-5 py-2 sm:py-2.5 rounded-full font-medium shadow-md hover:bg-burgundy-light transition-all cursor-pointer">
+        <button onclick="toggleCart()" class="relative flex items-center gap-2.5 bg-burgundy text-butter px-4 sm:px-5 py-2.5 rounded-full font-medium shadow-md hover:bg-burgundy-light transition-all cursor-pointer">
           <i class="fa-solid fa-bag-shopping"></i>
           <span id="cart-total-price" class="text-sm font-semibold">$0.00</span>
           <span id="cart-badge" class="absolute -top-1.5 -right-1.5 bg-butter text-burgundy text-xs w-6 h-6 rounded-full flex items-center justify-center font-bold shadow border-2 border-burgundy">0</span>
@@ -108,36 +102,37 @@
     </div>
   </header>
 
-  <!-- Main Catalog Section (Directo al entrar, sin banner grande) -->
-  <main id="catalogo" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-6 flex-grow w-full">
-    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6 pb-4 border-b border-burgundy/15">
-      <div>
-        <h1 class="font-editorial text-3xl sm:text-4xl font-bold text-burgundy leading-tight">Catálogo Disponible</h1>
-        <p class="text-xs text-burgundy/75 mt-1">Toca cualquier foto para ampliar o elige tu talla y agrega a la bolsa.</p>
-      </div>
-
-      <!-- Search & Category Filters -->
-      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-        <div class="relative sm:w-64">
-          <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-burgundy/40 text-xs"></i>
-          <input type="text" id="search-input" oninput="renderCatalog()" placeholder="Código, modelo o color..." class="w-full bg-butter-light border border-burgundy/20 rounded-full pl-10 pr-4 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-burgundy/40 text-burgundy-dark placeholder-burgundy/40">
-        </div>
-        <div class="flex gap-1.5 overflow-x-auto hide-scrollbar pb-1 sm:pb-0">
-          <button onclick="setCategoryFilter('ALL')" data-cat="ALL" class="cat-btn bg-burgundy text-butter text-xs px-4 py-2 rounded-full font-semibold transition-all shadow-sm cursor-pointer whitespace-nowrap">Todos (27)</button>
-          <button onclick="setCategoryFilter('GMLS')" data-cat="GMLS" class="cat-btn bg-butter-light text-burgundy border border-burgundy/20 text-xs px-4 py-2 rounded-full font-semibold hover:bg-white transition-all cursor-pointer whitespace-nowrap">Nuevo GMLS</button>
-          <button onclick="setCategoryFilter('BAGUI')" data-cat="BAGUI" class="cat-btn bg-butter-light text-burgundy border border-burgundy/20 text-xs px-4 py-2 rounded-full font-semibold hover:bg-white transition-all cursor-pointer whitespace-nowrap">Baguis</button>
-          <button onclick="setCategoryFilter('SET')" data-cat="SET" class="cat-btn bg-butter-light text-burgundy border border-burgundy/20 text-xs px-4 py-2 rounded-full font-semibold hover:bg-white transition-all cursor-pointer whitespace-nowrap">Sets</button>
-          <button onclick="setCategoryFilter('PALAZO')" data-cat="PALAZO" class="cat-btn bg-butter-light text-burgundy border border-burgundy/20 text-xs px-4 py-2 rounded-full font-semibold hover:bg-white transition-all cursor-pointer whitespace-nowrap">Palazos</button>
+  <!-- Editorial Hero Banner -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-7 pb-4">
+    <div class="bg-burgundy text-butter rounded-3xl p-7 sm:p-12 relative overflow-hidden shadow-xl border border-burgundy-light">
+      <div class="absolute -right-16 -bottom-16 w-80 h-80 rounded-full bg-burgundy-light opacity-35 blur-3xl pointer-events-none"></div>
+      <div class="max-w-2xl relative z-10">
+        <span class="inline-block text-[11px] uppercase tracking-[0.28em] bg-butter/15 text-butter px-3.5 py-1.5 rounded-full mb-4 font-semibold border border-butter/25">
+          Nueva Colección GMLS + Stop Shop · Tienda 100% Online
+        </span>
+        <h1 class="font-editorial text-4xl sm:text-6xl font-semibold tracking-wide mb-4 leading-[1.08]">
+          Esencia Urbana &amp; <span class="italic font-normal text-butter-dark">Siluetas con Carácter</span>
+        </h1>
+        <p class="text-butter/90 text-sm sm:text-base font-light mb-7 leading-relaxed max-w-xl">
+          Piezas seleccionadas de <strong class="font-semibold">@bruma_ccs</strong>. Cortes bagui, carpenter estampados, sets estructurados y palazos con acabado superior. <strong class="font-semibold underline decoration-butter/50 underline-offset-4">Delivery gratis en toda Caracas.</strong>
+        </p>
+        <div class="flex flex-wrap gap-3 text-xs font-semibold uppercase tracking-wider">
+          <a href="#catalogo" class="bg-butter text-burgundy px-6 py-3.5 rounded-full hover:bg-butter-light transition-all shadow-md flex items-center gap-2">
+            <i class="fa-solid fa-table-cells-large"></i> Explorar Colección (27)
+          </a>
+          <button onclick="openLookModal()" class="sm:hidden border border-butter/40 text-butter px-5 py-3.5 rounded-full hover:bg-butter/10 transition-all flex items-center gap-2">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> Shop The Look
+          </button>
+          <a href="https://wa.me/584241325811" target="_blank" onclick="trackEvent('whatsappClicks')" class="border border-butter/40 text-butter px-6 py-3.5 rounded-full hover:bg-butter/10 transition-all flex items-center gap-2">
+            <i class="fa-brands fa-whatsapp text-base"></i> Atención Directa
+          </a>
         </div>
       </div>
     </div>
+  </section>
 
-    <!-- Product Grid -->
-    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
-  </main>
-
-  <!-- Top 3 Best Sellers Section (debajo del catálogo para que los productos salgan primero) -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 w-full">
+  <!-- Top 3 Best Sellers Section -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
     <div class="bg-butter-light rounded-3xl p-5 sm:p-6 shadow-sm border border-burgundy/15">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
         <div>
@@ -154,20 +149,49 @@
     </div>
   </section>
 
+  <!-- Main Catalog Section -->
+  <main id="catalogo" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-grow w-full">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-7 pb-5 border-b border-burgundy/15">
+      <div>
+        <span class="text-[11px] uppercase tracking-[0.25em] text-burgundy/60 font-semibold">Inventario Verificado</span>
+        <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-burgundy mt-0.5">Catálogo Disponible</h2>
+        <p class="text-xs text-burgundy/75 mt-1">Toca cualquier foto para ampliar en alta resolución o desliza el carrusel de cada modelo.</p>
+      </div>
+
+      <!-- Search & Category Filters -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+        <div class="relative sm:w-72">
+          <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-burgundy/40 text-xs"></i>
+          <input type="text" id="search-input" oninput="renderCatalog()" placeholder="Código, modelo, marca o color..." class="w-full bg-butter-light border border-burgundy/20 rounded-full pl-10 pr-4 py-2.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-burgundy/40 text-burgundy-dark placeholder-burgundy/40">
+        </div>
+        <div class="flex gap-1.5 overflow-x-auto hide-scrollbar pb-1 sm:pb-0">
+          <button onclick="setCategoryFilter('ALL')" data-cat="ALL" class="cat-btn bg-burgundy text-butter text-xs px-4 py-2.5 rounded-full font-semibold transition-all shadow-sm cursor-pointer whitespace-nowrap">Todos (27)</button>
+          <button onclick="setCategoryFilter('GMLS')" data-cat="GMLS" class="cat-btn bg-butter-light text-burgundy border border-burgundy/20 text-xs px-4 py-2.5 rounded-full font-semibold hover:bg-white transition-all cursor-pointer whitespace-nowrap">Nuevo GMLS</button>
+          <button onclick="setCategoryFilter('BAGUI')" data-cat="BAGUI" class="cat-btn bg-butter-light text-burgundy border border-burgundy/20 text-xs px-4 py-2.5 rounded-full font-semibold hover:bg-white transition-all cursor-pointer whitespace-nowrap">Baguis</button>
+          <button onclick="setCategoryFilter('SET')" data-cat="SET" class="cat-btn bg-butter-light text-burgundy border border-burgundy/20 text-xs px-4 py-2.5 rounded-full font-semibold hover:bg-white transition-all cursor-pointer whitespace-nowrap">Sets</button>
+          <button onclick="setCategoryFilter('PALAZO')" data-cat="PALAZO" class="cat-btn bg-butter-light text-burgundy border border-burgundy/20 text-xs px-4 py-2.5 rounded-full font-semibold hover:bg-white transition-all cursor-pointer whitespace-nowrap">Palazos</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+  </main>
+
   <!-- Footer -->
-  <footer class="bg-burgundy text-butter mt-12 border-t border-burgundy-light">
+  <footer class="bg-burgundy text-butter mt-16 border-t border-burgundy-light">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8 border-b border-burgundy-light pb-10">
         <div>
           <h3 class="font-editorial text-3xl font-bold tracking-[0.25em] mb-3">BRUMA</h3>
           <p class="text-xs text-butter/80 leading-relaxed max-w-xs">
-            Boutique digital en Caracas, Venezuela. Diseños exclusivos con fotografía real de estudio, stock actualizado y entrega gratuita en toda la ciudad.
+            Tienda 100% online en Caracas, Venezuela. Diseños exclusivos con fotografía real de estudio, stock actualizado y delivery gratis en toda la ciudad.
           </p>
         </div>
         <div>
           <h4 class="text-xs font-bold uppercase tracking-[0.2em] mb-3 text-butter-dark">Contacto &amp; Redes</h4>
           <ul class="text-xs text-butter/85 space-y-2.5">
-            <li><i class="fa-solid fa-location-dot mr-2 text-butter-dark"></i> Caracas, Venezuela (Delivery Gratis)</li>
+            <li><i class="fa-solid fa-location-dot mr-2 text-butter-dark"></i> Caracas, Venezuela (Tienda Online · Delivery Gratis)</li>
             <li><i class="fa-brands fa-instagram mr-2 text-butter-dark"></i> <a href="https://instagram.com/bruma_ccs" target="_blank" onclick="trackEvent('instagramClicks')" class="underline underline-offset-4 hover:text-butter">@bruma_ccs</a></li>
             <li><i class="fa-brands fa-whatsapp mr-2 text-butter-dark"></i> <a href="https://wa.me/584241325811" target="_blank" onclick="trackEvent('whatsappClicks')" class="underline underline-offset-4 hover:text-butter">+58 424-1325811</a></li>
           </ul>
@@ -252,11 +276,11 @@
         <div class="flex-1 overflow-y-auto p-6 space-y-5">
           <div id="cart-items-list" class="space-y-3"></div>
 
-          <!-- VIP Coupon Box (-$10 USD Fixed) -->
+          <!-- VIP Coupon Box (-$10 USD Fixed per Invoice) -->
           <div id="cart-checkout-fields" class="hidden space-y-4 pt-4 border-t border-burgundy/15">
             <div class="bg-butter-light p-4 rounded-2xl border border-burgundy/15">
               <label class="block text-[11px] font-bold uppercase tracking-wider text-burgundy mb-2">
-                <i class="fa-solid fa-ticket mr-1"></i> Cupón de Descuento (-$10 USD)
+                <i class="fa-solid fa-ticket mr-1"></i> Cupón de Descuento (-$10 USD fijos)
               </label>
               <div class="flex gap-2">
                 <input type="text" id="coupon-input" placeholder="Ej: BRUMA10" class="flex-1 bg-white border border-burgundy/20 rounded-xl px-3.5 py-2 text-xs uppercase font-semibold text-burgundy focus:outline-none focus:ring-2 focus:ring-burgundy/40">
@@ -273,7 +297,7 @@
               <input type="text" id="cust-name" placeholder="Nombre y Apellido *" class="w-full bg-white border border-burgundy/20 rounded-xl px-3.5 py-2.5 text-xs text-burgundy-dark focus:outline-none focus:ring-2 focus:ring-burgundy/40">
               <input type="tel" id="cust-phone" placeholder="Teléfono WhatsApp (Ej: 0414-0000000) *" class="w-full bg-white border border-burgundy/20 rounded-xl px-3.5 py-2.5 text-xs text-burgundy-dark focus:outline-none focus:ring-2 focus:ring-burgundy/40">
               <input type="text" id="cust-address" placeholder="Zona / Dirección exacta en Caracas *" class="w-full bg-white border border-burgundy/20 rounded-xl px-3.5 py-2.5 text-xs text-burgundy-dark focus:outline-none focus:ring-2 focus:ring-burgundy/40">
-              
+
               <div>
                 <label class="block text-[11px] font-bold uppercase tracking-wider text-burgundy mb-1.5">Método de Pago *</label>
                 <select id="cust-payment" onchange="updatePaymentHint()" class="w-full bg-white border border-burgundy/20 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-burgundy focus:outline-none focus:ring-2 focus:ring-burgundy/40">
@@ -318,7 +342,7 @@
     </div>
   </div>
 
-  <!-- Password-Protected Admin Dashboard Modal (Cash Flow strictly inside Admin) -->
+  <!-- Password-Protected Admin Dashboard Modal -->
   <div id="admin-modal" class="fixed inset-0 z-50 hidden overflow-y-auto">
     <div class="fixed inset-0 bg-burgundy-dark/80 backdrop-blur-sm" onclick="closeAdminModal()"></div>
     <div class="relative min-h-screen flex items-center justify-center p-3 sm:p-6">
@@ -334,14 +358,14 @@
           </button>
         </div>
 
-        <!-- Login Screen (No public report bypass) -->
+        <!-- Login Screen -->
         <div id="admin-login-view" class="p-8 sm:p-12 max-w-md mx-auto text-center space-y-5">
           <div class="w-14 h-14 rounded-full bg-burgundy text-butter flex items-center justify-center mx-auto text-xl shadow-md">
             <i class="fa-solid fa-shield-halved"></i>
           </div>
           <div>
             <h3 class="font-editorial text-3xl font-bold text-burgundy">Acceso Restringido</h3>
-            <p class="text-xs text-burgundy/75 mt-1">Ingresa la clave administrativa de BRUMA para acceder a inventario, flujo de caja, reportes PDF, abonos pendientes y cupones.</p>
+            <p class="text-xs text-burgundy/75 mt-1">Ingresa la clave administrativa de BRUMA para acceder a inventario, flujo de caja, reportes PDF, estados de pago y cupones.</p>
           </div>
           <input type="password" id="admin-password-input" onkeydown="if(event.key==='Enter') verifyAdminPassword()" placeholder="Contraseña administrativa" class="w-full bg-white border border-burgundy/25 rounded-full px-5 py-3 text-sm text-center text-burgundy focus:outline-none focus:ring-2 focus:ring-burgundy">
           <p id="admin-login-error" class="text-xs text-burgundy font-semibold hidden">Contraseña incorrecta. Intenta nuevamente.</p>
@@ -390,7 +414,7 @@
             <div class="bg-butter-light p-4 rounded-2xl border border-burgundy/15 flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
                 <h4 class="text-sm font-bold text-burgundy">Sincronización en Tiempo Real (27 Referencias · Teléfono &amp; PC)</h4>
-                <p class="text-xs text-burgundy/75 mt-0.5">Incluye las 14 referencias de Stop Shop y las 13 nuevas de GMLS. Cada cambio se guarda en la nube.</p>
+                <p class="text-xs text-burgundy/75 mt-0.5">Incluye las 14 referencias de Stop Shop y las 13 de GMLS. Cada cambio se guarda en la nube.</p>
               </div>
               <div class="flex flex-wrap items-center gap-2">
                 <button onclick="downloadExcelTemplate()" class="bg-butter border border-burgundy/30 text-burgundy hover:bg-burgundy hover:text-butter px-3.5 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer">
@@ -432,7 +456,7 @@
           <div id="admin-tab-coupons" class="hidden space-y-5">
             <div class="bg-butter-light p-5 rounded-2xl border border-burgundy/15">
               <h4 class="text-sm font-bold text-burgundy mb-1">Crear Nuevo Cupón de Descuento Fijo (-$10 USD)</h4>
-              <p class="text-xs text-burgundy/75 mb-3">Todos los cupones descuentan exactamente <strong>$10.00 USD</strong> fijos a la factura donde se apliquen (un solo uso).</p>
+              <p class="text-xs text-burgundy/75 mb-3">Todos los cupones descuentan exactamente <strong class="text-burgundy">$10.00 USD</strong> fijos a la factura donde se apliquen (un solo uso).</p>
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <input type="text" id="new-coupon-code" placeholder="Código (Ej: BRUMA10VIP)" class="bg-white border border-burgundy/20 rounded-xl px-3.5 py-2.5 text-xs uppercase font-bold text-burgundy">
                 <input type="text" value="Descuento Fijo: -$10.00 USD" disabled class="bg-butter border border-burgundy/15 rounded-xl px-3.5 py-2.5 text-xs font-bold text-burgundy/80 text-center">
@@ -467,42 +491,25 @@
             </div>
           </div>
 
-          <!-- TAB 4: CASH FLOW REPORT & INVOICES (WITH PARTIAL PAYMENTS + INVOICE COUPON) -->
+          <!-- TAB 4: CASH FLOW REPORT & INVOICES -->
           <div id="admin-tab-reports" class="hidden space-y-5">
-            <!-- Cash Flow Executive KPI Cards (4 Clickable Buttons: Vendido, Cobrado Neto, Pendiente, Gastos) -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5" id="cashflow-kpi-strip">
-              <button type="button" onclick="openKpiBreakdownModal('SOLD')" class="text-left bg-butter-light hover:bg-white p-4 rounded-2xl border-2 border-burgundy/20 hover:border-burgundy transition-all shadow-sm hover:shadow-md cursor-pointer group">
-                <div class="flex items-center justify-between gap-1">
-                  <span class="text-[10px] uppercase tracking-wider text-burgundy/70 font-bold">Total Vendido</span>
-                  <span class="text-[10px] font-bold text-burgundy/60 group-hover:text-burgundy"><i class="fa-solid fa-list-ul mr-0.5"></i>Ver</span>
-                </div>
+            <!-- Cash Flow Executive KPI Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4" id="cashflow-kpi-strip">
+              <div class="bg-butter-light p-4 rounded-2xl border border-burgundy/20">
+                <span class="text-[10px] uppercase tracking-wider text-burgundy/70 font-bold block">Total Vendido (Período)</span>
                 <p id="cf-total-sold" class="font-editorial text-3xl font-bold text-burgundy mt-1">$0.00</p>
                 <span id="cf-total-count" class="text-[11px] text-burgundy/70">0 facturas</span>
-              </button>
-              <button type="button" onclick="openKpiBreakdownModal('PAID')" class="text-left bg-emerald-50 hover:bg-emerald-100/70 p-4 rounded-2xl border-2 border-emerald-300 hover:border-emerald-500 transition-all shadow-sm hover:shadow-md cursor-pointer group">
-                <div class="flex items-center justify-between gap-1">
-                  <span class="text-[10px] uppercase tracking-wider text-emerald-800 font-bold"><i class="fa-solid fa-circle-check mr-1"></i>Cobrado (Neto)</span>
-                  <span class="text-[10px] font-bold text-emerald-700/75 group-hover:text-emerald-900"><i class="fa-solid fa-list-ul mr-0.5"></i>Ver</span>
-                </div>
+              </div>
+              <div class="bg-emerald-50 p-4 rounded-2xl border border-emerald-300">
+                <span class="text-[10px] uppercase tracking-wider text-emerald-800 font-bold block"><i class="fa-solid fa-circle-check mr-1"></i>Pagado Completo (En Caja)</span>
                 <p id="cf-total-paid" class="font-editorial text-3xl font-bold text-emerald-800 mt-1">$0.00</p>
-                <span id="cf-paid-count" class="text-[11px] text-emerald-700 block leading-tight">Bruto: $0 − Gastos: $0</span>
-              </button>
-              <button type="button" onclick="openKpiBreakdownModal('PENDING')" class="text-left bg-amber-50 hover:bg-amber-100/80 p-4 rounded-2xl border-2 border-amber-300 hover:border-amber-500 transition-all shadow-sm hover:shadow-md cursor-pointer group">
-                <div class="flex items-center justify-between gap-1">
-                  <span class="text-[10px] uppercase tracking-wider text-amber-900 font-bold"><i class="fa-solid fa-clock mr-1"></i>Por Cobrar</span>
-                  <span class="text-[10px] font-bold text-amber-800/80 group-hover:text-amber-950"><i class="fa-solid fa-user-clock mr-0.5"></i>Quién debe</span>
-                </div>
+                <span id="cf-paid-count" class="text-[11px] text-emerald-700">0 facturas pagadas</span>
+              </div>
+              <div class="bg-amber-50 p-4 rounded-2xl border border-amber-300">
+                <span class="text-[10px] uppercase tracking-wider text-amber-900 font-bold block"><i class="fa-solid fa-clock mr-1"></i>Falta por Pagar (Pendiente)</span>
                 <p id="cf-total-pending" class="font-editorial text-3xl font-bold text-amber-900 mt-1">$0.00</p>
-                <span id="cf-pending-count" class="text-[11px] text-amber-800">0 con saldo pendiente</span>
-              </button>
-              <button type="button" onclick="openKpiBreakdownModal('EXPENSES')" class="text-left bg-rose-50 hover:bg-rose-100/80 p-4 rounded-2xl border-2 border-rose-300 hover:border-rose-500 transition-all shadow-sm hover:shadow-md cursor-pointer group">
-                <div class="flex items-center justify-between gap-1">
-                  <span class="text-[10px] uppercase tracking-wider text-rose-900 font-bold"><i class="fa-solid fa-receipt mr-1"></i>Gastos Admin.</span>
-                  <span class="text-[10px] font-bold text-rose-800/80 group-hover:text-rose-950"><i class="fa-solid fa-plus mr-0.5"></i>Ver / Agregar</span>
-                </div>
-                <p id="cf-total-expenses" class="font-editorial text-3xl font-bold text-rose-900 mt-1">-$0.00</p>
-                <span id="cf-expenses-count" class="text-[11px] text-rose-800">0 gastos registrados</span>
-              </button>
+                <span id="cf-pending-count" class="text-[11px] text-amber-800">0 facturas pendientes</span>
+              </div>
             </div>
 
             <!-- Payment Method Breakdown Strip -->
@@ -522,7 +529,7 @@
                   <select id="report-status-filter" onchange="renderOrdersTable()" class="bg-white border border-burgundy/25 rounded-full px-3 py-1.5 text-xs font-bold text-burgundy cursor-pointer">
                     <option value="ALL">Estado: Todos</option>
                     <option value="Pagado Completo">Solo Pagado Completo</option>
-                    <option value="Pendiente">Solo Con Saldo Pendiente</option>
+                    <option value="Pendiente">Solo Falta por Pagar</option>
                   </select>
                   <span id="active-period-label" class="hidden sm:inline-block text-xs font-bold text-burgundy bg-butter px-3 py-1 rounded-full border border-burgundy/15">
                     Ventas del Mes
@@ -549,14 +556,8 @@
                   <button onclick="openManualOrderModal()" class="bg-butter border border-burgundy/30 text-burgundy hover:bg-burgundy hover:text-butter px-4 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center gap-1.5">
                     <i class="fa-solid fa-plus"></i> Venta Manual
                   </button>
-                  <button onclick="openExpenseModal()" class="bg-rose-100 border border-rose-300 text-rose-900 hover:bg-rose-700 hover:text-white px-4 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all cursor-pointer flex items-center gap-1.5">
-                    <i class="fa-solid fa-minus"></i> Registrar Gasto
-                  </button>
                   <button onclick="openCashFlowPrintReport()" class="bg-burgundy text-butter px-4 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider hover:bg-burgundy-light transition-all shadow cursor-pointer flex items-center gap-2">
                     <i class="fa-solid fa-image"></i> PDF Flujo de Caja (con Fotos)
-                  </button>
-                  <button onclick="exportExecutiveTotalsPDF()" class="bg-butter border border-burgundy/30 text-burgundy px-4 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider hover:bg-burgundy hover:text-butter transition-all cursor-pointer flex items-center gap-1.5">
-                    <i class="fa-solid fa-chart-simple"></i> PDF Solo Totales
                   </button>
                   <button onclick="exportSalesPDF()" class="bg-white border border-burgundy/30 text-burgundy px-4 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider hover:bg-butter transition-all cursor-pointer flex items-center gap-1.5">
                     <i class="fa-solid fa-file-arrow-down"></i> PDF Rápido
@@ -567,9 +568,9 @@
 
             <!-- Cash Flow Detailed Table -->
             <div class="space-y-2">
-              <div class="flex items-center justify-between px-1 flex-wrap gap-2">
+              <div class="flex items-center justify-between px-1">
                 <h4 class="text-xs font-bold uppercase tracking-wider text-burgundy">
-                  <i class="fa-solid fa-receipt mr-1.5"></i> Facturas · Edita forma de pago, abono pendiente o aplica cupón (-$10) por producto (con clave)
+                  <i class="fa-solid fa-receipt mr-1.5"></i> Detalle de Flujo de Caja y Facturación (Editable en vivo)
                 </h4>
               </div>
               <div class="overflow-x-auto bg-white rounded-2xl border border-burgundy/15">
@@ -578,11 +579,10 @@
                     <tr class="bg-burgundy text-butter uppercase text-[10px]">
                       <th class="p-3">Fecha / ID</th>
                       <th class="p-3">Clienta</th>
-                      <th class="p-3">Modelo Vendido (Foto, Talla, Color)</th>
+                      <th class="p-3">Modelo Vendido (Foto, Talla y Color)</th>
                       <th class="p-3">Forma de Pago</th>
-                      <th class="p-3">Estado y Abono ($)</th>
-                      <th class="p-3">Cupón (-$10)</th>
-                      <th class="p-3 text-right">Total / Saldo</th>
+                      <th class="p-3">Estado de Pago</th>
+                      <th class="p-3 text-right">Total ($)</th>
                       <th class="p-3 text-center">Acción</th>
                     </tr>
                   </thead>
@@ -680,20 +680,15 @@
           <div class="grid grid-cols-2 gap-2">
             <div>
               <label class="block font-bold text-burgundy mb-1">Estado de Pago</label>
-              <select id="manual-status" onchange="toggleManualPaidInput()" class="w-full bg-white border border-burgundy/20 rounded-xl px-3 py-2 text-burgundy font-semibold">
+              <select id="manual-status" class="w-full bg-white border border-burgundy/20 rounded-xl px-3 py-2 text-burgundy font-semibold">
                 <option value="Pagado Completo">Pagado Completo</option>
-                <option value="Pendiente">Pendiente (Abono parcial)</option>
+                <option value="Pendiente">Pendiente (Falta por pagar)</option>
               </select>
             </div>
             <div>
               <label class="block font-bold text-burgundy mb-1">Cupón (-$10 USD)</label>
               <input type="text" id="manual-coupon" placeholder="Opcional (resta $10)" class="w-full bg-white border border-burgundy/20 rounded-xl px-3 py-2 text-burgundy uppercase font-semibold">
             </div>
-          </div>
-          <div id="manual-paid-box" class="hidden bg-amber-50 p-3 rounded-xl border border-amber-300">
-            <label class="block font-bold text-amber-900 mb-1">¿Cuánto abonó hasta ahora? ($ USD)</label>
-            <input type="number" id="manual-paid-amount" min="0" step="0.5" value="0" placeholder="Ej: 20" class="w-full bg-white border border-amber-300 rounded-lg px-3 py-1.5 text-amber-950 font-bold">
-            <p class="text-[10px] text-amber-800 mt-1">Ej: Si cuesta $100 y abonó $20, quedará pendiente por pagar $80.</p>
           </div>
           <label class="flex items-center gap-2 text-burgundy/85 pt-1 cursor-pointer">
             <input type="checkbox" id="manual-deduct-stock" checked class="accent-burgundy">
@@ -707,136 +702,6 @@
     </div>
   </div>
 
-  <!-- Manual Administrative Expense Registration Modal -->
-  <div id="expense-modal" class="fixed inset-0 z-50 hidden overflow-y-auto">
-    <div class="fixed inset-0 bg-burgundy-dark/80 backdrop-blur-sm" onclick="closeExpenseModal()"></div>
-    <div class="relative min-h-screen flex items-center justify-center p-4">
-      <div class="relative bg-butter border border-burgundy/25 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 animate-fade-in">
-        <div class="flex items-center justify-between border-b border-burgundy/15 pb-3">
-          <div>
-            <span class="text-[10px] uppercase tracking-[0.2em] text-rose-800 font-bold block">Salida de Caja</span>
-            <h4 class="font-editorial text-2xl font-bold text-burgundy">Registrar Gasto Administrativo</h4>
-          </div>
-          <button onclick="closeExpenseModal()" class="w-8 h-8 rounded-full bg-burgundy/10 text-burgundy hover:bg-burgundy hover:text-butter flex items-center justify-center cursor-pointer transition-colors">
-            <i class="fa-solid fa-xmark"></i>
-          </button>
-        </div>
-
-        <div class="space-y-3 text-xs">
-          <div>
-            <label class="block font-bold text-burgundy mb-1">Fecha del Gasto *</label>
-            <input type="date" id="exp-date" class="w-full bg-white border border-burgundy/20 rounded-xl px-3.5 py-2 text-burgundy font-semibold">
-          </div>
-          <div>
-            <label class="block font-bold text-burgundy mb-1">Descripción del Gasto *</label>
-            <input type="text" id="exp-desc" placeholder="Ej: Bolsas BRUMA, Publicidad, Delivery..." class="w-full bg-white border border-burgundy/20 rounded-xl px-3.5 py-2.5 text-burgundy">
-          </div>
-          <div class="grid grid-cols-2 gap-2.5">
-            <div>
-              <label class="block font-bold text-burgundy mb-1">Forma de Pago *</label>
-              <select id="exp-payment" class="w-full bg-white border border-burgundy/20 rounded-xl px-3 py-2 text-burgundy font-semibold">
-                <option value="Efectivo ($)">Efectivo ($)</option>
-                <option value="Euro (€)">Euro (€)</option>
-                <option value="Zelle">Zelle</option>
-                <option value="Binance Pay (USDT)">Binance Pay (USDT)</option>
-                <option value="BCV / Pago Móvil">BCV / Pago Móvil</option>
-              </select>
-            </div>
-            <div>
-              <label class="block font-bold text-burgundy mb-1">Monto ($ USD) *</label>
-              <input type="number" id="exp-amount" min="0.01" step="0.5" placeholder="Ej: 40" class="w-full bg-white border border-rose-300 rounded-xl px-3.5 py-2 text-rose-900 font-bold">
-            </div>
-          </div>
-          <p class="text-[11px] text-burgundy/75 bg-butter-light p-2.5 rounded-xl border border-burgundy/10">
-            Este monto se restará automáticamente del <strong>Total Cobrado (Neto en Caja)</strong> y se enviará a la pestaña <code>gastos</code> de tu Google Sheet.
-          </p>
-        </div>
-
-        <button onclick="saveManualExpense()" class="w-full bg-rose-700 hover:bg-rose-800 text-white py-3 rounded-full text-xs font-bold uppercase tracking-wider transition-all shadow cursor-pointer">
-          Guardar Gasto (-$)
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- KPI Breakdown Modal (Total Vendido / Total Cobrado / Pendiente por Cobrar) -->
-  <div id="kpi-breakdown-modal" class="fixed inset-0 z-50 hidden overflow-y-auto">
-    <div class="fixed inset-0 bg-burgundy-dark/80 backdrop-blur-sm" onclick="closeKpiBreakdownModal()"></div>
-    <div class="relative min-h-screen flex items-center justify-center p-4">
-      <div class="relative bg-butter border border-burgundy/25 rounded-3xl max-w-2xl w-full p-6 shadow-2xl space-y-4 animate-fade-in">
-        <div class="flex items-center justify-between border-b border-burgundy/15 pb-3">
-          <div>
-            <span id="kpi-modal-subtitle" class="text-[10px] uppercase tracking-[0.2em] text-burgundy/65 font-bold block">Desglose del Período</span>
-            <h4 id="kpi-modal-title" class="font-editorial text-2xl sm:text-3xl font-bold text-burgundy">Detalle</h4>
-          </div>
-          <button onclick="closeKpiBreakdownModal()" class="w-8 h-8 rounded-full bg-burgundy/10 text-burgundy hover:bg-burgundy hover:text-butter flex items-center justify-center cursor-pointer transition-colors">
-            <i class="fa-solid fa-xmark"></i>
-          </button>
-        </div>
-
-        <div id="kpi-modal-summary-banner" class="p-3.5 rounded-2xl border flex items-center justify-between text-xs font-bold">
-          <!-- Populated via JS -->
-        </div>
-
-        <div id="kpi-modal-list" class="max-h-[55vh] overflow-y-auto space-y-2.5 pr-1">
-          <!-- Populated via JS -->
-        </div>
-
-        <div class="flex justify-end gap-2 pt-2 border-t border-burgundy/15">
-          <button onclick="exportExecutiveTotalsPDF()" class="bg-butter-light border border-burgundy/25 text-burgundy hover:bg-white px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider cursor-pointer">
-            <i class="fa-solid fa-file-pdf mr-1"></i> Descargar PDF Solo Totales
-          </button>
-          <button onclick="closeKpiBreakdownModal()" class="bg-burgundy text-butter hover:bg-burgundy-light px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider cursor-pointer">
-            Cerrar
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Coupon Authorization Modal (Password-Protected Per-Product Coupon) -->
-  <div id="coupon-auth-modal" class="fixed inset-0 z-50 hidden overflow-y-auto">
-    <div class="fixed inset-0 bg-burgundy-dark/80 backdrop-blur-sm" onclick="closeCouponAuthModal()"></div>
-    <div class="relative min-h-screen flex items-center justify-center p-4">
-      <div class="relative bg-butter border border-burgundy/25 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 animate-fade-in">
-        <div class="flex items-center justify-between border-b border-burgundy/15 pb-3">
-          <div>
-            <span class="text-[10px] uppercase tracking-[0.2em] text-burgundy/65 font-bold block">Autorización Requerida</span>
-            <h4 class="font-editorial text-2xl font-bold text-burgundy">Aplicar Cupón por Producto</h4>
-          </div>
-          <button onclick="closeCouponAuthModal()" class="w-8 h-8 rounded-full bg-burgundy/10 text-burgundy hover:bg-burgundy hover:text-butter flex items-center justify-center cursor-pointer transition-colors">
-            <i class="fa-solid fa-xmark"></i>
-          </button>
-        </div>
-
-        <div id="coupon-auth-product-info" class="bg-butter-light p-3.5 rounded-2xl border border-burgundy/15 text-xs space-y-1">
-          <!-- Populated via JS -->
-        </div>
-
-        <div class="space-y-3 text-xs">
-          <div>
-            <label class="block font-bold text-burgundy mb-1">Código del Cupón (-$10.00 USD a este producto)</label>
-            <input type="text" id="coupon-auth-code" value="BRUMA10" placeholder="Ej: BRUMA10" class="w-full bg-white border border-burgundy/20 rounded-xl px-3.5 py-2.5 text-burgundy uppercase font-bold focus:outline-none focus:ring-2 focus:ring-burgundy/40">
-          </div>
-          <div>
-            <label class="block font-bold text-burgundy mb-1"><i class="fa-solid fa-key mr-1"></i>Confirma tu Clave Administrativa *</label>
-            <input type="password" id="coupon-auth-password" onkeydown="if(event.key==='Enter') confirmApplyItemCoupon()" placeholder="Ingresa la clave para autorizar" class="w-full bg-white border border-burgundy/25 rounded-xl px-3.5 py-2.5 text-burgundy text-center font-semibold focus:outline-none focus:ring-2 focus:ring-burgundy">
-            <p id="coupon-auth-error" class="text-[11px] text-burgundy font-bold mt-1.5 hidden">Clave incorrecta. No se aplicó el cupón.</p>
-          </div>
-        </div>
-
-        <div class="flex gap-2 pt-1">
-          <button onclick="closeCouponAuthModal()" class="flex-1 bg-butter-light border border-burgundy/25 text-burgundy py-2.5 rounded-full text-xs font-bold uppercase tracking-wider hover:bg-white transition-all cursor-pointer">
-            Cancelar
-          </button>
-          <button onclick="confirmApplyItemCoupon()" class="flex-1 bg-burgundy text-butter py-2.5 rounded-full text-xs font-bold uppercase tracking-wider hover:bg-burgundy-light transition-all shadow cursor-pointer">
-            Autorizar (-$10)
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-burgundy text-butter px-5 py-3 rounded-2xl shadow-2xl border border-butter/25 text-xs font-semibold flex items-center gap-2.5 animate-fade-in">
     <i class="fa-solid fa-circle-check text-butter-dark"></i>
@@ -845,7 +710,7 @@
 
   <script>
     // =========================================================================
-    // 0. GOOGLE APPS SCRIPT CLOUD API & PARTIAL PAYMENT HELPERS
+    // 0. GOOGLE APPS SCRIPT CLOUD API (REAL-TIME SYNC ACROSS PHONE & PC)
     // =========================================================================
     const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby0VPgHK1F4Wuwc1D8_SKpSpKfFDX7sRohKPp26BSuJ0uXaIlk6w4Iwg-1b1x7kpZN_rA/exec';
     const FIXED_COUPON_DISCOUNT = 10; // Cupón único fijo: -$10 USD por factura
@@ -862,77 +727,15 @@
       const upper = val.toUpperCase();
       if (upper.includes('ZELLE')) return 'Zelle';
       if (upper.includes('BINANCE') || upper.includes('USDT')) return 'Binance Pay (USDT)';
-      if (upper.includes('EURO')) return 'Euro (€)';
       if (upper.includes('EFECTIVO') || upper.includes('CASH')) return 'Efectivo ($)';
-      if (upper.includes('BCV') || upper.includes('PAGO') || upper.includes('MOVIL') || upper.includes('MÓVIL')) return 'BCV / Pago Móvil';
+      if (upper.includes('PAGO') || upper.includes('MOVIL') || upper.includes('MÓVIL')) return 'Pago Móvil';
       return val || 'Pago Móvil';
-    }
-
-    // Normaliza fechas DD-MM-YYYY o ISO a YYYY-MM-DD para filtros exactos
-    function normalizeDateISO(raw) {
-      const s = String(raw || '').trim();
-      if (!s) return getCaracasDateString(0);
-      const isoMatch = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
-      if (isoMatch) return `${isoMatch[1]}-${isoMatch[2]}-${isoMatch[3]}`;
-      const dmyMatch = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
-      if (dmyMatch) {
-        return `${dmyMatch[3]}-${dmyMatch[2].padStart(2, '0')}-${dmyMatch[1].padStart(2, '0')}`;
-      }
-      const d = new Date(s);
-      if (!isNaN(d.getTime())) {
-        return d.toISOString().slice(0, 10);
-      }
-      return s.slice(0, 10);
     }
 
     function normalizePaymentStatus(raw) {
       const u = String(raw || '').trim().toUpperCase();
-      if (u.includes('PENDIENTE') || u.includes('FALTA') || u.includes('DEBE') || u.includes('ABONO')) return 'Pendiente';
+      if (u.includes('PENDIENTE') || u.includes('FALTA') || u.includes('DEBE')) return 'Pendiente';
       return 'Pagado Completo';
-    }
-
-    // Calcula cuánto ha pagado realmente la clienta (soporta abonos parciales)
-    function getOrderPaidAmount(order) {
-      const total = Math.max(0, Number(order.total || 0));
-      const status = normalizePaymentStatus(order.status || order.paymentStatus);
-      if (status === 'Pagado Completo') return total;
-      if (order.paidAmount !== undefined && order.paidAmount !== null && order.paidAmount !== '') {
-        const parsed = parseFloat(order.paidAmount);
-        if (!isNaN(parsed)) return Math.min(total, Math.max(0, parsed));
-      }
-      return 0;
-    }
-
-    // Calcula cuánto falta por pagar (Ej: $100 total - $20 abonado = $80 pendiente)
-    function getOrderPendingAmount(order) {
-      const total = Math.max(0, Number(order.total || 0));
-      return Math.max(0, Number((total - getOrderPaidAmount(order)).toFixed(2)));
-    }
-
-    function normalizeOrderRecord(o) {
-      const subtotal = Number(o.subtotal !== undefined ? o.subtotal : o.total) || 0;
-      const discount = Number(o.discount || 0);
-      const total = Math.max(0, Number(o.total !== undefined ? o.total : (subtotal - discount)));
-      const status = normalizePaymentStatus(o.status || o.paymentStatus);
-      let paidAmount;
-      if (status === 'Pagado Completo') {
-        paidAmount = total;
-      } else if (o.paidAmount !== undefined && o.paidAmount !== null && o.paidAmount !== '') {
-        paidAmount = Math.min(total, Math.max(0, parseFloat(o.paidAmount) || 0));
-      } else {
-        paidAmount = 0;
-      }
-      return {
-        ...o,
-        payment: normalizePaymentMethod(o.payment),
-        status,
-        subtotal,
-        discount,
-        total,
-        paidAmount,
-        coupon: o.coupon || 'Ninguno',
-        date: String(o.date || '').slice(0, 10)
-      };
     }
 
     function getCaracasDateString(offsetDays = 0) {
@@ -989,8 +792,7 @@
           action: 'sync_all',
           orders,
           inventory,
-          coupons,
-          expenses
+          coupons
         }).catch(async () => {
           for (const ord of orders) {
             await callSheetsApi({ action: 'new_order', order: ord }).catch(() => {});
@@ -1021,12 +823,21 @@
             const cloudMap = new Map();
             data.orders.forEach(cloudOrd => {
               const idStr = String(cloudOrd.id);
-              cloudMap.set(idStr, normalizeOrderRecord(cloudOrd));
+              cloudMap.set(idStr, {
+                ...cloudOrd,
+                payment: normalizePaymentMethod(cloudOrd.payment),
+                status: normalizePaymentStatus(cloudOrd.status || cloudOrd.paymentStatus),
+                date: String(cloudOrd.date || '').slice(0, 10)
+              });
             });
             orders.forEach(localOrd => {
               const idStr = String(localOrd.id);
               if (!cloudMap.has(idStr)) {
-                cloudMap.set(idStr, normalizeOrderRecord(localOrd));
+                cloudMap.set(idStr, {
+                  ...localOrd,
+                  payment: normalizePaymentMethod(localOrd.payment),
+                  status: normalizePaymentStatus(localOrd.status || localOrd.paymentStatus)
+                });
               }
             });
             orders = Array.from(cloudMap.values()).sort((a, b) => String(b.date).localeCompare(String(a.date)));
@@ -1073,31 +884,10 @@
               }
             });
             inventory = cloudInv;
+            applyOfficialCatalogCorrections();
             saveInventory();
           } else {
             syncSoldCountersWithOrders();
-          }
-
-          if (Array.isArray(data.expenses) && data.expenses.length > 0) {
-            const expMap = new Map();
-            data.expenses.forEach(g => {
-              const idStr = String(g.id || '').trim();
-              if (!idStr && !g.description) return;
-              expMap.set(idStr || g.description, {
-                id: idStr || ('GAS-' + Date.now().toString().slice(-4)),
-                date: normalizeDateISO(g.date),
-                description: String(g.description || '').trim(),
-                payment: normalizePaymentMethod(g.payment),
-                amount: Math.max(0, Number(g.amount) || 0)
-              });
-            });
-            expenses.forEach(localExp => {
-              if (!expMap.has(String(localExp.id))) {
-                expMap.set(String(localExp.id), localExp);
-              }
-            });
-            expenses = Array.from(expMap.values()).sort((a, b) => String(b.date).localeCompare(String(a.date)));
-            saveExpenses();
           }
 
           if (Array.isArray(data.coupons) && data.coupons.length > 0) {
@@ -1140,6 +930,7 @@
     // 1. REAL GOOGLE DRIVE PUBLIC PHOTO MAPPING (14 STOP SHOP + 13 GMLS)
     // =========================================================================
     const DRIVE_PHOTO_IDS = {
+      // STOP SHOP (14 referencias)
       'SS-ROS-01': ['1XwJFX0LvPe8XSDv1Nos1TMk5bWg_X9QJ', '1E5iGkW2q7P_k5dbfVAl5Xr25ei4Fm7xs', '1XwMRUSPe76643PuDM57eXZP3_GOtzvX0'],
       'SS-CAF-02': ['1EUDrUijPkPkxj6Hl4z2Dlfijl7rSnGa2', '1EqVjghXdwAsqnsEltPD3NpLUycUxs4WR', '1Zu9nLaD8hm9ev9tlIZL9joFMqJzqAMGm'],
       'SS-BLA-03': ['1wf_bJhE9Th-kHhw8G0vlKFK8laekuM_Z'],
@@ -1154,6 +945,7 @@
       'SS-GRI-12': ['1D8I9npQGUucgoQM891YyKNUSXxRh2CTR', '1e_oqtaT4aPiDaZcS9AQE2_-YfXrA2LqL', '1iRrZ6PprJPtmFk0Mp0i-Zu-XOe01tN6h'],
       'SS-CAF-13': ['151_ridgoigZ0GU4GIFljWRpn_M8J5S3a', '1S0-y8SXe3zQNGxsRpKHP7f-yWtZtSzqF', '1vrz6O8vJSB9ZzuKKDU8vCAhexpHXrmP_'],
       'SS-BLA-14': ['16RM4nNFog1-Ngwmom6SVeYcHYf6KgvEZ', '1u9CY4oBDZtu-Kk9dZW7umqUTbino9hqp', '1Kc0VkhlKENQ3ZFoPaxNzy-916N8Bcw5A'],
+      // COLECCIÓN GMLS (13 referencias)
       'GM-BEI-01': ['1xdrgmeIzHoSGH8UANDLRxcUMg9xL8XVg'],
       'GM-AZU-02': ['1CMPeH_SiT8wUc2rtNskb5F42a2taeQ4f'],
       'GM-AZU-03': ['170ypi1kTYLlInjdIX4K8oTUbqAQ_CHkh'],
@@ -1222,9 +1014,10 @@
     }
 
     // =========================================================================
-    // 2. OFFICIAL INVENTORY (27 REFERENCES: 14 STOP SHOP + 13 NEW GMLS)
+    // 2. OFFICIAL INVENTORY (27 REFERENCES: 14 STOP SHOP + 13 GMLS)
     // =========================================================================
     const DEFAULT_INVENTORY = [
+      // STOP SHOP (14 referencias)
       { code: 'SS-ROS-01', brand: 'STOP SHOP', description: 'BAGUI ROSA TELA LATERAL', color: 'ROSA', category: 'BAGUI', price: 70, sizes: { '6': 0, '8': 2, '10': 3, '12': 2, '14': 0 }, sold: 0 },
       { code: 'SS-CAF-02', brand: 'STOP SHOP', description: 'BAGUI DOBLE CARA CAFE SAMBLAZ', color: 'CAFE', category: 'BAGUI', price: 70, sizes: { '6': 0, '8': 2, '10': 3, '12': 2, '14': 0 }, sold: 0 },
       { code: 'SS-BLA-03', brand: 'STOP SHOP', description: 'SET BAGUI CHAMPO CAFE ROSAS', color: 'BLANCO', category: 'SET', price: 100, sizes: { '6': 0, '8': 2, '10': 3, '12': 2, '14': 0 }, sold: 0 },
@@ -1238,7 +1031,8 @@
       { code: 'SS-CAF-11', brand: 'STOP SHOP', description: 'SET BAGUI CHAMPO MARRON', color: 'CAFE', category: 'SET', price: 100, sizes: { '6': 0, '8': 2, '10': 2, '12': 2, '14': 1 }, sold: 0 },
       { code: 'SS-GRI-12', brand: 'STOP SHOP', description: 'BAGUI CHICAGO GRIS', color: 'GRIS', category: 'BAGUI', price: 70, sizes: { '6': 0, '8': 2, '10': 2, '12': 2, '14': 1 }, sold: 0 },
       { code: 'SS-CAF-13', brand: 'STOP SHOP', description: 'BAGUI EXITO VERDOSO', color: 'CAFE', category: 'BAGUI', price: 70, sizes: { '6': 0, '8': 2, '10': 2, '12': 2, '14': 1 }, sold: 0 },
-      { code: 'SS-BLA-14', brand: 'STOP SHOP', description: 'PALAZO LAZER BLANCO', color: 'BLANCO', category: 'PALAZO', price: 60, sizes: { '6': 0, '8': 2, '10': 2, '12': 2, '14': 0 }, sold: 0 },
+      { code: 'SS-BLA-14', brand: 'STOP SHOP', description: 'PANTALON PALAZZO LAZER BLANCO', color: 'BLANCO', category: 'PALAZO', price: 60, sizes: { '6': 0, '8': 2, '10': 2, '12': 2, '14': 0 }, sold: 0 },
+      // COLECCIÓN GMLS (13 referencias)
       { code: 'GM-BEI-01', brand: 'GMLS', description: 'Baggy Feline Ink', color: 'Beige', category: 'BAGUI', price: 70, sizes: { '6': 0, '8': 2, '10': 2, '12': 1, '14': 1 }, sold: 0 },
       { code: 'GM-AZU-02', brand: 'GMLS', description: 'Carpenter Vintaged Dark', color: 'Azul Oscuro con Overdye', category: 'BAGUI', price: 70, sizes: { '6': 0, '8': 2, '10': 2, '12': 1, '14': 1 }, sold: 0 },
       { code: 'GM-AZU-03', brand: 'GMLS', description: 'Baggy Ice Wash', color: 'Azul claro lavado', category: 'BAGUI', price: 70, sizes: { '6': 0, '8': 2, '10': 2, '12': 1, '14': 1 }, sold: 0 },
@@ -1254,22 +1048,23 @@
       { code: 'SET-GRI-04', brand: 'GMLS', description: 'Set gris manga corta', color: 'Estampado gris y blanco', category: 'SET', price: 100, sizes: { '6': 0, '8': 2, '10': 2, '12': 1, '14': 1 }, sold: 0 }
     ];
 
+    function applyOfficialCatalogCorrections() {
+      const palazzo = inventory.find(i => String(i.code).toUpperCase() === 'SS-BLA-14');
+      if (palazzo) {
+        palazzo.category = 'PALAZO';
+        if (!String(palazzo.description).toUpperCase().includes('PALAZZO')) {
+          palazzo.description = 'PANTALON PALAZZO LAZER BLANCO';
+        }
+      }
+    }
+
     const DEFAULT_COUPONS = [
       { code: 'BRUMA10', type: 'fixed', value: 10, used: false, usedBy: '' },
       { code: 'BRUMAVIP10', type: 'fixed', value: 10, used: false, usedBy: '' }
     ];
 
-    // Gastos administrativos precargados desde tu hoja "gastos" en bruma store
-    const DEFAULT_EXPENSES = [
-      { id: 'GAS-001', date: '2026-11-17', description: 'SECCION DE FOTO MARACAY', payment: 'Euro (€)', amount: 100 },
-      { id: 'GAS-002', date: '2026-11-25', description: 'CAMPAÑA FACEBOOK FELIX', payment: 'Zelle', amount: 200 },
-      { id: 'GAS-003', date: '2026-11-26', description: 'PUBLICIDAD', payment: 'Binance Pay (USDT)', amount: 300 },
-      { id: 'GAS-004', date: '2026-12-01', description: 'BOLSAS BRUMA', payment: 'BCV / Pago Móvil', amount: 150 },
-      { id: 'GAS-005', date: '2026-12-02', description: 'PRESTAMO', payment: 'Efectivo ($)', amount: 40 }
-    ];
-
     // =========================================================================
-    // 3. STATE, AUTO-MERGE NEW GMLS MODELS, MIRROR BACKUP & TOP 3 SYNC
+    // 3. STATE, AUTO-MERGE, MIRROR BACKUP & TOP 3 SYNC
     // =========================================================================
     function readFirstAvailableStorage(keys, fallback) {
       for (const k of keys) {
@@ -1300,19 +1095,12 @@
         inventory.push(JSON.parse(JSON.stringify(defItem)));
       }
     });
+    applyOfficialCatalogCorrections();
 
     let coupons = readFirstAvailableStorage(['bruma_coupons_v4', 'bruma_coupons_v3', 'bruma_coupons_v2', 'bruma_backup_mirror_coupons'], DEFAULT_COUPONS)
       .map(c => ({ ...c, type: 'fixed', value: FIXED_COUPON_DISCOUNT }));
     let orders = readFirstAvailableStorage(['bruma_orders_v4', 'bruma_orders_v3', 'bruma_orders_v2', 'bruma_backup_mirror_orders'], [])
-      .map(normalizeOrderRecord);
-    let expenses = readFirstAvailableStorage(['bruma_expenses_v4', 'bruma_backup_mirror_expenses'], DEFAULT_EXPENSES)
-      .map(g => ({
-        id: String(g.id || ('GAS-' + Date.now().toString().slice(-4))),
-        date: normalizeDateISO(g.date),
-        description: String(g.description || '').trim(),
-        payment: normalizePaymentMethod(g.payment),
-        amount: Math.max(0, Number(g.amount) || 0)
-      }));
+      .map(o => ({ ...o, status: normalizePaymentStatus(o.status || o.paymentStatus) }));
     let analytics = readFirstAvailableStorage(['bruma_analytics_v4', 'bruma_analytics_v3', 'bruma_analytics_v2'], { visits: 128, whatsappClicks: 19, instagramClicks: 34 });
 
     if (!sessionStorage.getItem('bruma_visited')) {
@@ -1344,10 +1132,6 @@
       localStorage.setItem('bruma_orders_v4', JSON.stringify(orders));
       localStorage.setItem('bruma_backup_mirror_orders', JSON.stringify(orders));
     }
-    function saveExpenses() {
-      localStorage.setItem('bruma_expenses_v4', JSON.stringify(expenses));
-      localStorage.setItem('bruma_backup_mirror_expenses', JSON.stringify(expenses));
-    }
     function saveAnalytics() {
       localStorage.setItem('bruma_analytics_v4', JSON.stringify(analytics));
     }
@@ -1378,7 +1162,7 @@
     function parseOrderItems(order) {
       if (Array.isArray(order.items)) return order.items;
       const str = String(order.items || '');
-      const regex = /(\d+)\s*x\s*([A-Z0-9-]+)\s*\(T(\d+)\)/gi;
+      const regex = /(\d+)\s*\x*\s*([A-Z0-9-]+)\s*\(T(\d+)\)/gi;
       const parsed = [];
       let m;
       while ((m = regex.exec(str)) !== null) {
@@ -1475,8 +1259,8 @@
       document.querySelectorAll('.cat-btn').forEach(btn => {
         const isSelected = btn.getAttribute('data-cat') === cat;
         btn.className = isSelected
-          ? 'cat-btn bg-burgundy text-butter text-xs px-4 py-2 rounded-full font-semibold transition-all shadow-sm cursor-pointer whitespace-nowrap'
-          : 'cat-btn bg-butter-light text-burgundy border border-burgundy/20 text-xs px-4 py-2 rounded-full font-semibold hover:bg-white transition-all cursor-pointer whitespace-nowrap';
+          ? 'cat-btn bg-burgundy text-butter text-xs px-4 py-2.5 rounded-full font-semibold transition-all shadow-sm cursor-pointer whitespace-nowrap'
+          : 'cat-btn bg-butter-light text-burgundy border border-burgundy/20 text-xs px-4 py-2.5 rounded-full font-semibold hover:bg-white transition-all cursor-pointer whitespace-nowrap';
       });
       renderCatalog();
     }
@@ -1584,8 +1368,8 @@
                           qty === 0
                             ? 'bg-burgundy/5 text-burgundy/30 border-burgundy/10 line-through cursor-not-allowed'
                             : isSelected
-                              ? 'bg-burgundy text-butter border-burgundy shadow-sm cursor-pointer'
-                              : 'bg-white text-burgundy border-burgundy/20 hover:border-burgundy cursor-pointer'
+                            ? 'bg-burgundy text-butter border-burgundy shadow-sm cursor-pointer'
+                            : 'bg-white text-burgundy border-burgundy/20 hover:border-burgundy cursor-pointer'
                         }"
                       >${sz}</button>
                     `;
@@ -1977,7 +1761,6 @@
         address,
         payment,
         status: 'Pendiente',
-        paidAmount: 0,
         coupon: appliedCode,
         subtotal,
         discount,
@@ -2135,6 +1918,7 @@
       if (!confirm('¿Restaurar todo el inventario (27 referencias) a las cantidades originales?')) return;
       inventory = JSON.parse(JSON.stringify(DEFAULT_INVENTORY));
       photoMap = JSON.parse(JSON.stringify(DRIVE_PHOTO_IDS));
+      applyOfficialCatalogCorrections();
       syncSoldCountersWithOrders();
       savePhotos();
       renderAdminInventory();
@@ -2224,6 +2008,7 @@
           }
         });
 
+        applyOfficialCatalogCorrections();
         savePhotos();
         saveInventory();
         renderAdminInventory();
@@ -2314,7 +2099,7 @@
     }
 
     // =========================================================================
-    // 8B. CASH FLOW REPORT, PARTIAL PAYMENTS, INVOICE COUPON, DELETE & BACKUP
+    // 8B. CASH FLOW REPORT, PAYMENT STATUS, EDIT PAYMENT, DELETE & BACKUP
     // =========================================================================
     function updatePresetButtonsUI(activeKey) {
       currentReportPreset = activeKey;
@@ -2397,19 +2182,7 @@
         const d = String(o.date || '').slice(0, 10);
         if (start && d < start) return false;
         if (end && d > end) return false;
-        if (statusFilter === 'Pagado Completo' && getOrderPendingAmount(o) > 0) return false;
-        if (statusFilter === 'Pendiente' && getOrderPendingAmount(o) <= 0) return false;
-        return true;
-      });
-    }
-
-    function getFilteredExpenses() {
-      const start = document.getElementById('report-start-date').value;
-      const end = document.getElementById('report-end-date').value;
-      return expenses.filter(g => {
-        const d = normalizeDateISO(g.date);
-        if (start && d < start) return false;
-        if (end && d > end) return false;
+        if (statusFilter !== 'ALL' && normalizePaymentStatus(o.status) !== statusFilter) return false;
         return true;
       });
     }
@@ -2421,8 +2194,7 @@
 
       orderList.forEach(o => {
         const payKey = normalizePaymentMethod(o.payment);
-        const paidNow = getOrderPaidAmount(o);
-        paymentStats[payKey] = (paymentStats[payKey] || 0) + paidNow;
+        paymentStats[payKey] = (paymentStats[payKey] || 0) + Number(o.total || 0);
 
         const parsedItems = parseOrderItems(o);
         parsedItems.forEach(it => {
@@ -2447,7 +2219,7 @@
             productStats[code].sizes[size] += qty;
           }
           productStats[code].qty += qty;
-          productStats[code].revenue += Math.max(0, (unitPrice * qty) - Number(it.couponDiscount || 0));
+          productStats[code].revenue += unitPrice * qty;
           totalUnitsSold += qty;
         });
       });
@@ -2459,19 +2231,18 @@
       };
     }
 
-    function syncSingleOrderToCloud(orderObj) {
-      callSheetsApi({
-        action: 'new_order',
-        order: orderObj
-      }).catch(() => {});
-    }
-
     function updateOrderPayment(orderId, newPayment) {
       const idx = orders.findIndex(o => String(o.id) === String(orderId));
       if (idx === -1) return;
       orders[idx].payment = newPayment;
       saveOrders();
-      syncSingleOrderToCloud(orders[idx]);
+
+      callSheetsApi({
+        action: 'update_order_payment',
+        orderId: orders[idx].id,
+        payment: newPayment
+      }).catch(() => {});
+
       renderOrdersTable();
       showToast(`Pago de ${orders[idx].id} actualizado a ${newPayment}.`);
     }
@@ -2479,199 +2250,17 @@
     function updateOrderStatus(orderId, newStatus) {
       const idx = orders.findIndex(o => String(o.id) === String(orderId));
       if (idx === -1) return;
-      const ord = orders[idx];
-      const norm = normalizePaymentStatus(newStatus);
-      ord.status = norm;
-      if (norm === 'Pagado Completo') {
-        ord.paidAmount = Number(ord.total || 0);
-      } else {
-        if (Number(ord.paidAmount || 0) >= Number(ord.total || 0)) {
-          ord.paidAmount = 0;
-        }
-      }
+      orders[idx].status = normalizePaymentStatus(newStatus);
       saveOrders();
-      syncSingleOrderToCloud(ord);
+
+      callSheetsApi({
+        action: 'update_order_status',
+        orderId: orders[idx].id,
+        status: orders[idx].status
+      }).catch(() => {});
+
       renderOrdersTable();
-      showToast(`Factura ${ord.id}: ${ord.status}.`);
-    }
-
-    // Actualiza el monto abonado de una factura pendiente (Ej: $100 total, abonó $20 -> falta $80)
-    function updateOrderPaidAmount(orderId, val) {
-      const idx = orders.findIndex(o => String(o.id) === String(orderId));
-      if (idx === -1) return;
-      const ord = orders[idx];
-      const total = Math.max(0, Number(ord.total || 0));
-      let paid = parseFloat(val);
-      if (isNaN(paid) || paid < 0) paid = 0;
-      if (paid >= total) {
-        ord.paidAmount = total;
-        ord.status = 'Pagado Completo';
-      } else {
-        ord.paidAmount = Number(paid.toFixed(2));
-        ord.status = 'Pendiente';
-      }
-      saveOrders();
-      syncSingleOrderToCloud(ord);
-      renderOrdersTable();
-      const pending = getOrderPendingAmount(ord);
-      showToast(pending > 0 ? `Abono guardado ($${ord.paidAmount.toFixed(2)}). Pendiente por pagar: $${pending.toFixed(2)}` : `Factura ${ord.id} marcada como Pagada Completa.`);
-    }
-
-    // =========================================================================
-    // CUPÓN POR PRODUCTO EN FACTURA (CON CONFIRMACIÓN DE CLAVE ADMINISTRATIVA)
-    // =========================================================================
-    let pendingCouponTarget = null; // { orderId, itemIdx }
-
-    function recalculateOrderTotalsFromItems(ord) {
-      const items = parseOrderItems(ord);
-      ord.items = items;
-
-      const computedSubtotal = items.reduce((sum, it) => {
-        const prod = inventory.find(p => p.code.toUpperCase() === String(it.code).toUpperCase());
-        const unitPrice = Number(it.price || (prod ? prod.price : 0));
-        it.price = unitPrice;
-        return sum + unitPrice * Number(it.qty || 1);
-      }, 0);
-
-      const baseSubtotal = computedSubtotal > 0 ? computedSubtotal : Number(ord.subtotal || ord.total || 0);
-      const itemDiscounts = items.reduce((sum, it) => sum + Number(it.couponDiscount || 0), 0);
-      const appliedCodes = items.filter(it => it.coupon && Number(it.couponDiscount || 0) > 0).map(it => it.coupon);
-
-      const wasFullPaid = normalizePaymentStatus(ord.status) === 'Pagado Completo';
-      const newTotal = Math.max(0, Number((baseSubtotal - itemDiscounts).toFixed(2)));
-
-      ord.subtotal = Number(baseSubtotal.toFixed(2));
-      ord.discount = Number(itemDiscounts.toFixed(2));
-      ord.total = newTotal;
-
-      if (appliedCodes.length === 0) {
-        ord.coupon = 'Ninguno';
-      } else if (appliedCodes.length === 1) {
-        ord.coupon = appliedCodes[0];
-      } else {
-        const unique = [...new Set(appliedCodes)];
-        ord.coupon = unique.length === 1 ? `${unique[0]} (x${appliedCodes.length})` : appliedCodes.join(', ');
-      }
-
-      if (wasFullPaid) {
-        ord.paidAmount = newTotal;
-      } else {
-        ord.paidAmount = Math.min(newTotal, getOrderPaidAmount(ord));
-        if (ord.paidAmount >= newTotal) ord.status = 'Pagado Completo';
-      }
-    }
-
-    function openItemCouponModal(orderId, itemIdx) {
-      const ord = orders.find(o => String(o.id) === String(orderId));
-      if (!ord) return;
-      const items = parseOrderItems(ord);
-      const it = items[itemIdx];
-      if (!it) return;
-
-      const prod = inventory.find(p => p.code.toUpperCase() === String(it.code).toUpperCase());
-      const desc = it.description || (prod ? prod.description : it.code);
-      const unitPrice = Number(it.price || (prod ? prod.price : 0));
-      const lineTotal = unitPrice * Number(it.qty || 1);
-
-      pendingCouponTarget = { orderId: ord.id, itemIdx };
-      document.getElementById('coupon-auth-product-info').innerHTML = `
-        <div class="flex items-center justify-between">
-          <span class="font-bold text-burgundy">${ord.id} · ${ord.customer}</span>
-          <span class="font-bold text-burgundy">$${lineTotal.toFixed(2)}</span>
-        </div>
-        <div class="text-burgundy/85 font-semibold">${it.qty}x ${it.code} · ${desc} (Talla ${it.size})</div>
-        <div class="text-[11px] text-emerald-800 font-bold">Descuento a aplicar a este producto: -$${Math.min(lineTotal, FIXED_COUPON_DISCOUNT).toFixed(2)} USD</div>
-      `;
-      document.getElementById('coupon-auth-code').value = 'BRUMA10';
-      document.getElementById('coupon-auth-password').value = '';
-      document.getElementById('coupon-auth-error').classList.add('hidden');
-      document.getElementById('coupon-auth-modal').classList.remove('hidden');
-      setTimeout(() => document.getElementById('coupon-auth-password').focus(), 80);
-    }
-
-    function closeCouponAuthModal() {
-      pendingCouponTarget = null;
-      document.getElementById('coupon-auth-modal').classList.add('hidden');
-    }
-
-    function confirmApplyItemCoupon() {
-      if (!pendingCouponTarget) return;
-      const pwd = document.getElementById('coupon-auth-password').value;
-      const errEl = document.getElementById('coupon-auth-error');
-      if (pwd !== 'bruma2026') {
-        errEl.classList.remove('hidden');
-        return;
-      }
-      errEl.classList.add('hidden');
-
-      const code = (document.getElementById('coupon-auth-code').value || '').trim().toUpperCase() || 'BRUMA10';
-      const idx = orders.findIndex(o => String(o.id) === String(pendingCouponTarget.orderId));
-      if (idx === -1) { closeCouponAuthModal(); return; }
-
-      const ord = orders[idx];
-      const items = parseOrderItems(ord);
-      const it = items[pendingCouponTarget.itemIdx];
-      if (!it) { closeCouponAuthModal(); return; }
-
-      const prod = inventory.find(p => p.code.toUpperCase() === String(it.code).toUpperCase());
-      const unitPrice = Number(it.price || (prod ? prod.price : 0));
-      const lineTotal = unitPrice * Number(it.qty || 1);
-
-      it.coupon = code;
-      it.couponDiscount = Math.min(lineTotal, FIXED_COUPON_DISCOUNT);
-      ord.items = items;
-
-      recalculateOrderTotalsFromItems(ord);
-
-      const cObj = coupons.find(c => c.code.toUpperCase() === code);
-      if (cObj && !cObj.used) {
-        cObj.used = true;
-        cObj.usedBy = `${ord.customer} · ${it.code} (${ord.date})`;
-        saveCoupons();
-      }
-
-      saveOrders();
-      syncSingleOrderToCloud(ord);
-      closeCouponAuthModal();
-      renderOrdersTable();
-      renderCouponsTable();
-      renderAnalyticsTab();
-      showToast(`Cupón ${code} (-$${it.couponDiscount.toFixed(2)}) aplicado a ${it.code}. Nuevo total: $${ord.total.toFixed(2)}`);
-    }
-
-    function removeItemCoupon(orderId, itemIdx) {
-      const idx = orders.findIndex(o => String(o.id) === String(orderId));
-      if (idx === -1) return;
-      const ord = orders[idx];
-      const items = parseOrderItems(ord);
-      const it = items[itemIdx];
-      if (!it || !it.coupon) return;
-
-      if (!confirm(`¿Quitar el cupón ${it.coupon} (-$${Number(it.couponDiscount || 10).toFixed(2)}) del producto ${it.code} en la factura ${ord.id}?`)) return;
-
-      const oldCode = String(it.coupon).toUpperCase();
-      delete it.coupon;
-      delete it.couponDiscount;
-      ord.items = items;
-
-      recalculateOrderTotalsFromItems(ord);
-
-      const stillUsedInOrders = orders.some(o => parseOrderItems(o).some(x => String(x.coupon || '').toUpperCase() === oldCode));
-      if (!stillUsedInOrders) {
-        const cObj = coupons.find(c => c.code.toUpperCase() === oldCode);
-        if (cObj) {
-          cObj.used = false;
-          cObj.usedBy = '';
-          saveCoupons();
-        }
-      }
-
-      saveOrders();
-      syncSingleOrderToCloud(ord);
-      renderOrdersTable();
-      renderCouponsTable();
-      renderAnalyticsTab();
-      showToast(`Cupón quitado de ${it.code}. Total actualizado: $${ord.total.toFixed(2)}.`);
+      showToast(`Factura ${orders[idx].id}: ${orders[idx].status}.`);
     }
 
     function deleteOrder(orderId) {
@@ -2679,9 +2268,7 @@
       if (idx === -1) return;
       const order = orders[idx];
 
-      if (!confirm(`¿Anular y eliminar la factura ${order.id} de ${order.customer} ($${Number(order.total || 0).toFixed(2)})?
-
-Las prendas de este pedido volverán automáticamente al inventario.`)) {
+      if (!confirm(`¿Anular y eliminar la factura ${order.id} de ${order.customer} ($${Number(order.total || 0).toFixed(2)})?\n\nLas prendas de este pedido volverán automáticamente al inventario.`)) {
         return;
       }
 
@@ -2724,28 +2311,24 @@ Las prendas de este pedido volverán automáticamente al inventario.`)) {
       const prodTbody = document.getElementById('admin-sold-products-tbody');
       const badge = document.getElementById('sold-products-summary-badge');
 
-      const filteredExpenses = getFilteredExpenses();
       const totalSold = filtered.reduce((s, o) => s + Number(o.total || 0), 0);
-      const grossPaid = filtered.reduce((s, o) => s + getOrderPaidAmount(o), 0);
-      const totalExpenses = filteredExpenses.reduce((s, g) => s + Number(g.amount || 0), 0);
-      const netPaid = grossPaid - totalExpenses;
-      const totalPending = filtered.reduce((s, o) => s + getOrderPendingAmount(o), 0);
-      const pendingCount = filtered.filter(o => getOrderPendingAmount(o) > 0).length;
+      const paidOrders = filtered.filter(o => normalizePaymentStatus(o.status) === 'Pagado Completo');
+      const pendingOrders = filtered.filter(o => normalizePaymentStatus(o.status) === 'Pendiente');
+      const totalPaid = paidOrders.reduce((s, o) => s + Number(o.total || 0), 0);
+      const totalPending = pendingOrders.reduce((s, o) => s + Number(o.total || 0), 0);
 
       document.getElementById('cf-total-sold').textContent = `$${totalSold.toFixed(2)}`;
       document.getElementById('cf-total-count').textContent = `${filtered.length} factura(s)`;
-      document.getElementById('cf-total-paid').textContent = `${netPaid < 0 ? '-' : ''}$${Math.abs(netPaid).toFixed(2)}`;
-      document.getElementById('cf-paid-count').textContent = `Bruto: $${grossPaid.toFixed(2)} − Gastos: $${totalExpenses.toFixed(2)}`;
+      document.getElementById('cf-total-paid').textContent = `$${totalPaid.toFixed(2)}`;
+      document.getElementById('cf-paid-count').textContent = `${paidOrders.length} pagada(s)`;
       document.getElementById('cf-total-pending').textContent = `$${totalPending.toFixed(2)}`;
-      document.getElementById('cf-pending-count').textContent = `${pendingCount} con saldo pendiente`;
-      document.getElementById('cf-total-expenses').textContent = `-$${totalExpenses.toFixed(2)}`;
-      document.getElementById('cf-expenses-count').textContent = `${filteredExpenses.length} gasto(s) registrado(s)`;
+      document.getElementById('cf-pending-count').textContent = `${pendingOrders.length} pendiente(s)`;
 
       const { productList, paymentStats, totalUnitsSold } = buildSoldProductsAggregation(filtered);
 
       const payBar = document.getElementById('cf-payment-breakdown');
       const payEntries = Object.entries(paymentStats);
-      payBar.innerHTML = `<span class="font-bold uppercase text-burgundy mr-1">Cobrado en Caja por Forma de Pago:</span>` + (
+      payBar.innerHTML = `<span class="font-bold uppercase text-burgundy mr-1">Cierre por Forma de Pago:</span>` + (
         payEntries.length === 0
           ? `<span class="text-burgundy/60">Sin movimientos</span>`
           : payEntries.map(([m, amt]) => `<span class="bg-butter-light border border-burgundy/20 px-3 py-1 rounded-full font-semibold text-burgundy">${m}: <strong>$${Number(amt).toFixed(2)}</strong></span>`).join('')
@@ -2786,33 +2369,23 @@ Las prendas de este pedido volverán automáticamente al inventario.`)) {
       }
 
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="8" class="p-6 text-center text-burgundy/65">No hay facturas registradas en este filtro.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-burgundy/65">No hay facturas registradas en este filtro.</td></tr>`;
         return;
       }
 
       tbody.innerHTML = filtered.map(o => {
         const parsedItems = parseOrderItems(o);
-        const itemsHtml = parsedItems.map((i, itemIdx) => {
+        const itemsHtml = parsedItems.map(i => {
           const prod = inventory.find(p => p.code.toUpperCase() === String(i.code).toUpperCase());
           const pid = (photoMap[i.code] || [])[0] || '';
           const colorTxt = i.color || (prod ? prod.color : '');
           const descTxt = i.description || (prod ? prod.description : i.code);
-          const hasItemCoupon = i.coupon && Number(i.couponDiscount || 0) > 0;
-          const itemCouponAction = hasItemCoupon
-            ? `<span class="inline-flex items-center gap-1 bg-emerald-50 border border-emerald-300 text-emerald-800 px-1.5 py-0.5 rounded-md text-[10px] font-bold mt-1">
-                 <i class="fa-solid fa-ticket"></i> ${i.coupon} (-$${Number(i.couponDiscount).toFixed(0)})
-                 <button onclick="removeItemCoupon('${o.id}', ${itemIdx})" title="Quitar cupón de este producto" class="ml-0.5 text-emerald-900 hover:text-burgundy cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
-               </span>`
-            : `<button onclick="openItemCouponModal('${o.id}', ${itemIdx})" class="mt-1 inline-flex items-center gap-1 bg-butter-light hover:bg-burgundy hover:text-butter border border-burgundy/25 text-burgundy px-2 py-0.5 rounded-md text-[10px] font-bold transition-all cursor-pointer">
-                 <i class="fa-solid fa-key text-[9px]"></i> + Cupón (-$10)
-               </button>`;
           return `
-            <div class="flex items-start gap-2 py-1.5 border-b border-burgundy/5 last:border-b-0">
-              <img src="${getDriveUrl(pid)}" referrerpolicy="no-referrer" onerror="handleDriveImgError(this, '${pid}', '${i.code}')" class="w-8 h-10 object-cover rounded-md border border-burgundy/15 shrink-0 mt-0.5">
-              <div class="leading-tight flex-1 min-w-0">
+            <div class="flex items-center gap-2 py-1">
+              <img src="${getDriveUrl(pid)}" referrerpolicy="no-referrer" onerror="handleDriveImgError(this, '${pid}', '${i.code}')" class="w-8 h-10 object-cover rounded-md border border-burgundy/15 shrink-0">
+              <div class="leading-tight">
                 <span class="font-bold text-burgundy block">${i.qty}x ${i.code} · ${descTxt}</span>
-                <span class="text-[10px] text-burgundy/75 block">Talla: <strong>${i.size}</strong> · Color: <strong>${colorTxt || '—'}</strong></span>
-                ${itemCouponAction}
+                <span class="text-[10px] text-burgundy/75">Talla: <strong>${i.size}</strong> · Color: <strong>${colorTxt || '—'}</strong></span>
               </div>
             </div>
           `;
@@ -2823,33 +2396,15 @@ Las prendas de este pedido volverán automáticamente al inventario.`)) {
           `<option value="${opt}" ${opt === currentPay ? 'selected' : ''}>${opt}</option>`
         ).join('');
 
-        const paidAmt = getOrderPaidAmount(o);
-        const pendingAmt = getOrderPendingAmount(o);
-        const isPaid = pendingAmt <= 0;
+        const currentStatus = normalizePaymentStatus(o.status);
+        const isPaid = currentStatus === 'Pagado Completo';
         const statusStyle = isPaid
           ? 'bg-emerald-50 border-emerald-300 text-emerald-800'
           : 'bg-amber-50 border-amber-300 text-amber-900';
 
-        const totalOrderDiscount = Number(o.discount || 0);
-        const itemCouponCount = parsedItems.filter(i => i.coupon && Number(i.couponDiscount || 0) > 0).length;
-        const couponCellHtml = totalOrderDiscount > 0
-          ? `<div class="bg-emerald-50 border border-emerald-300 text-emerald-800 px-2 py-1 rounded-lg text-[10px] font-bold inline-block">
-               <i class="fa-solid fa-ticket mr-1"></i>${o.coupon || 'Cupón'}
-               <span class="block text-emerald-900">-$${totalOrderDiscount.toFixed(2)} ${itemCouponCount > 0 ? `(${itemCouponCount} prod.)` : ''}</span>
-             </div>`
-          : `<span class="text-[10px] text-burgundy/50">Sin cupón</span>`;
-
-        const partialInputHtml = !isPaid
-          ? `<div class="mt-1.5 flex items-center gap-1.5">
-               <label class="text-[10px] font-bold text-amber-900 whitespace-nowrap">Abonó $:</label>
-               <input type="number" min="0" max="${Number(o.total || 0)}" step="0.5" value="${paidAmt}" onchange="updateOrderPaidAmount('${o.id}', this.value)" class="w-16 bg-white border border-amber-400 rounded-md px-1.5 py-0.5 text-xs font-bold text-amber-950 text-center">
-             </div>`
+        const couponBadge = (o.coupon && o.coupon !== 'Ninguno')
+          ? `<span class="block text-[10px] text-emerald-800 font-semibold mt-0.5">Cupón: ${o.coupon} (-$${Number(o.discount || 10).toFixed(0)})</span>`
           : '';
-
-        const balanceHtml = !isPaid
-          ? `<span class="block text-[10px] text-emerald-700 font-semibold mt-0.5">Pagó: $${paidAmt.toFixed(2)}</span>
-             <span class="block text-[11px] text-amber-900 font-extrabold bg-amber-100 px-1.5 py-0.5 rounded mt-0.5">Falta: $${pendingAmt.toFixed(2)}</span>`
-          : `<span class="block text-[10px] text-emerald-700 font-semibold mt-0.5">Pagado 100%</span>`;
 
         return `
           <tr class="hover:bg-butter-light/60 align-top">
@@ -2872,12 +2427,10 @@ Las prendas de este pedido volverán automáticamente al inventario.`)) {
                 <option value="Pagado Completo" ${isPaid ? 'selected' : ''}>✓ Pagado Completo</option>
                 <option value="Pendiente" ${!isPaid ? 'selected' : ''}>⏳ Pendiente</option>
               </select>
-              ${partialInputHtml}
             </td>
-            <td class="p-3">${couponCellHtml}</td>
             <td class="p-3 text-right">
               <span class="font-bold text-burgundy text-sm">$${Number(o.total || 0).toFixed(2)}</span>
-              ${balanceHtml}
+              ${couponBadge}
             </td>
             <td class="p-3 text-center">
               <button onclick="deleteOrder('${o.id}')" title="Anular y eliminar factura" class="bg-burgundy/10 hover:bg-burgundy text-burgundy hover:text-butter px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition-all cursor-pointer inline-flex items-center gap-1">
@@ -2890,7 +2443,7 @@ Las prendas de este pedido volverán automáticamente al inventario.`)) {
     }
 
     // =========================================================================
-    // 8C. VISUAL CASH FLOW PRINT / SAVE-AS-PDF REPORT (WITH THUMBNAILS & SALDO)
+    // 8C. VISUAL CASH FLOW PRINT / SAVE-AS-PDF REPORT (WITH THUMBNAIL PHOTOS)
     // =========================================================================
     function openCashFlowPrintReport() {
       const filtered = getFilteredOrders();
@@ -2903,17 +2456,16 @@ Las prendas de este pedido volverán automáticamente al inventario.`)) {
     function renderCashFlowPrintWindow(filtered, exactDay, start, end) {
       const periodText = exactDay ? `Día específico: ${exactDay}` : `Período: ${start} al ${end}`;
       const totalSold = filtered.reduce((s, o) => s + Number(o.total || 0), 0);
-      const totalPaid = filtered.reduce((s, o) => s + getOrderPaidAmount(o), 0);
-      const totalPending = filtered.reduce((s, o) => s + getOrderPendingAmount(o), 0);
-      const paidFullCount = filtered.filter(o => getOrderPendingAmount(o) <= 0).length;
-      const pendingCount = filtered.filter(o => getOrderPendingAmount(o) > 0).length;
+      const paidOrders = filtered.filter(o => normalizePaymentStatus(o.status) === 'Pagado Completo');
+      const pendingOrders = filtered.filter(o => normalizePaymentStatus(o.status) === 'Pendiente');
+      const totalPaid = paidOrders.reduce((s, o) => s + Number(o.total || 0), 0);
+      const totalPending = pendingOrders.reduce((s, o) => s + Number(o.total || 0), 0);
       const { paymentStats } = buildSoldProductsAggregation(filtered);
 
       const rowsHtml = filtered.map(o => {
         const items = parseOrderItems(o);
-        const paidAmt = getOrderPaidAmount(o);
-        const pendingAmt = getOrderPendingAmount(o);
-        const isPaid = pendingAmt <= 0;
+        const status = normalizePaymentStatus(o.status);
+        const isPaid = status === 'Pagado Completo';
         const itemsCell = items.map(it => {
           const prod = inventory.find(p => p.code.toUpperCase() === String(it.code).toUpperCase());
           const thumb = getDriveThumbUrl(it.code);
@@ -2924,7 +2476,7 @@ Las prendas de este pedido volverán automáticamente al inventario.`)) {
               <img src="${thumb}" referrerpolicy="no-referrer" style="width:36px;height:46px;object-fit:cover;border-radius:6px;border:1px solid #ddd;">
               <div>
                 <div style="font-weight:700;color:#7A1E3A;font-size:11px;">${it.qty}x ${it.code} · ${desc}</div>
-                <div style="font-size:10px;color:#555;">Talla: <strong>${it.size}</strong> | Color: <strong>${color}</strong>${it.coupon && Number(it.couponDiscount || 0) > 0 ? ` · <span style="color:#166534;font-weight:700;">Cupón ${it.coupon} (-$${Number(it.couponDiscount).toFixed(0)})</span>` : ''}</div>
+                <div style="font-size:10px;color:#555;">Talla: <strong>${it.size}</strong> | Color: <strong>${color}</strong></div>
               </div>
             </div>
           `;
@@ -2942,13 +2494,12 @@ Las prendas de este pedido volverán automáticamente al inventario.`)) {
             <td style="padding:8px;border-bottom:1px solid #eee;font-size:11px;">${normalizePaymentMethod(o.payment)}</td>
             <td style="padding:8px;border-bottom:1px solid #eee;font-size:11px;">
               <span style="display:inline-block;padding:3px 8px;border-radius:99px;font-weight:700;font-size:10px;background:${isPaid ? '#dcfce7' : '#fef3c7'};color:${isPaid ? '#166534' : '#92400e'};">
-                ${isPaid ? '✓ Pagado Completo' : `⏳ Abonó $${paidAmt.toFixed(2)}`}
+                ${isPaid ? '✓ Pagado Completo' : '⏳ Falta por Pagar'}
               </span>
-              ${!isPaid ? `<div style="font-size:10px;font-weight:800;color:#92400e;margin-top:3px;">Falta: $${pendingAmt.toFixed(2)}</div>` : ''}
             </td>
             <td style="padding:8px;border-bottom:1px solid #eee;text-align:right;font-weight:700;color:#7A1E3A;font-size:12px;">
               $${Number(o.total || 0).toFixed(2)}
-              ${o.coupon && o.coupon !== 'Ninguno' && Number(o.discount || 0) > 0 ? `<div style="font-size:9px;color:#166534;">Cupón ${o.coupon} (-$${Number(o.discount).toFixed(0)})</div>` : ''}
+              ${o.coupon && o.coupon !== 'Ninguno' ? `<div style="font-size:9px;color:#166534;">Cupón ${o.coupon} (-$10)</div>` : ''}
             </td>
           </tr>
         `;
@@ -2999,19 +2550,19 @@ Las prendas de este pedido volverán automáticamente al inventario.`)) {
               <div style="font-size:11px;">${filtered.length} factura(s)</div>
             </div>
             <div class="kpi paid">
-              <div style="font-size:10px;text-transform:uppercase;font-weight:700;">Total Cobrado (En Caja)</div>
+              <div style="font-size:10px;text-transform:uppercase;font-weight:700;">Pagado Completo (En Caja)</div>
               <div style="font-size:24px;font-weight:800;margin-top:4px;">$${totalPaid.toFixed(2)}</div>
-              <div style="font-size:11px;">${paidFullCount} pagada(s) completa(s)</div>
+              <div style="font-size:11px;">${paidOrders.length} pagada(s)</div>
             </div>
             <div class="kpi pending">
-              <div style="font-size:10px;text-transform:uppercase;font-weight:700;">Pendiente por Cobrar</div>
+              <div style="font-size:10px;text-transform:uppercase;font-weight:700;">Falta por Pagar</div>
               <div style="font-size:24px;font-weight:800;margin-top:4px;">$${totalPending.toFixed(2)}</div>
-              <div style="font-size:11px;">${pendingCount} con saldo pendiente</div>
+              <div style="font-size:11px;">${pendingOrders.length} pendiente(s)</div>
             </div>
           </div>
 
           <div style="margin:12px 0;">
-            <strong style="font-size:11px;text-transform:uppercase;margin-right:8px;">Cobrado en Caja por Forma de Pago:</strong>
+            <strong style="font-size:11px;text-transform:uppercase;margin-right:8px;">Formas de Pago:</strong>
             ${payPills || '<span style="font-size:11px;color:#777;">Sin movimientos</span>'}
           </div>
 
@@ -3022,7 +2573,7 @@ Las prendas de este pedido volverán automáticamente al inventario.`)) {
                 <th>Clienta</th>
                 <th>Modelo Vendido (Foto, Talla, Color)</th>
                 <th>Forma de Pago</th>
-                <th>Estado / Abono</th>
+                <th>Estado</th>
                 <th style="text-align:right;">Total ($)</th>
               </tr>
             </thead>
@@ -3037,19 +2588,12 @@ Las prendas de este pedido volverán automáticamente al inventario.`)) {
     }
 
     // Manual Order Modal
-    function toggleManualPaidInput() {
-      const st = document.getElementById('manual-status').value;
-      document.getElementById('manual-paid-box').classList.toggle('hidden', st !== 'Pendiente');
-    }
-
     function openManualOrderModal() {
       document.getElementById('manual-date').value = getCaracasDateString(0);
       document.getElementById('manual-customer').value = '';
       document.getElementById('manual-qty').value = 1;
       document.getElementById('manual-coupon').value = '';
       document.getElementById('manual-status').value = 'Pagado Completo';
-      document.getElementById('manual-paid-amount').value = 0;
-      toggleManualPaidInput();
       const sel = document.getElementById('manual-code');
       sel.innerHTML = inventory.map(i => `<option value="${i.code}">${i.code} · ${i.description} ($${i.price})</option>`).join('');
       document.getElementById('manual-order-modal').classList.remove('hidden');
@@ -3066,7 +2610,7 @@ Las prendas de este pedido volverán automáticamente al inventario.`)) {
       const size = document.getElementById('manual-size').value;
       const qty = Math.max(1, parseInt(document.getElementById('manual-qty').value, 10) || 1);
       const payment = document.getElementById('manual-payment').value;
-      let status = document.getElementById('manual-status').value;
+      const status = document.getElementById('manual-status').value;
       const couponCode = (document.getElementById('manual-coupon').value || '').trim().toUpperCase();
       const deduct = document.getElementById('manual-deduct-stock').checked;
 
@@ -3082,13 +2626,6 @@ Las prendas de este pedido volverán automáticamente al inventario.`)) {
       const discount = couponCode ? Math.min(subtotal, FIXED_COUPON_DISCOUNT) : 0;
       const total = Math.max(0, subtotal - discount);
 
-      let paidAmount = total;
-      if (status === 'Pendiente') {
-        const enteredPaid = parseFloat(document.getElementById('manual-paid-amount').value);
-        paidAmount = isNaN(enteredPaid) ? 0 : Math.min(total, Math.max(0, enteredPaid));
-        if (paidAmount >= total) status = 'Pagado Completo';
-      }
-
       if (deduct) {
         item.sizes[size] = Math.max(0, (Number(item.sizes[size]) || 0) - qty);
         pushInventoryRowToCloud(item);
@@ -3102,26 +2639,17 @@ Las prendas de este pedido volverán automáticamente al inventario.`)) {
         address: 'Caracas',
         payment,
         status,
-        paidAmount,
         coupon: couponCode || 'Ninguno',
         subtotal,
         discount,
         total,
-        items: [{
-          code: item.code,
-          description: item.description,
-          color: item.color || '',
-          size,
-          qty,
-          price: item.price,
-          ...(couponCode ? { coupon: couponCode, couponDiscount: discount } : {})
-        }]
+        items: [{ code: item.code, description: item.description, color: item.color || '', size, qty, price: item.price }]
       };
 
       orders.unshift(orderRecord);
       syncSoldCountersWithOrders();
       saveOrders();
-      syncSingleOrderToCloud(orderRecord);
+      callSheetsApi({ action: 'new_order', order: orderRecord }).catch(() => {});
 
       closeManualOrderModal();
       renderOrdersTable();
@@ -3134,7 +2662,7 @@ Las prendas de este pedido volverán automáticamente al inventario.`)) {
 
     // Export & Import JSON Backup across devices
     function exportBackupJSON() {
-      const backup = { exportedAt: new Date().toISOString(), inventory, orders, expenses, coupons, analytics };
+      const backup = { exportedAt: new Date().toISOString(), inventory, orders, coupons, analytics };
       const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -3160,21 +2688,12 @@ Las prendas de este pedido volverán automáticamente al inventario.`)) {
               }
             });
             inventory = data.inventory;
+            applyOfficialCatalogCorrections();
             saveInventory();
           }
           if (Array.isArray(data.orders)) {
-            orders = data.orders.map(normalizeOrderRecord);
+            orders = data.orders.map(o => ({ ...o, status: normalizePaymentStatus(o.status || o.paymentStatus) }));
             saveOrders();
-          }
-          if (Array.isArray(data.expenses)) {
-            expenses = data.expenses.map(g => ({
-              id: String(g.id || ('GAS-' + Date.now().toString().slice(-4))),
-              date: normalizeDateISO(g.date),
-              description: String(g.description || '').trim(),
-              payment: normalizePaymentMethod(g.payment),
-              amount: Math.max(0, Number(g.amount) || 0)
-            }));
-            saveExpenses();
           }
           if (Array.isArray(data.coupons)) {
             coupons = data.coupons.map(c => ({ ...c, type: 'fixed', value: FIXED_COUPON_DISCOUNT }));
@@ -3197,372 +2716,6 @@ Las prendas de este pedido volverán automáticamente al inventario.`)) {
       reader.readAsText(file);
     }
 
-    // =========================================================================
-    // 8D. GASTOS ADMINISTRATIVOS MANUALES + DESGLOSE DE TOTALES + PDF SOLO TOTALES
-    // =========================================================================
-    function openExpenseModal() {
-      document.getElementById('exp-date').value = getCaracasDateString(0);
-      document.getElementById('exp-desc').value = '';
-      document.getElementById('exp-payment').value = 'Efectivo ($)';
-      document.getElementById('exp-amount').value = '';
-      document.getElementById('expense-modal').classList.remove('hidden');
-      setTimeout(() => document.getElementById('exp-desc').focus(), 80);
-    }
-
-    function closeExpenseModal() {
-      document.getElementById('expense-modal').classList.add('hidden');
-    }
-
-    function saveManualExpense() {
-      const date = document.getElementById('exp-date').value || getCaracasDateString(0);
-      const description = (document.getElementById('exp-desc').value || '').trim().toUpperCase();
-      const payment = document.getElementById('exp-payment').value;
-      const amount = parseFloat(document.getElementById('exp-amount').value);
-
-      if (!description) {
-        showToast('Ingresa la descripción del gasto.');
-        return;
-      }
-      if (isNaN(amount) || amount <= 0) {
-        showToast('Ingresa un monto válido mayor a 0.');
-        return;
-      }
-
-      const nextNum = String(expenses.length + 1).padStart(3, '0');
-      const expObj = {
-        id: `GAS-${nextNum}`,
-        date,
-        description,
-        payment,
-        amount: Number(amount.toFixed(2))
-      };
-
-      expenses.unshift(expObj);
-      saveExpenses();
-      callSheetsApi({ action: 'new_expense', expense: expObj }).catch(() => {});
-
-      closeExpenseModal();
-      renderOrdersTable();
-      if (!document.getElementById('kpi-breakdown-modal').classList.contains('hidden')) {
-        openKpiBreakdownModal('EXPENSES');
-      }
-      showToast(`Gasto ${expObj.id} (-$${expObj.amount.toFixed(2)}) descontado de caja.`);
-    }
-
-    function deleteExpense(expenseId) {
-      const idx = expenses.findIndex(g => String(g.id) === String(expenseId));
-      if (idx === -1) return;
-      const g = expenses[idx];
-      if (!confirm(`¿Eliminar el gasto ${g.id} (${g.description} · $${Number(g.amount).toFixed(2)})?`)) return;
-
-      expenses.splice(idx, 1);
-      saveExpenses();
-      callSheetsApi({ action: 'delete_expense', expenseId: g.id }).catch(() => {});
-      renderOrdersTable();
-      openKpiBreakdownModal('EXPENSES');
-      showToast(`Gasto ${g.id} eliminado.`);
-    }
-
-    function openKpiBreakdownModal(mode) {
-      const filtered = getFilteredOrders();
-      const titleEl = document.getElementById('kpi-modal-title');
-      const subEl = document.getElementById('kpi-modal-subtitle');
-      const bannerEl = document.getElementById('kpi-modal-summary-banner');
-      const listEl = document.getElementById('kpi-modal-list');
-
-      const periodLabel = document.getElementById('active-period-label')?.textContent || 'Período seleccionado';
-      subEl.textContent = periodLabel;
-
-      if (mode === 'PENDING') {
-        const pendingList = filtered.filter(o => getOrderPendingAmount(o) > 0);
-        const totalPending = pendingList.reduce((s, o) => s + getOrderPendingAmount(o), 0);
-        titleEl.textContent = 'Pendiente por Cobrar · Quién Debe';
-        bannerEl.className = 'p-3.5 rounded-2xl border bg-amber-50 border-amber-300 text-amber-950 flex items-center justify-between text-xs font-bold';
-        bannerEl.innerHTML = `<span><i class="fa-solid fa-user-clock mr-1.5"></i>${pendingList.length} clienta(s) con saldo pendiente</span><span class="text-base">Total por cobrar: $${totalPending.toFixed(2)}</span>`;
-
-        if (pendingList.length === 0) {
-          listEl.innerHTML = `<div class="text-center py-8 text-xs text-emerald-800 font-semibold bg-emerald-50 rounded-2xl border border-emerald-200"><i class="fa-solid fa-circle-check mr-1.5"></i>¡Excelente! No hay saldos pendientes por cobrar en este período.</div>`;
-        } else {
-          listEl.innerHTML = pendingList.map(o => {
-            const paid = getOrderPaidAmount(o);
-            const debt = getOrderPendingAmount(o);
-            const cleanPhone = String(o.phone || '').replace(/[^0-9]/g, '');
-            const waText = encodeURIComponent(`Hola ${o.customer}, te escribimos de BRUMA (@bruma_ccs) para recordarte el saldo pendiente de $${debt.toFixed(2)} de tu pedido ${o.id}. ¡Gracias!`);
-            const waBtn = cleanPhone.length >= 10
-              ? `<a href="https://wa.me/${cleanPhone.startsWith('0') ? '58' + cleanPhone.slice(1) : cleanPhone}?text=${waText}" target="_blank" class="bg-emerald-600 hover:bg-emerald-700 text-white px-2.5 py-1 rounded-full text-[10px] font-bold inline-flex items-center gap-1"><i class="fa-brands fa-whatsapp"></i> Cobrar</a>`
-              : '';
-            return `
-              <div class="bg-white p-3.5 rounded-2xl border border-amber-300 flex items-center justify-between gap-3 text-xs">
-                <div class="min-w-0">
-                  <div class="flex items-center gap-2 flex-wrap">
-                    <span class="font-bold text-burgundy text-sm">${o.customer}</span>
-                    <span class="text-[10px] text-burgundy/65 bg-butter px-2 py-0.5 rounded-full">${o.id} · ${o.date}</span>
-                  </div>
-                  <p class="text-[11px] text-burgundy/75 mt-0.5">Total factura: <strong>$${Number(o.total || 0).toFixed(2)}</strong> · Abonado: <strong class="text-emerald-700">$${paid.toFixed(2)}</strong> · ${normalizePaymentMethod(o.payment)}</p>
-                </div>
-                <div class="text-right shrink-0 space-y-1">
-                  <span class="block text-sm font-extrabold text-amber-900 bg-amber-100 px-2.5 py-0.5 rounded-lg">Debe: $${debt.toFixed(2)}</span>
-                  ${waBtn}
-                </div>
-              </div>
-            `;
-          }).join('');
-        }
-      } else if (mode === 'EXPENSES') {
-        const expList = getFilteredExpenses();
-        const totalExp = expList.reduce((s, g) => s + Number(g.amount || 0), 0);
-        titleEl.textContent = 'Gastos Administrativos';
-        bannerEl.className = 'p-3.5 rounded-2xl border bg-rose-50 border-rose-300 text-rose-950 flex flex-wrap items-center justify-between gap-2 text-xs font-bold';
-        bannerEl.innerHTML = `
-          <div>
-            <span><i class="fa-solid fa-receipt mr-1.5"></i>${expList.length} gasto(s) en el período</span>
-            <span class="block text-base text-rose-900 mt-0.5">Total descontado de caja: -$${totalExp.toFixed(2)}</span>
-          </div>
-          <button onclick="openExpenseModal()" class="bg-rose-700 hover:bg-rose-800 text-white px-3.5 py-2 rounded-full text-[11px] font-bold uppercase tracking-wider cursor-pointer shadow-sm">
-            <i class="fa-solid fa-plus mr-1"></i> Agregar Gasto
-          </button>
-        `;
-
-        if (expList.length === 0) {
-          listEl.innerHTML = `<div class="text-center py-8 text-xs text-burgundy/65 bg-white rounded-2xl border border-burgundy/15">No hay gastos administrativos registrados en este período.</div>`;
-        } else {
-          listEl.innerHTML = expList.map(g => `
-            <div class="bg-white p-3.5 rounded-2xl border border-rose-200 flex items-center justify-between gap-3 text-xs">
-              <div class="min-w-0">
-                <div class="flex items-center gap-2 flex-wrap">
-                  <span class="font-bold text-burgundy text-sm">${g.description}</span>
-                  <span class="text-[10px] text-burgundy/65 bg-butter px-2 py-0.5 rounded-full">${g.id} · ${g.date}</span>
-                </div>
-                <p class="text-[11px] text-burgundy/75 mt-0.5">Forma de pago: <strong>${g.payment}</strong></p>
-              </div>
-              <div class="flex items-center gap-2.5 shrink-0">
-                <span class="text-sm font-extrabold text-rose-900 bg-rose-50 border border-rose-200 px-2.5 py-0.5 rounded-lg">-$${Number(g.amount || 0).toFixed(2)}</span>
-                <button onclick="deleteExpense('${g.id}')" title="Eliminar gasto" class="w-7 h-7 rounded-lg bg-burgundy/10 hover:bg-burgundy text-burgundy hover:text-butter flex items-center justify-center cursor-pointer transition-colors">
-                  <i class="fa-solid fa-trash-can text-[10px]"></i>
-                </button>
-              </div>
-            </div>
-          `).join('');
-        }
-      } else if (mode === 'PAID') {
-        const paidList = filtered.filter(o => getOrderPaidAmount(o) > 0);
-        const grossPaid = paidList.reduce((s, o) => s + getOrderPaidAmount(o), 0);
-        const totalExp = getFilteredExpenses().reduce((s, g) => s + Number(g.amount || 0), 0);
-        const netCash = grossPaid - totalExp;
-        titleEl.textContent = 'Total Cobrado (Neto en Caja)';
-        bannerEl.className = 'p-3.5 rounded-2xl border bg-emerald-50 border-emerald-300 text-emerald-900 flex flex-wrap items-center justify-between gap-2 text-xs font-bold';
-        bannerEl.innerHTML = `
-          <div>
-            <span><i class="fa-solid fa-circle-check mr-1.5"></i>Cobrado en ventas: $${grossPaid.toFixed(2)}</span>
-            <span class="block text-rose-800">Menos gastos administrativos: -$${totalExp.toFixed(2)}</span>
-          </div>
-          <span class="text-base bg-white px-3 py-1 rounded-xl border border-emerald-300">Neto en caja: ${netCash < 0 ? '-' : ''}$${Math.abs(netCash).toFixed(2)}</span>
-        `;
-
-        if (paidList.length === 0) {
-          listEl.innerHTML = `<div class="text-center py-8 text-xs text-burgundy/65 bg-white rounded-2xl border border-burgundy/15">No hay pagos cobrados en este período.</div>`;
-        } else {
-          listEl.innerHTML = paidList.map(o => {
-            const paid = getOrderPaidAmount(o);
-            const debt = getOrderPendingAmount(o);
-            return `
-              <div class="bg-white p-3.5 rounded-2xl border border-emerald-200 flex items-center justify-between gap-3 text-xs">
-                <div>
-                  <span class="font-bold text-burgundy text-sm block">${o.customer}</span>
-                  <span class="text-[11px] text-burgundy/70">${o.id} · ${o.date} · <strong>${normalizePaymentMethod(o.payment)}</strong></span>
-                </div>
-                <div class="text-right shrink-0">
-                  <span class="block text-sm font-extrabold text-emerald-800">+$${paid.toFixed(2)}</span>
-                  <span class="text-[10px] ${debt > 0 ? 'text-amber-800 font-bold' : 'text-emerald-700'}">${debt > 0 ? `Abono (falta $${debt.toFixed(2)})` : 'Pagado 100%'}</span>
-                </div>
-              </div>
-            `;
-          }).join('');
-        }
-      } else {
-        const totalSold = filtered.reduce((s, o) => s + Number(o.total || 0), 0);
-        titleEl.textContent = 'Total Vendido · Todas las Facturas';
-        bannerEl.className = 'p-3.5 rounded-2xl border bg-butter-light border-burgundy/25 text-burgundy flex items-center justify-between text-xs font-bold';
-        bannerEl.innerHTML = `<span><i class="fa-solid fa-receipt mr-1.5"></i>${filtered.length} factura(s) en período</span><span class="text-base">Total vendido: $${totalSold.toFixed(2)}</span>`;
-
-        if (filtered.length === 0) {
-          listEl.innerHTML = `<div class="text-center py-8 text-xs text-burgundy/65 bg-white rounded-2xl border border-burgundy/15">No hay ventas registradas en este período.</div>`;
-        } else {
-          listEl.innerHTML = filtered.map(o => {
-            const paid = getOrderPaidAmount(o);
-            const debt = getOrderPendingAmount(o);
-            return `
-              <div class="bg-white p-3.5 rounded-2xl border border-burgundy/15 flex items-center justify-between gap-3 text-xs">
-                <div>
-                  <span class="font-bold text-burgundy text-sm block">${o.customer}</span>
-                  <span class="text-[11px] text-burgundy/70">${o.id} · ${o.date} · ${normalizePaymentMethod(o.payment)}</span>
-                </div>
-                <div class="text-right shrink-0">
-                  <span class="block text-sm font-extrabold text-burgundy">$${Number(o.total || 0).toFixed(2)}</span>
-                  <span class="text-[10px] font-bold ${debt > 0 ? 'text-amber-800' : 'text-emerald-700'}">${debt > 0 ? `Debe $${debt.toFixed(2)}` : 'Pagado Completo'}</span>
-                </div>
-              </div>
-            `;
-          }).join('');
-        }
-      }
-
-      document.getElementById('kpi-breakdown-modal').classList.remove('hidden');
-    }
-
-    function closeKpiBreakdownModal() {
-      document.getElementById('kpi-breakdown-modal').classList.add('hidden');
-    }
-
-    function exportExecutiveTotalsPDF() {
-      const filtered = getFilteredOrders();
-      const exactDay = document.getElementById('report-exact-day').value;
-      const start = document.getElementById('report-start-date').value || 'Inicio';
-      const end = document.getElementById('report-end-date').value || 'Hoy';
-      const periodText = exactDay ? `Día específico: ${exactDay}` : `Período: ${start} al ${end}`;
-
-      const filteredExpenses = getFilteredExpenses();
-      const totalSold = filtered.reduce((s, o) => s + Number(o.total || 0), 0);
-      const grossPaid = filtered.reduce((s, o) => s + getOrderPaidAmount(o), 0);
-      const totalExp = filteredExpenses.reduce((s, g) => s + Number(g.amount || 0), 0);
-      const netPaid = grossPaid - totalExp;
-      const totalPending = filtered.reduce((s, o) => s + getOrderPendingAmount(o), 0);
-      const pendingList = filtered.filter(o => getOrderPendingAmount(o) > 0);
-
-      const { jsPDF } = window.jspdf;
-      const doc = new jsPDF();
-
-      doc.setFillColor(122, 30, 58);
-      doc.rect(0, 0, 210, 34, 'F');
-      doc.setTextColor(242, 232, 183);
-      doc.setFontSize(18);
-      doc.setFont(undefined, 'bold');
-      doc.text('BRUMA (@bruma_ccs) · Resumen de Totales y Caja', 14, 16);
-      doc.setFontSize(9.5);
-      doc.setFont(undefined, 'normal');
-      doc.text(`${periodText}   |   Emitido: ${getCaracasDateString(0)}`, 14, 25);
-
-      // 4 Total Cards (2x2 Grid)
-      doc.setFillColor(249, 243, 214);
-      doc.roundedRect(14, 42, 88, 24, 3, 3, 'F');
-      doc.setTextColor(122, 30, 58);
-      doc.setFontSize(8.5);
-      doc.setFont(undefined, 'bold');
-      doc.text('TOTAL VENDIDO', 20, 51);
-      doc.setFontSize(15);
-      doc.text(`$${totalSold.toFixed(2)}`, 20, 61);
-
-      doc.setFillColor(236, 253, 245);
-      doc.roundedRect(108, 42, 88, 24, 3, 3, 'F');
-      doc.setTextColor(6, 95, 70);
-      doc.setFontSize(8.5);
-      doc.text(`COBRADO NETO (Bruto $${grossPaid.toFixed(2)})`, 114, 51);
-      doc.setFontSize(15);
-      doc.text(`${netPaid < 0 ? '-' : ''}$${Math.abs(netPaid).toFixed(2)}`, 114, 61);
-
-      doc.setFillColor(255, 251, 235);
-      doc.roundedRect(14, 70, 88, 24, 3, 3, 'F');
-      doc.setTextColor(146, 64, 14);
-      doc.setFontSize(8.5);
-      doc.text('PENDIENTE POR COBRAR', 20, 79);
-      doc.setFontSize(15);
-      doc.text(`$${totalPending.toFixed(2)}`, 20, 89);
-
-      doc.setFillColor(255, 241, 242);
-      doc.roundedRect(108, 70, 88, 24, 3, 3, 'F');
-      doc.setTextColor(159, 18, 57);
-      doc.setFontSize(8.5);
-      doc.text(`GASTOS ADMINISTRATIVOS (${filteredExpenses.length})`, 114, 79);
-      doc.setFontSize(15);
-      doc.text(`-$${totalExp.toFixed(2)}`, 114, 89);
-
-      // Pending clients breakdown
-      let y = 106;
-      doc.setTextColor(122, 30, 58);
-      doc.setFontSize(11);
-      doc.text(`Desglose de Pendientes por Cobrar (${pendingList.length} clienta/s)`, 14, y);
-      y += 6;
-
-      if (pendingList.length === 0) {
-        doc.setFontSize(9.5);
-        doc.setFont(undefined, 'normal');
-        doc.setTextColor(6, 95, 70);
-        doc.text('Sin saldos pendientes en este período.', 14, y + 4);
-      } else {
-        doc.setFillColor(122, 30, 58);
-        doc.rect(14, y, 182, 7, 'F');
-        doc.setTextColor(242, 232, 183);
-        doc.setFontSize(8);
-        doc.text('CLIENTA', 16, y + 5);
-        doc.text('FECHA / ID', 72, y + 5);
-        doc.text('TOTAL', 118, y + 5);
-        doc.text('ABONADO', 144, y + 5);
-        doc.text('DEBE', 174, y + 5);
-        y += 11;
-
-        doc.setTextColor(86, 18, 39);
-        pendingList.forEach(o => {
-          if (y > 275) { doc.addPage(); y = 20; }
-          doc.setFont(undefined, 'bold');
-          doc.text(String(o.customer || '').slice(0, 26), 16, y);
-          doc.setFont(undefined, 'normal');
-          doc.text(`${o.date} (${o.id})`, 72, y);
-          doc.text(`$${Number(o.total || 0).toFixed(2)}`, 118, y);
-          doc.text(`$${getOrderPaidAmount(o).toFixed(2)}`, 144, y);
-          doc.setFont(undefined, 'bold');
-          doc.setTextColor(146, 64, 14);
-          doc.text(`$${getOrderPendingAmount(o).toFixed(2)}`, 174, y);
-          doc.setTextColor(86, 18, 39);
-          y += 7;
-        });
-      }
-
-      y += 8;
-      if (y > 245) { doc.addPage(); y = 20; }
-      doc.setTextColor(159, 18, 57);
-      doc.setFontSize(11);
-      doc.setFont(undefined, 'bold');
-      doc.text(`Desglose de Gastos Administrativos (${filteredExpenses.length} registro/s)`, 14, y);
-      y += 6;
-
-      if (filteredExpenses.length === 0) {
-        doc.setFontSize(9.5);
-        doc.setFont(undefined, 'normal');
-        doc.setTextColor(86, 18, 39);
-        doc.text('Sin gastos registrados en este período.', 14, y + 4);
-      } else {
-        doc.setFillColor(159, 18, 57);
-        doc.rect(14, y, 182, 7, 'F');
-        doc.setTextColor(255, 255, 255);
-        doc.setFontSize(8);
-        doc.text('FECHA / ID', 16, y + 5);
-        doc.text('DESCRIPCIÓN', 56, y + 5);
-        doc.text('FORMA PAGO', 132, y + 5);
-        doc.text('MONTO', 174, y + 5);
-        y += 11;
-
-        doc.setTextColor(86, 18, 39);
-        filteredExpenses.forEach(g => {
-          if (y > 275) { doc.addPage(); y = 20; }
-          doc.setFont(undefined, 'normal');
-          doc.text(`${g.date} (${g.id})`, 16, y);
-          doc.setFont(undefined, 'bold');
-          doc.text(String(g.description || '').slice(0, 35), 56, y);
-          doc.setFont(undefined, 'normal');
-          doc.text(String(g.payment || '').slice(0, 18), 132, y);
-          doc.setFont(undefined, 'bold');
-          doc.setTextColor(159, 18, 57);
-          doc.text(`-$${Number(g.amount || 0).toFixed(2)}`, 174, y);
-          doc.setTextColor(86, 18, 39);
-          y += 7;
-        });
-      }
-
-      const fileTag = exactDay ? exactDay : `${start}_a_${end}`;
-      doc.save(`Totales_BRUMA_${fileTag}.pdf`);
-      showToast('PDF de Totales descargado.');
-    }
-
     function exportSalesPDF() {
       const filtered = getFilteredOrders();
       const exactDay = document.getElementById('report-exact-day').value;
@@ -3576,8 +2729,8 @@ Las prendas de este pedido volverán automáticamente al inventario.`)) {
       const doc = new jsPDF();
       const periodText = exactDay ? `Día específico: ${exactDay}` : `Período: ${start} al ${end}`;
       const totalSum = filtered.reduce((s, o) => s + Number(o.total || 0), 0);
-      const totalPaid = filtered.reduce((s, o) => s + getOrderPaidAmount(o), 0);
-      const totalPending = filtered.reduce((s, o) => s + getOrderPendingAmount(o), 0);
+      const totalPaid = filtered.filter(o => normalizePaymentStatus(o.status) === 'Pagado Completo').reduce((s, o) => s + Number(o.total || 0), 0);
+      const totalPending = filtered.filter(o => normalizePaymentStatus(o.status) === 'Pendiente').reduce((s, o) => s + Number(o.total || 0), 0);
       const { paymentStats, totalUnitsSold } = buildSoldProductsAggregation(filtered);
 
       doc.setFillColor(122, 30, 58);
@@ -3588,7 +2741,7 @@ Las prendas de este pedido volverán automáticamente al inventario.`)) {
       doc.text('BRUMA (@bruma_ccs) · Flujo de Caja y Ventas', 14, 16);
       doc.setFontSize(9.5);
       doc.setFont(undefined, 'normal');
-      doc.text(`${periodText}   |   Emitido: ${getCaracasDateString(0)}`, 14, 25);
+      doc.text(`${periodText} | Emitido: ${getCaracasDateString(0)}`, 14, 25);
 
       doc.setFillColor(249, 243, 214);
       doc.roundedRect(14, 40, 182, 18, 2, 2, 'F');
@@ -3596,14 +2749,14 @@ Las prendas de este pedido volverán automáticamente al inventario.`)) {
       doc.setFontSize(9.5);
       doc.setFont(undefined, 'bold');
       doc.text(`Total Vendido: $${totalSum.toFixed(2)} (${filtered.length} fact.)`, 18, 48);
-      doc.text(`Cobrado en Caja: $${totalPaid.toFixed(2)}`, 18, 54);
-      doc.text(`Pendiente por Cobrar: $${totalPending.toFixed(2)}`, 112, 54);
-      doc.text(`Prendas: ${totalUnitsSold} unid.`, 112, 48);
+      doc.text(`Pagado Completo: $${totalPaid.toFixed(2)}`, 18, 54);
+      doc.text(`Falta por Pagar: $${totalPending.toFixed(2)}`, 115, 54);
+      doc.text(`Prendas: ${totalUnitsSold} unid.`, 115, 48);
 
       let y = 68;
       doc.setFontSize(11);
       doc.setTextColor(122, 30, 58);
-      doc.text('1. Cobrado en Caja por Forma de Pago', 14, y);
+      doc.text('1. Cierre por Forma de Pago', 14, y);
       y += 6;
       doc.setFontSize(9);
       doc.setTextColor(86, 18, 39);
@@ -3619,7 +2772,7 @@ Las prendas de este pedido volverán automáticamente al inventario.`)) {
       doc.setFontSize(11);
       doc.setFont(undefined, 'bold');
       doc.setTextColor(122, 30, 58);
-      doc.text('2. Detalle de Facturas, Abonos y Saldos Pendientes', 14, y);
+      doc.text('2. Detalle de Facturas y Estado de Pago', 14, y);
       y += 5;
 
       doc.setFillColor(122, 30, 58);
@@ -3627,11 +2780,11 @@ Las prendas de este pedido volverán automáticamente al inventario.`)) {
       doc.setTextColor(242, 232, 183);
       doc.setFontSize(7.5);
       doc.text('FECHA', 16, y + 5);
-      doc.text('CLIENTA', 36, y + 5);
-      doc.text('PRENDAS', 70, y + 5);
-      doc.text('TOTAL', 120, y + 5);
-      doc.text('ABONADO', 142, y + 5);
-      doc.text('PENDIENTE', 168, y + 5);
+      doc.text('CLIENTA', 37, y + 5);
+      doc.text('PRENDAS (TALLA)', 74, y + 5);
+      doc.text('PAGO', 124, y + 5);
+      doc.text('ESTADO', 152, y + 5);
+      doc.text('TOTAL', 180, y + 5);
       y += 11;
 
       doc.setTextColor(86, 18, 39);
@@ -3639,17 +2792,13 @@ Las prendas de este pedido volverán automáticamente al inventario.`)) {
       filtered.forEach(o => {
         if (y > 275) { doc.addPage(); y = 20; }
         const itemsText = parseOrderItems(o).map(i => `${i.qty}x ${i.code}(T${i.size})`).join(', ');
-        const paidAmt = getOrderPaidAmount(o);
-        const pendingAmt = getOrderPendingAmount(o);
         doc.text(String(o.date || ''), 16, y);
-        doc.text(String(o.customer || '').slice(0, 17), 36, y);
-        doc.text(itemsText.slice(0, 26), 70, y);
+        doc.text(String(o.customer || '').slice(0, 18), 37, y);
+        doc.text(itemsText.slice(0, 25), 74, y);
+        doc.text(normalizePaymentMethod(o.payment).slice(0, 14), 124, y);
+        doc.text(normalizePaymentStatus(o.status) === 'Pagado Completo' ? 'Pagado' : 'Pendiente', 152, y);
         doc.setFont(undefined, 'bold');
-        doc.text(`$${Number(o.total || 0).toFixed(2)}`, 120, y);
-        doc.setFont(undefined, 'normal');
-        doc.text(`$${paidAmt.toFixed(2)}`, 142, y);
-        doc.setFont(undefined, 'bold');
-        doc.text(pendingAmt > 0 ? `$${pendingAmt.toFixed(2)}` : 'Pagado', 168, y);
+        doc.text(`$${Number(o.total || 0).toFixed(2)}`, 180, y);
         doc.setFont(undefined, 'normal');
         y += 6.5;
       });
